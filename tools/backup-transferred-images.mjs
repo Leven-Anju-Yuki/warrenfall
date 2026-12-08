@@ -10,7 +10,7 @@ const manifest = JSON.parse(await fs.readFile('.cloudinary-local/manifest.json',
 const inventory = JSON.parse(await fs.readFile('.cloudinary-local/inventory.json', 'utf8'));
 let moved = 0;
 /** Déplace uniquement les fichiers dont la version courante a été transférée et vérifiée. */
-for (const entry of inventory.selected.filter(x => x.sourceExists !== false)) {
+for (const entry of inventory.selected.filter(x => x.sourceExists !== false && (!process.argv.includes('--icons-only') || x.path.startsWith('assets/img/icons/')))) {
   const record = manifest.assets[entry.path];
   const source = await fs.realpath(entry.path);
   const destination = path.resolve(backupRoot, entry.path);
@@ -35,10 +35,12 @@ for (const entry of inventory.selected.filter(x => x.sourceExists !== false)) {
   await fs.copyFile(source, destination);
   const copiedHash = crypto.createHash('sha256').update(await fs.readFile(destination)).digest('hex');
   if (copiedHash !== hash) throw new Error('Copie de sauvegarde non conforme : ' + entry.path);
-  await fs.unlink(source);
+  // Icônes PWA / erreur : la copie locale est indispensable au premier chargement
+  // et hors connexion. Leur original permanent est néanmoins vérifié à l'identique.
+  if (!entry.path.startsWith('assets/img/icons/')) await fs.unlink(source);
   // Le dossier d’accueil reste disponible pour la prochaine image.
   const siblings = await fs.readdir(path.dirname(source));
   if (!siblings.length) await fs.writeFile(path.join(path.dirname(source), '.gitkeep'), '');
   moved++;
 }
-console.log(`Images transférées déplacées dans ${backupRoot} : ${moved}.`);
+console.log(`Images transférées sauvegardées dans ${backupRoot} : ${moved}. Icônes locales conservées.`);

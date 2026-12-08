@@ -1,6 +1,6 @@
 /* Les caches sont propres à ce projet, y compris sur un domaine GitHub Pages partagé. */
 const PREFIX = 'lapinous-' + new URL(self.registration.scope).pathname + '-';
-const SHELL = PREFIX + 'shell-v99', IMAGES = PREFIX + 'images-v1';
+const SHELL = PREFIX + 'shell-v100', IMAGES = PREFIX + 'images-v1';
 const HOME = new URL('index.html', self.registration.scope).href;
 // Activation uniquement après confirmation et sauvegarde dans la page.
 self.addEventListener('message',event=>{
@@ -15,7 +15,7 @@ self.addEventListener('install', event => {
     const assets = [...html.matchAll(/(?:src|href)=["']([^"']+\.(?:js|css)(?:\?[^"']*)?)["']/g)]
       .map(match => new URL(match[1], HOME).href).filter(url => new URL(url).origin === self.location.origin);
     await cache.put(HOME, response);
-    await cache.addAll([...new Set([...assets, '403.html', '404.html', 'offline.html', 'assets/icons/error-403.png', 'assets/icons/error-404.png', 'assets/icons/error-offline.png', 'assets/icons/warrenfall-48.png', 'assets/icons/warrenfall-192.png', 'assets/icons/warrenfall-512.png', 'assets/fonts/CinzelDecorative-Bold.ttf', 'assets/fonts/EBGaramond.ttf', 'assets/icons/vegetable-placeholder.svg', 'manifest.json', 'lapinous-content.json', 'lapinous-shop.json', 'lapinous-puzzles.json', 'lapinous-quiz.json'].map(url => new URL(url, HOME).href))]);
+    await cache.addAll([...new Set([...assets, '403.html', '404.html', 'offline.html', 'assets/img/icons/error-403.png', 'assets/img/icons/error-404.png', 'assets/img/icons/error-offline.png', 'assets/img/icons/warrenfall-48.png', 'assets/img/icons/warrenfall-192.png', 'assets/img/icons/warrenfall-512.png', 'assets/fonts/CinzelDecorative-Bold.ttf', 'assets/fonts/EBGaramond.ttf', 'assets/img/icons/vegetable-placeholder.svg', ...['fr','en','es','de','ja'].map(locale=>'assets/img/icons/flags/'+locale+'.svg'), 'manifest.json', 'lapinous-content.json', 'lapinous-shop.json', 'lapinous-puzzles.json', 'lapinous-quiz.json'].map(url => new URL(url, HOME).href))]);
     // L'illustration est facultative : son échec ne bloque pas une correction.
     try{const url=new URL('assets/img/Ouverture_du_jeu/mise_a_jour/az_travaux.png',HOME).href;const art=await fetch(url);if(art.ok)await(await caches.open(IMAGES)).put(url,art);}catch{}
   })());
@@ -31,7 +31,7 @@ self.addEventListener('fetch', event => {
   const image = event.request.destination === 'image' && (url.hostname === 'res.cloudinary.com' || (url.origin === self.location.origin && (url.pathname.startsWith(new URL('assets/img/Ouverture_du_jeu/', self.registration.scope).pathname) || /^Zone_(?:cuisine|Chambre|SdB|jardin)\//.test(url.pathname.slice(new URL('assets/img/', self.registration.scope).pathname.length)))));
   const local = url.origin === self.location.origin && url.href.startsWith(self.registration.scope);
   const relative = url.pathname.slice(new URL(self.registration.scope).pathname.length);
-  const allowed = local && (relative === '' || relative === 'index.html' || /^assets\/(?:js|css|icons|fonts)\//.test(relative) || /^assets\/i18n\/(?:en|es|de|ja)\.json$/.test(relative) || /^lapinous-(?:content|shop|puzzles|quiz)\.json$/.test(relative));
+  const allowed = local && (relative === '' || relative === 'index.html' || (/^assets\/(?:js|css|fonts)\//.test(relative) || relative.startsWith('assets/img/icons/')) || /^assets\/i18n\/(?:en|es|de|ja)\.json$/.test(relative) || /^lapinous-(?:content|shop|puzzles|quiz)\.json$/.test(relative));
   const navigation = local && event.request.mode === 'navigate' && relative !== 'dashboard.html' && !relative.startsWith('assets/') && !relative.startsWith('.') && !relative.includes('Sauvegardes');
   if (!allowed && !image && !navigation) return;
   event.respondWith((async () => {

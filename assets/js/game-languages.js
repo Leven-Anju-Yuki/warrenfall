@@ -150,7 +150,7 @@
     observer?.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['title', 'aria-label', 'placeholder'] });
   }
   // Les drapeaux SVG restent visibles même sur les PC sans émojis de drapeau.
-  function flagURL(locale) { return new URL('../icons/flags/' + locale + '.svg', localeBase).href; }
+  function flagURL(locale) { return new URL('../img/icons/flags/' + locale + '.svg', localeBase).href; }
   function flag(locale) {
     const image = document.createElement('img');
     image.src = flagURL(locale); image.alt = ''; image.width = 28; image.height = 20;

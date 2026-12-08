@@ -72,6 +72,7 @@ async function inventory() {
     } else if (!actual) { if (!missing.has(normalized)) missing.set(normalized, new Set()); missing.get(normalized).add(source); }
   };
   const sources = ['index.html', 'dashboard.html', 'lapinous-content.json', 'lapinous-puzzles.json', 'lapinous-shop.json',
+    'manifest.json', '403.html', '404.html', 'offline.html', 'sw.js',
     ...(await walk(path.join(root, 'assets/js'))).filter(x => !/bootstrap|jquery|image-manifest/.test(x)),
     ...(await walk(path.join(root, 'assets/css'))).filter(x => !/bootstrap/.test(x))];
   let gameCode = '';
@@ -84,6 +85,9 @@ async function inventory() {
   // Ces six raretés sont la liste exacte utilisée par EGG_IMAGES.
   for (const rarity of ['commun', 'rare', 'epique', 'legendaire', 'mythique', 'divin'])
     add(`assets/img/oeuf/${rarity}.png`, 'assets/js/script.js', 'Chemin dynamique EGG_IMAGES');
+  // Le sélecteur construit ces noms à l'exécution : conserver les cinq drapeaux.
+  for (const locale of ['fr', 'en', 'es', 'de', 'ja'])
+    add(`assets/img/icons/flags/${locale}.svg`, 'assets/js/game-languages.js', 'Drapeau dynamique du sélecteur de langue');
   const start = gameCode.indexOf('const BACKGROUND_FILES =');
   const end = gameCode.indexOf('function backgroundPath(', start);
   if (start < 0 || end < 0) throw new Error('Règles de décors introuvables : inventaire interrompu.');
@@ -149,10 +153,11 @@ async function verify(url) {
   const r = await remoteFetch(url, { method: 'HEAD', signal: AbortSignal.timeout(30000) }); return r.ok;
 }
 /** Transfère sans transformation ni écrasement ; reprend uniquement les versions manquantes. */
-async function sync(inv, env, pilot) {
+async function sync(inv, env, pilot, iconsOnly = false) {
   const manifestFile = path.join(stateDir, 'manifest.json');
   let manifest = { assets: {} }; try { manifest = JSON.parse(await fs.readFile(manifestFile, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
-  const chosen = pilot ? ['png', 'gif', 'svg'].map(ext => inv.selected.find(x => x.path.endsWith('.' + ext))).filter(Boolean) : inv.selected;
+  const chosen = iconsOnly ? inv.selected.filter(x => x.path.startsWith('assets/img/icons/'))
+    : pilot ? ['png', 'gif', 'svg'].map(ext => inv.selected.find(x => x.path.endsWith('.' + ext))).filter(Boolean) : inv.selected;
   if (!pilot && ['png', 'gif', 'svg'].some(ext => !Object.values(manifest.assets).some(x => x.path.endsWith('.' + ext) && x.status === 'verified')))
     throw new Error('Exécuter le pilote PNG/GIF/SVG avant le transfert complet.');
   await quota(env, chosen.filter(x => x.sourceExists !== false).reduce((n, x) => n + x.bytes, 0));
@@ -219,10 +224,12 @@ async function sync(inv, env, pilot) {
     }
   }
   await save(ledgerFile, ledger);
-  const publicMap = Object.fromEntries(inv.selected.filter(x => manifest.assets[x.path]?.hash === x.hash && manifest.assets[x.path]?.status === 'verified').map(x => [x.path, manifest.assets[x.path].url]));
+  // Une passe ciblée conserve toutes les autres images déjà publiées.
+  const selectedMap = Object.fromEntries((iconsOnly ? chosen : inv.selected).filter(x => manifest.assets[x.path]?.hash === x.hash && manifest.assets[x.path]?.status === 'verified').map(x => [x.path, manifest.assets[x.path].url]));
+  const publicMap = iconsOnly ? {...readImageMap(), ...selectedMap} : selectedMap;
   await save(manifestFile, manifest);
   writeImageMap(publicMap);
-  await save(path.join(stateDir, 'last-run.json'), { date: stamp(), transferred, reused, failures: 0, selected: inv.selected.length, excluded: inv.excluded.length, bytes: inv.totalBytes });
+  await save(path.join(stateDir, iconsOnly ? 'last-icons-run.json' : 'last-run.json'), { date: stamp(), transferred, reused, failures: 0, selected: chosen.length, excluded: inv.excluded.length, bytes: chosen.reduce((n,x)=>n+(x.bytes||0),0), ...(iconsOnly ? {scope:'assets/img/icons/'} : {}) });
   console.log(JSON.stringify({ transferred, reused, failures: 0 }));
   console.log(`URLs publiques vérifiées : ${Object.keys(publicMap).length}. Intégration navigateur requise avant activation.`);
 }
@@ -230,8 +237,14 @@ async function sync(inv, env, pilot) {
 async function main() {
   if (!['dry-run', 'quota', 'pilot', 'sync'].includes(mode)) throw new Error('Modes : dry-run, quota, pilot, sync.');
   if (mode === 'quota') { const q = await quota(await credentials(), 0); console.log(JSON.stringify(q, null, 2)); return; }
-  const inv = await inventory();
-  console.log(JSON.stringify({ selected: inv.selected.length, excluded: inv.excluded.length, missing: inv.missing.length, bytes: inv.totalBytes }));
-  if (mode !== 'dry-run') await sync(inv, await credentials(), mode === 'pilot');
+  const complete = await inventory();
+  const iconsOnly = process.argv.includes('--icons-only');
+  const selected = iconsOnly ? complete.selected.filter(x => x.path.startsWith('assets/img/icons/')) : complete.selected;
+  const inv = iconsOnly ? {...complete,selected,totalBytes:selected.reduce((n,x)=>n+(x.bytes||0),0),missing:complete.missing.filter(x=>x.path.startsWith('assets/img/icons/'))} : complete;
+  if (iconsOnly && (!selected.length || selected.some(x=>!/^assets\/img\/icons\/(?:[\w-]+\/)*[\w-]+\.(?:png|svg)$/i.test(x.path))))
+    throw new Error('Passe icônes refusée : périmètre vide ou chemin hors du dossier autorisé.');
+  console.log(JSON.stringify({ selected: inv.selected.length, excluded: inv.excluded.length, missing: inv.missing.length, bytes: inv.totalBytes,
+    ...(iconsOnly ? {scope:'assets/img/icons/',files:selected.map(x=>x.path),deletions:false,overwrite:false} : {}) }));
+  if (mode !== 'dry-run') await sync(inv, await credentials(), mode === 'pilot', iconsOnly);
 }
 main().catch(e => { console.error(networkError(e) + " — " + String(e.message).replace(/https?:\/\/\S+/g, "[URL masquée]").slice(0,400)); process.exitCode = 1; });

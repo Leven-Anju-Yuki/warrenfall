@@ -287,20 +287,8 @@ Warrenfall/ — 309,27 Mio
 │   │   ├── CinzelDecorative-OFL.txt — 4,3 Kio
 │   │   ├── EBGaramond-OFL.txt — 4,3 Kio
 │   │   └── EBGaramond.ttf — 831,2 Kio
-│   ├── icons/ — 8,07 Mio
-│   │   ├── apothecary-balm.svg — 477 octets
-│   │   ├── apothecary-bandage.svg — 492 octets
-│   │   ├── apothecary-herbs.svg — 487 octets
-│   │   ├── apothecary-potion.svg — 440 octets
-│   │   ├── error-403.png — 2,57 Mio
-│   │   ├── error-404.png — 2,52 Mio
-│   │   ├── error-offline.png — 2,37 Mio
-│   │   ├── market-table.svg — 1,4 Kio
-│   │   ├── vegetable-placeholder.svg — 514 octets
-│   │   ├── warrenfall-192.png — 85,4 Kio
-│   │   ├── warrenfall-48.png — 6,2 Kio
-│   │   └── warrenfall-512.png — 527,9 Kio
-│   ├── img/ — 272,92 Mio
+│   ├── img/
+│   │   ├── icons/ - logos, drapeaux et pages erreur (Cloudinary + copies hors connexion)
 │   │   ├── accompagnateurs/ — 1,57 Mio
 │   │   │   ├── Apothicaire/ — 0 octets
 │   │   │   │   └── .gitkeep — 0 octets

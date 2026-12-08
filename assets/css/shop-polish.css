@@ -173,7 +173,7 @@ html.phone-ui .shop-dialog.market-illustrated .shop-cashier img,
 html.phone-ui .shop-dialog.zone-cart .shop-cashier img{position:static!important;display:block;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain;object-position:center bottom;bottom:auto!important}
 .shop-dialog.market-illustrated #shopCashierSpeech,.shop-dialog.zone-cart #shopCashierSpeech{position:absolute;top:auto;bottom:100%;margin:0 0 8px}
 .shop-dialog.market-illustrated .market-purchase-table,
-html.phone-ui .shop-dialog.market-illustrated .market-purchase-table{right:3%!important;bottom:7%!important;width:30%!important;height:32%!important;background:url('../icons/market-table.svg') center bottom/100% 100% no-repeat!important;border:0;box-shadow:none;padding:0;z-index:3!important}
+html.phone-ui .shop-dialog.market-illustrated .market-purchase-table{right:3%!important;bottom:7%!important;width:30%!important;height:32%!important;background:transparent!important;border:0;box-shadow:none;padding:0;z-index:3!important}
 .market-purchase-table::before,.market-purchase-table::after{display:none!important}
 .market-purchase-table>strong{display:none}
 .shop-dialog.market-illustrated .market-purchase-table>div{position:absolute;inset:-12% 8% 64%!important;display:flex;flex-wrap:wrap;align-items:end;align-content:end;justify-content:center;gap:3px;padding:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#a26c37 #ead2a6;border-radius:8px}

@@ -1,11 +1,12 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
+import {uploadReceipt} from './upload-report-receipt.mjs';
 const source=fs.readFileSync('tools/cloudinary-sync.mjs','utf8');
 const start=source.indexOf('async function sync('),end=source.indexOf('  // Enregistre chaque version',start);
 const saved=[];let calls=0;
 const previous={assets:Object.fromEntries(['png','gif','svg'].map(ext=>[ext,{path:'pilot.'+ext,status:'verified'}]))};
-const context={path:{join:(...x)=>x.join('/'),posix:{basename:x=>x}},root:'.',stateDir:'.',
+const context={uploadReceipt,path:{join:(...x)=>x.join('/'),posix:{basename:x=>x}},root:'.',stateDir:'.',
  fs:{readFile:async file=>file.endsWith('manifest.json')?JSON.stringify(previous):Buffer.from('image')},Buffer,Blob,FormData,
  quota:async()=>{},verify:async()=>true,stamp:()=>new Date().toISOString(),save:async(_,value)=>saved.push(structuredClone(value)),
  api:async(_,route,options)=>{calls++;if(options.body.get('public_id')==='bad')throw Error('refus fictif');return {secure_url:'https://example.invalid/good'};},

@@ -188,7 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
             el.className = "toast readable-toast" + (type ? " " + type : "");
             const icon = document.createElement('img');
             icon.className = 'notification-game-icon';
-            icon.src = './assets/icons/warrenfall-192.png?v=logo-111';
+            icon.src = './assets/img/icons/warrenfall-192.png?v=logo-111';
             icon.alt = ''; icon.setAttribute('aria-hidden', 'true');
             icon.width = 32; icon.height = 32;
             const text = document.createElement("span");
@@ -4810,7 +4810,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 .map(
                     (e) => `
             <div class="event-banner-line event-${e}">
-                <img class="notification-game-icon" src="./assets/icons/warrenfall-192.png?v=logo-111" width="32" height="32" alt="" aria-hidden="true">
+                <img class="notification-game-icon" src="./assets/img/icons/warrenfall-192.png?v=logo-111" width="32" height="32" alt="" aria-hidden="true">
                 <strong>${SEASON_BANNER_TEXT[e]}</strong>
                 <button type="button" class="event-sound-btn" data-event-sound="${e}" aria-label="Jouer le son de ${EVENT_LABELS[e] || e}" title="Jouer le son">🔊</button>
             </div>`,
