@@ -23,6 +23,10 @@ const context=vm.createContext({window,gameArea:area,tacticalFight:renderFight,r
 vm.runInContext(source.slice(source.indexOf('        function bossFightPreviewHtml('),source.indexOf('        function nextLivingIndex(')),context);
 assert.ok(vm.runInContext('bossFightPreviewHtml({power:40},"boss")',context).includes('fight-preview-stats'));
 vm.runInContext(source.slice(source.indexOf('        function renderTacticalFight('),source.indexOf('        window.tacticalFightMode =')),context);
+vm.runInContext(source.slice(source.indexOf('        function techniqueSymbol('),source.indexOf('        function ultimateName(')),context);
 vm.runInContext('renderTacticalFight("test")',context);
 assert.ok(area.innerHTML.includes('combat-ally'));assert.ok(area.innerHTML.includes('fleeTacticalFight()'));assert.ok(area.innerHTML.includes('Compagnon &lt;test&gt;'));
+for(const [technique,icon]of [[{name:'Coup de patte',kind:'damage'},'⚔️'],[{name:'Frappe de givre',kind:'damage'},'🪄'],[{name:'Garde héroïque',kind:'guard'},'🛡️'],[{name:'Soin',kind:'heal'},'💚'],[{name:'Frappe éclair',kind:'damage',damageType:'physical'},'⚔️']]){
+ context.techniqueFor=()=>technique;vm.runInContext('renderTacticalFight("test")',context);assert.ok(area.innerHTML.includes('>'+icon+' '+technique.name+'</button>'));
+}
 console.log('Actual boss preview and battle renderer: ally portrait/status, escaped name and flee command OK');

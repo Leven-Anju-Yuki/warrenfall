@@ -7,12 +7,12 @@
       "nickname": "le Lapin Neige",
       "rarity": "commun",
       "personality": "Calme, bienveillant et protecteur.",
-      "story": "Azur vit sur les sommets enneigés du Royaume Polaire. Il aide les animaux perdus à retrouver leur chemin pendant les tempêtes.",
+      "story": "Azur a grandi près des bornes du Royaume Polaire, là où une piste effacée par la neige peut condamner un voyageur. Il a appris à reconnaître les voix avant les visages et porte encore la clochette d'un convoi qu'il n'a pas réussi à rejoindre. Depuis, il ne ferme jamais un refuge tant qu'une lumière reste dehors. Jack Frost ouvre les chemins en altitude ; Azur s'assure que les plus lents puissent aussi les emprunter.\n\nLors de la Grande Récolte, il a accueilli des fuyards du Grand Potager. Certains avaient peur de ses dents plus que du froid. Il a d'abord voulu les rassurer avec des promesses, puis compris qu'ils demandaient des garanties. Avec Brutus, il a établi des haltes où personne ne peut être traité comme une provision. Sa douceur n'est pas une neutralité : il refuse de livrer ceux qui lui ont confié leur nom.",
       "accessory": "Écharpe de givre enchantée.",
       "likes": [
         "Les flocons de neige",
         "Les nuits étoilées",
-        "Le chocolat chaud"
+        "Les veillées au refuge"
       ],
       "dislikes": [
         "La chaleur",
@@ -44,16 +44,17 @@
       "nickname": "le Lapin Gourmand",
       "rarity": "commun",
       "personality": "Jovial, gourmand et optimiste.",
-      "story": "Caramel connaît tous les champs de carottes du royaume. On raconte qu'il peut sentir une carotte fraîche à plusieurs kilomètres.",
+      "story": "Caramel connaissait les vergers par leurs odeurs bien avant de savoir lire leurs noms. Il préparait des paniers pour les voisins absents et retrouvait toujours un invité oublié au bout d'une table. Sa réputation de gourmand lui plaisait : personne ne lui demandait alors de réfléchir à ce qu'il mettait dans ses réserves.\n\nCette insouciance s'est brisée lorsqu'une voix, sous une bâche de récolte, lui a demandé de ne pas refermer le panier. Caramel a reconnu une personne là où il n'avait appris à voir qu'un repas. Il parcourt maintenant ses anciens chemins pour distinguer les cultures partagées des terres habitées et corriger ses cartes. Brutus reste méfiant envers lui ; Caramel ne réclame pas son pardon. Il veut qu'un festin puisse redevenir une fête sans que quelqu'un ait dû disparaître pour le préparer.",
       "accessory": "Sacoche à friandises.",
       "likes": [
-        "Les carottes",
-        "Les gâteaux",
-        "Les pique-niques"
+        "Les récoltes partagées",
+        "Les paniers de fête",
+        "Les pique-niques entre voisins"
       ],
       "dislikes": [
-        "Être à jeun",
-        "Les légumes amers"
+        "Le gaspillage",
+        "Les invités oubliés",
+        "Les réserves prises sans accord"
       ],
       "quote": "On réfléchit toujours mieux après une bonne collation !",
       "power": "Cherche-Trésor : augmente les récompenses obtenues.",
@@ -81,7 +82,7 @@
       "nickname": "le Lapin Chocolat",
       "rarity": "commun",
       "personality": "Élégant, fiable et discipliné.",
-      "story": "Mocha est l'horloger officiel du royaume. Personne n'est aussi ponctuel que lui.",
+      "story": "Mocha entretient les horloges qui règlent les portes, les marchés et les convois de Warrenfall. Petit, il réparait les montres que les autres jugeaient irréparables ; adulte, il a fini par croire qu'un royaume fonctionnait comme un mécanisme bien ordonné. La cloche de la Grande Récolte a sonné à l'heure exacte grâce à lui. C'est ce souvenir qui l'empêche désormais de confondre ponctualité et justice.\n\nIl conserve dans son atelier le cadran de cette cloche, sans aiguilles. Avec Spark, il construit des signaux d'alerte accessibles aux villages comme aux potagers libres. Épi-Dor lui fournit les horaires nécessaires à l'évacuation des semences, mais refuse de lui livrer les positions de la Ligue. Mocha apprend à accepter cette limite. Il voudrait encore tout réparer ; il sait maintenant que certaines réparations commencent par reconnaître ce que l'on a contribué à faire.",
       "accessory": "Montre à gousset dorée.",
       "likes": [
         "Les mécanismes",
@@ -120,7 +121,7 @@
       "nickname": "le Lapin Panda",
       "rarity": "commun",
       "personality": "Sage, patient et méditatif.",
-      "story": "Bambou habite les Jardins Silencieux où il passe son temps à méditer sous les arbres géants.",
+      "story": "Dans les Jardins Silencieux, Bambou apprend à écouter assez longtemps pour ne pas prendre sa première impression pour une vérité. On vient chercher ses conseils, mais aussi s'asseoir près de lui sans avoir à raconter immédiatement ce qui fait mal. Il garde une place vide à chaque cercle de parole : celle de la personne qui n'a pas encore osé venir.\n\nAu début du soulèvement, il a demandé aux légumes de déposer leurs armes avant de les entendre. Shogun Aubergine lui a répondu que la paix ne pouvait pas exiger d'abord le désarmement des plus menacés. Bambou a changé les règles de son jardin. Les délégations y entrent désormais avec leurs protections, et personne ne doit pardonner pour être écouté. Il reste patient, mais n'appelle plus patience le fait de laisser durer une violence.",
       "accessory": "Collier de bambou sacré.",
       "likes": [
         "La méditation",
@@ -161,7 +162,7 @@
       "nickname": "le Lapin Renard",
       "rarity": "commun",
       "personality": "Malin, curieux et aventurier.",
-      "story": "Flamme explore les ruines anciennes à la recherche de passages secrets et d'artefacts oubliés.",
+      "story": "Flamme explore les galeries murées et les anciennes routes que les cartes royales ont oubliées. Il préfère une énigme récalcitrante à un trésor facile, et remplit ses carnets de croquis que Mocha est souvent le seul à déchiffrer. Koda lui reproche ses détours ; il répond que les passages de secours sont généralement des détours que quelqu'un a pris au sérieux.\n\nSous les archives du Grand Potager, Flamme a découvert des bornes gravées bien avant les premiers jardins lapins. Elles portaient des noms de familles végétales. Cette découverte ne crée pas leurs droits : elle dément simplement les récits qui les niaient. Il cherche les autres bornes avec Zukk et restitue les objets funéraires qu'il aurait autrefois appelés du butin. Le mystère qui l'obsède n'est plus seulement de savoir où mène une porte, mais qui l'a condamnée et qui a été enfermé derrière.",
       "accessory": "Foulard des explorateurs.",
       "likes": [
         "Les cartes au trésor",
@@ -206,7 +207,7 @@
       "nickname": "le Lapin Tigre",
       "rarity": "commun",
       "personality": "Courageux, loyal et protecteur.",
-      "story": "Ancien gardien des plaines dorées, Koda défend ses amis contre tous les dangers.",
+      "story": "Koda a prêté serment dans les Plaines Dorées : aucun compagnon ne devait être laissé seul face au danger. Il a longtemps cru que ce serment désignait les habitants inscrits aux registres du royaume. Lorsqu'il a rencontré Brutus protégeant une colonne de réfugiés, il a vu la même détermination que dans les rangs de ses propres gardes.\n\nIl a depuis modifié la formule que ses recrues apprennent : on protège des vies, pas une liste de sujets. Cela lui a coûté l'estime de plusieurs anciens officiers et lui vaut encore des affrontements avec les patrouilles de la Ligue, qui ne peuvent pas se fier à sa seule parole. Wushi l'aide à former des escortes capables de couvrir une retraite plutôt que de rechercher la victoire à tout prix. Koda demeure un combattant ; sa peur la plus secrète est d'obéir de nouveau au mauvais ordre en croyant être loyal.",
       "accessory": "Bandeau du guerrier ancien.",
       "likes": [
         "Les entraînements",
@@ -253,7 +254,7 @@
       "nickname": "le Lapin Galaxie",
       "rarity": "rare",
       "personality": "Mystérieux, intelligent et rêveur.",
-      "story": "Nova viendrait d'une constellation lointaine. Il semble connaître l'avenir à travers les étoiles.",
+      "story": "Nova a été trouvé au pied d'une tour d'observation, une nuit où les étoiles semblaient avoir changé de place. Il ne confirme ni ne dément son origine lointaine. Ses carnets contiennent des ciels qui n'existent pas encore et d'autres que personne ne se souvient avoir vus. Les habitants viennent lui demander l'avenir ; il préfère leur apprendre à reconnaître une constellation par eux-mêmes.\n\nLa Grande Récolte a traversé une nuit parfaitement ordinaire. Nova n'avait lu aucun avertissement dans les étoiles, et cette absence a brisé son assurance. Depuis, il refuse de présenter une prédiction comme un destin. Il partage avec Solaria les relevés des saisons et avec Épi-Dor les observations utiles aux jardins de semences. Il ne sait pas si les deux peuples réussiront à vivre ensemble. Il veille pour qu'ils aient encore des lendemains où essayer.",
       "accessory": "Cape cosmique constellée.",
       "likes": [
         "Observer les étoiles",
@@ -300,7 +301,7 @@
       "nickname": "la Gardienne des Cerisiers",
       "rarity": "rare",
       "personality": "Douce, créative et bienveillante.",
-      "story": "Sakura protège les Bosquets Fleuris, où les pétales magiques tombent toute l'année. Les habitants disent que les fleurs s'ouvrent sur son passage.",
+      "story": "Sakura protège les Bosquets Fleuris, où chaque cerisier porte le souvenir d'un départ ou d'un retour. Elle dessine les fleurs avant leur chute et conserve les dessins que les voyageurs lui confient. Ses pétales curatifs lui ont donné une réputation de douceur sans faille ; ceux qui travaillent avec elle connaissent aussi sa ténacité lorsqu'on traite un être vivant comme une ressource disponible.\n\nAprès la Grande Récolte, elle a accueilli des blessés des deux camps. Tomarak lui a demandé pourquoi les plantes devaient être soignées pour avoir le droit d'être reconnues. Elle n'a pas su répondre et a ouvert son jardin aux soigneurs de la Ligue, sans leur demander de renier leur cause. Leurs méthodes les opposent souvent. Sakura défend une règle commune : aucun soin, aucune expérience et aucun prélèvement ne peuvent se faire sans l'accord de celui qui en supporte le prix.",
       "accessory": "Couronne de fleurs éternelles.",
       "likes": [
         "Les fleurs de cerisier",
@@ -342,7 +343,7 @@
       "nickname": "le Génie de l'Éclair",
       "rarity": "rare",
       "personality": "Énergique, curieux et inventeur.",
-      "story": "Spark passe ses journées à construire des gadgets étranges qui fonctionnent une fois sur deux... mais quand ils marchent, ils sont incroyables.",
+      "story": "Spark a construit son premier paratonnerre pour éclairer l'atelier pendant les coupures d'hiver. Depuis, il poursuit l'idée d'une invention qui rende la vie plus facile à tout le monde. Ses essais ratés font rire ses voisins ; il note pourtant chaque panne, car une machine amusante dans un atelier peut devenir dangereuse entre de mauvaises mains.\n\nUn de ses anciens automates a servi à arracher les clôtures d'un potager habité. Spark ne l'avait pas conçu pour cela, mais il refuse de se croire quitte pour autant. Avec Mocha et Elf Rabbit, il remplace ses machines fermées par des mécanismes réparables dont les plans sont publics. Brutus accepte de tester leurs dispositifs d'évacuation. Spark apprend à poser une question avant chaque démonstration : qui pourra arrêter sa machine si elle sert à faire du mal ?",
       "accessory": "Lunettes électromécaniques.",
       "likes": [
         "Les inventions",
@@ -385,7 +386,7 @@
       "nickname": "le Sage des Bois",
       "rarity": "commun",
       "personality": "Discret, observateur et patient.",
-      "story": "Myco connaît tous les sentiers cachés de la forêt. Il peut passer des heures à écouter la nature sans dire un mot.",
+      "story": "Myco habite les Bois Profonds, près des vieux réseaux qui relient racines, champignons et sources. Pendant des années, il a pris les vibrations du sol pour une musique sans paroles. Il en connaissait les variations sans comprendre qu'elles pouvaient porter des noms, des appels et des deuils. La voix de la Ligue a donné un sens à des silences qu'il croyait paisibles.\n\nIl guide aujourd'hui les voyageurs sur des sentiers ouverts avec l'accord de leurs habitants. Zukk lui apprend les signes que les patrouilles végétales laissent dans les haies ; Myco lui montre les chemins que les cartes des lapins ne mentionnent pas. Il peut étouffer un cri de ralliement pour éviter une escalade, mais ne prétend pas faire taire une revendication. Son plus grand travail est d'apprendre quand traduire, et quand laisser ceux qui parlent être entendus directement.",
       "accessory": "Chapeau champignon ancien.",
       "likes": [
         "Les forêts",
@@ -420,7 +421,7 @@
       "nickname": "le Chasseur de Trésors",
       "rarity": "commun",
       "personality": "Audacieux, charmeur et aventureux.",
-      "story": "Corsaire écume les mers à la recherche d'artefacts légendaires. Sa carte au trésor semble toujours changer mystérieusement.",
+      "story": "Corsaire navigue avec une carte dont les îles changent de place après chaque tempête. Il affirme qu'elle cherche un trésor ; son équipage soupçonne qu'elle recherche surtout les endroits où quelqu'un a besoin d'un passage. Audacieux et charmeur, il sait ouvrir une négociation comme on ouvre une voile, mais garde dans sa cabine les comptes de ses anciennes cargaisons.\n\nParmi elles figurent des végétaux transportés comme de simples marchandises. Il a commencé à retrouver les survivants après avoir croisé Bananax sur un quai déserté. Corsaire ne peut pas rendre les années perdues ; il peut restituer les registres, financer des traversées et refuser les contrats qui recommenceraient la même histoire. Sa fortune sert désormais aussi à cela. Il reste un chasseur de trésors, mais a appris qu'une personne sauvée ne devient pas pour autant sa propriété ni sa débitrice.",
       "accessory": "Chapeau pirate du Cap des Brumes.",
       "likes": [
         "Les trésors",
@@ -450,11 +451,11 @@
       "combatFacing": "right"
     },
     "nopal": {
-      "name": "NOPAL",
+      "name": "Nopal",
       "nickname": "le Voyageur des Dunes",
       "rarity": "rare",
       "personality": "Débrouillard, optimiste et généreux.",
-      "story": "Nopal traverse les déserts brûlants pour guider les voyageurs perdus vers les oasis cachées.",
+      "story": "Nopal connaît les dunes à la façon dont le vent y déplace les ombres. Il a grandi autour d'une oasis trop petite pour tous les convois qui la traversaient, et porte un carnet de routes transmis par plusieurs générations de guides. Chaque page contient une indication d'eau, mais aussi le nom de ceux qui entretiennent la source.\n\nQuand des cultures éveillées ont été exclues des puits réservés aux sujets du royaume, Nopal a continué à leur porter de l'eau. Les gardes lui ont reproché d'aider la Ligue ; il a répondu que la soif ne demandait pas de bannière. Il travaille avec Patator à rouvrir des canaux abandonnés et compte chaque réserve pour que les promesses restent tenables. Son optimisme n'efface pas la pénurie. Il consiste à chercher une autre route avant d'accepter que les mêmes soient encore sacrifiés.",
       "accessory": "Poncho cactus porte-bonheur.",
       "likes": [
         "Les couchers de soleil",
@@ -494,7 +495,7 @@
       "nickname": "le Messager de la Lune",
       "rarity": "epique",
       "personality": "Mystérieux, intelligent et calme.",
-      "story": "Umbra apparaît seulement certaines nuits. Selon la légende, il voyage à travers les rêves pour transmettre des messages oubliés.",
+      "story": "Umbra apparaît sur les chemins nocturnes avec des messages dont il ne révèle jamais l'auteur sans permission. Les habitants disent qu'il traverse les rêves ; lui parle de portes que l'on ne doit pas ouvrir de force. Il connaît les maisons dont les lanternes restent éteintes pour une bonne raison, et ne confond pas l'obscurité avec le mal.\n\nAprès la Grande Récolte, Shinobi Oignon lui a confié des témoignages que leurs auteurs craignaient de livrer à un tribunal lapin. Umbra a accepté de les porter, pas de les modifier pour les rendre plus confortables à entendre. Denghua l'aide à indiquer les refuges sans dévoiler ceux qui s'y cachent. Sandman lui demande parfois d'approcher Peatch Black, mais Umbra refuse d'entrer dans un rêve qui ne l'y a pas invité. Même une bonne cause n'autorise pas toutes les portes.",
       "accessory": "Pendentif lunaire antique.",
       "likes": [
         "Les étoiles",
@@ -538,11 +539,11 @@
       "combatFacing": "right"
     },
     "archy": {
-      "name": "ARCHY",
+      "name": "Archy",
       "nickname": "l'Alchimiste Fantasque",
       "rarity": "epique",
       "personality": "Brillant, maladroit et passionné.",
-      "story": "Archy cherche depuis toujours la formule ultime. Malheureusement, ses expériences produisent parfois des résultats totalement inattendus.",
+      "story": "Archy collectionne les formules inachevées et les éprouvettes dont personne n'ose plus retirer le bouchon. Son enthousiasme a longtemps précédé sa prudence. Il voulait comprendre l'énergie ancienne du sous-sol pour soulager les besoins du royaume, sans toujours se demander qui avait accepté de servir à ses expériences.\n\nLe soulèvement lui a retiré cette excuse. Les légumes ne sont pas un problème d'alchimie à corriger, et leur conscience n'est pas une maladie dont il faudrait les guérir. Archy le répète désormais à ceux qui lui commandent une potion de retour à l'ordre. Avec Doctor Stitch et Sakura, il cherche plutôt à réparer les terres et à soigner les blessures sans effacer les volontés. Tomarak partage certains de ses travaux, jamais sa confiance entière. Archy garde ses erreurs dans ses carnets : les détruire serait encore prétendre qu'elles n'ont blessé personne.",
       "accessory": "Ceinture remplie de fioles magiques.",
       "likes": [
         "Les expériences",
@@ -585,11 +586,11 @@
       "combatFacing": "right"
     },
     "solaria": {
-      "name": "SOLARIA",
+      "name": "Solaria",
       "nickname": "Gardienne du Soleil",
       "rarity": "epique",
       "personality": "Solaria est chaleureuse, courageuse et inspirante.",
-      "story": "Au sommet du Mont Hélios se trouve le Sanctuaire du Premier Soleil. Selon les légendes, Solaria y est née lorsqu'une étoile est tombée du ciel et a fusionné avec un jeune lapin. Depuis ce jour, elle protège la lumière du royaume contre les créatures qui veulent plonger le monde dans une nuit éternelle.",
+      "story": "Au Sanctuaire du Premier Soleil, on raconte qu'une étoile tombée sur le mont Hélios s'unit à une jeune lapine pour donner naissance à Solaria. Elle porte cette lumière comme une responsabilité, non comme une preuve qu'elle aurait toujours raison. Sa première mission fut de délivrer des villages enfermés dans une nuit sans fin ; Umbra lui apprit ensuite qu'une nuit choisie pouvait, elle aussi, être un refuge.\n\nLors des premières assemblées de la Ligue, Solaria avait illuminé la salle pour rassurer les délégués. Plusieurs ne supportaient pas cette clarté. Elle a baissé sa lumière et laissé d'autres allumer leurs lampes. Depuis, elle soutient l'ouverture des réserves consenties et la reconnaissance des potagers libres, sans prétendre parler à leur place. Nova lui rappelle qu'une aube n'efface pas ce qui s'est passé pendant la nuit. Elle veut en faire un commencement, pas un oubli.",
       "accessory": "Diadème solaire, Cape blanche et or, Médaillon représentant un soleil.",
       "likes": [
         "Les levers de soleil",
@@ -636,11 +637,11 @@
       "combatFacing": "right"
     },
     "meli": {
-      "name": "MELI",
+      "name": "Meli",
       "nickname": "la Reine du Miel",
       "rarity": "epique",
       "personality": "Travailleuse, gentille et protectrice.",
-      "story": "Meli veille sur les Prairies Dorées où les abeilles géantes produisent un miel aux propriétés magiques.",
+      "story": "Meli veille sur les Prairies Dorées, où les grandes abeilles choisissent les fleurs qu'elles pollinisent et les réserves qu'elles peuvent partager. Son titre de Reine du Miel ne lui donne aucun pouvoir sur elles : il désigne celle qui entretient les abris et répond des accords passés avec les villages. Elle aime les fêtes dont on voit aussi les petites mains dans les remerciements.\n\nLorsque les jardins de la Ligue ont fermé leurs haies aux récolteurs, les routes de pollinisation ont été coupées à leur tour. Meli a négocié des passages avec Brutus et Yuehua, puis fait consigner les engagements par Mocha. Personne n'a dû offrir sa récolte pour conserver le droit d'être protégé. Elle espère que ces accords modestes survivront aux grands discours. Une paix se reconnaît aussi à ce qu'on peut planter sans avoir peur de demain.",
       "accessory": "Écharpe rayée des Apiculteurs Royaux.",
       "likes": [
         "Les fleurs",
@@ -649,7 +650,8 @@
       ],
       "dislikes": [
         "Les pollueurs",
-        "La paresse"
+        "Le travail imposé",
+        "Les promesses qui épuisent les autres"
       ],
       "quote": "Chaque petite aide compte.",
       "power": "Essaim Protecteur : invoque des abeilles qui défendent l'équipe.",
@@ -687,7 +689,7 @@
       "rarity": "legendaire",
       "event": "halloween",
       "personality": "Mystérieux, intelligent, solitaire et manipulateur.",
-      "story": "Autrefois gardien des rêves obscurs, Peatch Black avait pour mission d'aider les jeunes lapins à affronter leurs peurs. Avec le temps, il fut oublié par le royaume tandis que les autres gardiens devenaient célèbres. Blessé par cet abandon, il se réfugia dans les Ombrefugues, où il apprit à maîtriser les cauchemars eux-mêmes. Aujourd'hui encore, il prétend protéger les lapins en leur enseignant le courage à travers leurs peurs les plus profondes.",
+      "story": "Peatch Black gardait les rêves obscurs avant que les fêtes du royaume ne célèbrent surtout ceux qui apportaient des présents et de la lumière. Oublié, il s'est retiré dans les Ombrefugues. Il y a appris à donner une forme aux peurs, puis s'est convaincu qu'effrayer les autres était encore une manière de les protéger. Plusieurs voyageurs portent les traces de ces leçons qu'ils n'avaient pas demandées.\n\nLa Grande Récolte lui a montré des cauchemars qu'il n'avait pas créés. Il ne pouvait pas les vaincre en répétant à leurs victimes de devenir plus courageuses. Sandman lui propose de reprendre son ancien rôle, mais les excuses ne suffisent pas à rendre la confiance. Peatch Black accompagne désormais certains rêveurs seulement lorsqu'ils l'appellent. Son orgueil résiste encore ; il doit apprendre que l'on ne devient pas indispensable en empêchant les autres de dormir sans soi.",
       "accessory": "Sceptre d'Obsidienne des Songes.",
       "likes": [
         "La nuit",
@@ -741,7 +743,7 @@
       "nickname": "le Gardien du Grand Hiver",
       "rarity": "legendaire",
       "personality": "Généreux, protecteur, chaleureux et courageux.",
-      "story": "Santa Rabbit est le plus ancien gardien du royaume. Derrière son apparence de géant au cœur tendre se cache un ancien guerrier du Nord qui protégeait autrefois les villages contre les tempêtes éternelles. Aujourd'hui, il parcourt le monde avec son immense sac enchanté afin d'apporter espoir, cadeaux et réconfort aux jeunes lapins pendant les longues nuits d'hiver.",
+      "story": "Les plus anciennes chroniques appellent Santa Rabbit le Gardien du Grand Hiver. Avant les cortèges et les cadeaux, il escortait les villages menacés par les tempêtes éternelles. Krampus, son frère, couvrait leurs arrières. Les récits ont fait de son sac une réserve infinie ; les archives de Mrs Claus racontent surtout des villages qui y déposaient volontairement de quoi secourir les autres.\n\nCe portrait ancestral et le Santa Rabbit de l'atelier racontent le même gardien, à des époques différentes. Son immense mémoire n'est pourtant pas une autorité suffisante pour décider à la place des vivants. Lorsque Carotus lui a montré des familles absentes de ses registres de secours, Santa a dû reconnaître que sa générosité avait des frontières qu'il n'avait jamais examinées. Il a rouvert ses routes aux potagers libres. Il reste à faire de cette promesse une habitude qui ne dépende pas de sa seule présence.",
       "accessory": "Marteau Runique du Solstice.",
       "likes": [
         "Les cadeaux",
@@ -812,7 +814,7 @@
         "noel"
       ],
       "personality": "Bienveillant, sage, courageux et protecteur.",
-      "story": "Chaque année, Easter King réveille les fleurs endormies et protège les traditions du Printemps. Son bâton ancien renferme un Cristal d'Œuf Primordial capable de répandre l'espoir dans tout le royaume.",
+      "story": "Easter King porte le Cristal d'Œuf Primordial depuis le réveil du premier jardin de printemps. Son bâton ne commande pas à la vie : il aide les germes à trouver la force de traverser le froid. Chaque année, des familles lui confient un œuf vide gravé du nom de ceux qui leur manquent. Il les conserve dans une galerie que les Egg Guardians surveillent depuis des siècles.\n\nAu conseil des saisons, Carotus lui a demandé pourquoi les œufs avaient des sanctuaires tandis que les semences de son peuple remplissaient des entrepôts. Easter King a fait ouvrir une salle de refuge pour les graines menacées, sous la garde de leurs propres communautés. Ce geste ne règle ni les terres perdues ni les récoltes passées. Le Gardien du Printemps veut désormais protéger les commencements sans exiger qu'ils ressemblent aux siens.",
       "accessory": "Bâton de l'Œuf Primordial.",
       "likes": [
         "Le printemps",
@@ -877,7 +879,7 @@
         "noel"
       ],
       "personality": "Curieuse, joyeuse, énergique et généreuse.",
-      "story": "La Reine des Souvenirs collecte les dents perdues des jeunes lapins car chacune renferme un souvenir précieux. Ses fées parcourent le monde afin de préserver les histoires que personne ne doit oublier.",
+      "story": "Tooth Fairy recueille les dents perdues auxquelles les jeunes lapins attachent leurs premiers souvenirs. Son palais est fait de tiroirs minuscules, chacun marqué d'un nom et d'une permission : certaines histoires peuvent être racontées, d'autres doivent simplement être gardées. Elle a longtemps cru que cette collection contenait la mémoire du royaume.\n\nLady Etheria lui a apporté un jour une enveloppe pleine de pelures gravées, seules traces d'un village végétal disparu. Aucune n'entrait dans ses tiroirs. Tooth Fairy a agrandi ses archives, puis appris avec Ossarium à noter qui manquait dans les récits officiels. Shinobi Oignon ne lui confie encore que des copies ; elle respecte sa prudence. Sa joie reste vive, mais elle ne promet plus que se souvenir suffira. Les souvenirs doivent aussi aider les vivants à obtenir réparation.",
       "accessory": "Couronne de plumes enchantées.",
       "likes": [
         "Les souvenirs",
@@ -942,7 +944,7 @@
         "noel"
       ],
       "personality": "Joueur, libre, aventureux et bienveillant.",
-      "story": "Jack Frost parcourt le royaume sur les vents glacés. Il dessine des cristaux de givre sur les fenêtres et protège les terres enneigées contre les créatures qui menacent l'hiver.",
+      "story": "Jack Frost dessine des chemins de givre sur les fenêtres et se laisse porter par des vents que les cartes ne savent pas retenir. Sa liberté a longtemps ressemblé à une plaisanterie sans conséquence. Un printemps, une gelée qu'il croyait légère a fermé la route d'un convoi et abîmé des abris végétaux. Azur l'a aidé à dégager les passages ; personne ne lui a demandé de cesser d'aimer l'hiver, seulement d'en mesurer les effets sur les autres.\n\nIl travaille maintenant avec Mocha pour annoncer les changements de temps et avec Nopal pour acheminer des réserves là où le froid les rend inaccessibles. Il demeure joueur et déteste les hivers imposés autant que les étés sans répit. Pour lui, protéger une saison signifie laisser chacun s'y préparer, pas transformer tout le royaume en terrain de jeu.",
       "accessory": "Bâton de Givre Cristallin.",
       "likes": [
         "La neige",
@@ -1007,7 +1009,7 @@
         "noel"
       ],
       "personality": "Silencieux, sage, bienveillant et mystérieux.",
-      "story": "Sandman protège les rêves des lapins pendant leur sommeil. Grâce à son sable magique, il crée des rêves merveilleux capables d'apporter du courage même aux plus craintifs.",
+      "story": "Sandman transporte son sable dans des fioles scellées par des fils de lumière. Il façonne des rêves où les lapins retrouvent des lieux aimés, mais n'a jamais su fabriquer une nuit capable de remplacer une sécurité réelle. À son retour des Ombrefugues, il a découvert combien Peatch Black s'était éloigné de leur ancienne promesse : accompagner les peurs, pas s'en servir pour gouverner.\n\nDepuis la Grande Récolte, Sandman écoute aussi les songes des réfugiés végétaux. Il n'y entre qu'invité et n'efface aucun souvenir pour rendre un récit plus supportable aux autres. Umbra porte ses messages aux familles séparées. Sandman voudrait réconcilier les anciens gardiens, mais il sait que ceux qu'ils ont blessés ne leur doivent pas ce dénouement. Le repos qu'il offre est un abri provisoire d'où chacun peut repartir librement.",
       "accessory": "Bourse de sable doré.",
       "likes": [
         "Les rêves",
@@ -1070,7 +1072,7 @@
       "nickname": "le Gardien de la Coquille Sacrée",
       "rarity": "rare",
       "personality": "Stoïque, loyal, patient et extrêmement protecteur.",
-      "story": "Les Egg Guardians furent sculptés il y a des millénaires par les premiers bâtisseurs du Royaume de Pâques. Taillés dans d'anciens monolithes de pierre sacrée, ils gardent les passages secrets menant aux chambres où sont conservés les Œufs Primordiaux. Leur visage, gravé directement dans la roche, change d'expression selon les dangers qu'ils perçoivent. La plupart restent immobiles pendant des siècles, mais lorsqu'une menace approche du royaume, ils s'éveillent et reprennent leur devoir ancestral.",
+      "story": "Les Egg Guardians furent taillés dans les monolithes des premiers bâtisseurs du Royaume de Pâques. Leurs visages de pierre changent lorsque la vie qu'ils protègent est menacée. Celui que les voyageurs appellent simplement Egg Guardian a veillé si longtemps sur une même porte qu'il avait fini par confondre l'ordre de la protéger avec celui de la maintenir fermée.\n\nLorsqu'une délégation végétale chercha refuge avec des semences menacées, il demanda d'abord où étaient leurs œufs. Easter King lui fit relire la rune la plus ancienne de son serment : elle disait « les commencements », sans nommer d'espèce. Le gardien a entrouvert le passage, puis demandé aux réfugiés comment ils souhaitaient être protégés. Ses siècles d'obéissance ne disparaissent pas en une décision. Il apprend lentement que garder une porte oblige aussi à savoir pour qui elle doit s'ouvrir.",
       "accessory": "Gravures tribales sacrées et runes anciennes.",
       "likes": [
         "Le calme",
@@ -1114,7 +1116,7 @@
       "rarity": "epique",
       "event": "noel",
       "personality": "Généreux, chaleureux, protecteur et jovial.",
-      "story": "Chaque hiver, Santa Rabbit parcourt le royaume afin de distribuer des cadeaux aux jeunes lapins. Son sac magique semble contenir une réserve infinie de présents.",
+      "story": "À l'atelier de Noël, Santa Rabbit paraît moins imposant que dans les chroniques du Grand Hiver. C'est pourtant le même gardien, dont les anciennes armures reposent sous les établis. Son sac relie les réserves offertes par les villages ; Mrs Claus sait mieux que personne combien de mains se cachent derrière chaque miracle.\n\nDepuis que la Ligue a nommé ceux que les anciennes tournées ignoraient, les listes de cadeaux ne comportent plus seulement les noms des familles lapines. Des ateliers végétaux choisissent eux-mêmes ce qu'ils souhaitent recevoir ou partager, et peuvent refuser sans être rayés des routes de secours. Santa travaille avec Jinfu à rendre ces échanges moins dépendants des fêtes. Il redoute de redevenir une belle légende qui réconforte un soir sans rien changer au lendemain.",
       "accessory": "Sac enchanté de Noël.",
       "likes": [
         "Les cadeaux",
@@ -1170,7 +1172,7 @@
       "rarity": "epique",
       "event": "noel",
       "personality": "Patiente, douce, organisée et attentionnée.",
-      "story": "Mère Noël veille au bon fonctionnement de l'atelier. Rien ne quitte le Pôle Nord sans son approbation et ses célèbres biscuits sont appréciés dans tout le royaume.",
+      "story": "Mrs Claus connaît le nom des artisans derrière les jouets et celui des villages derrière les provisions. Elle organise l'atelier, partage les tâches et garde les recettes de plusieurs générations. Sa patience n'est pas une manière de tout accepter : quand une préparation manque, elle cherche d'abord ce qui a épuisé ceux qui devaient la faire.\n\nAprès la Grande Récolte, elle a relu ses carnets avec Caramel. Certaines expressions, devenues familières, cachaient l'origine de ce qui était livré. Elle a changé ses fournisseurs et renégocié les recettes de fête avec les communautés concernées, sans leur demander de sacrifier les leurs pour sauver une tradition. Les nouveaux accords sont plus difficiles à organiser qu'une ancienne commande. Mrs Claus les défend précisément pour cela : une habitude commode ne mérite pas d'être gardée au prix de quelqu'un d'autre.",
       "accessory": "Livre de recettes enchanté.",
       "likes": [
         "La pâtisserie",
@@ -1218,7 +1220,7 @@
       "rarity": "rare",
       "event": "noel",
       "personality": "Créatif, rapide, enthousiaste et travailleur.",
-      "story": "Elf Rabbit fabrique les jouets les plus réputés du royaume. Ses créations peuvent aussi bien divertir que protéger ceux qui les reçoivent.",
+      "story": "Elf Rabbit a appris son métier en réparant les jouets que les enfants rapportaient plutôt qu'en fabriquant des merveilles neuves. Il croit qu'un objet bien conçu doit pouvoir être compris par d'autres mains. Les tours de son atelier sont célèbres ; ses notices, couvertes de dessins patients, sont son véritable orgueil.\n\nLorsque Spark lui a parlé des machines détournées contre les potagers, Elf Rabbit a cessé de considérer la destination d'une invention comme l'affaire du seul acheteur. Il fabrique désormais des ponts démontables, des chariots de secours et des protections avec ceux qui les utiliseront. Brutus teste leur solidité, Mocha leurs mécanismes. Son travail ne met pas fin à la guerre, mais il souhaite qu'une communauté puisse se reconstruire sans rester dépendante du royaume qui l'a blessée.",
       "accessory": "Ceinture d'artisan.",
       "likes": [
         "Les outils",
@@ -1260,7 +1262,7 @@
       "rarity": "rare",
       "event": "noel",
       "personality": "Loyal, énergique, courageux et serviable.",
-      "story": "Grâce à ses immenses bois magiques, Reindeer Rabbit guide les voyageurs dans les tempêtes hivernales et accompagne Santa Rabbit lors de ses expéditions.",
+      "story": "Les bois magiques de Reindeer Rabbit captent les repères lumineux que les tempêtes effacent. Il accompagne Santa depuis assez longtemps pour reconnaître une vallée à l'écho d'une cloche, mais garde dans son harnais les rubans de plusieurs voyages dont tous les passagers ne sont pas revenus. Son énergie cache une peur tenace de perdre encore quelqu'un en route.\n\nLes fermetures de frontières après la Grande Récolte ont séparé des familles végétales de leurs jardins. Reindeer a continué les traversées avec les guides choisis par ces familles, même lorsque leurs noms ne figuraient sur aucun registre royal. Nopal lui rappelle de ménager les convois ; Azur prépare les haltes. Le Messager des Neiges voudrait que ses bois annoncent toujours un retour possible, jamais l'arrivée de ceux qui viennent reprendre les fugitifs.",
       "accessory": "Bois enchantés du Nord.",
       "likes": [
         "Le froid",
@@ -1302,7 +1304,7 @@
       "rarity": "epique",
       "event": "halloween",
       "personality": "Sévère, juste, protecteur et inflexible.",
-      "story": "Frère oublié de Santa Rabbit, Krampus parcourt les terres gelées lorsque le solstice approche. Là où Santa récompense la bonté, Krampus rappelle les règles anciennes. Malgré sa réputation effrayante, il protège les jeunes lapins des véritables menaces et veille à ce que chacun tire des leçons de ses erreurs.",
+      "story": "Krampus était aux côtés de son frère lorsque les premières tempêtes du Grand Hiver menaçaient les villages. Santa portait les réserves ; lui gardait les cols et rappelait les engagements pris autour du feu. Les siècles ont fait de sa silhouette un épouvantail pour les enfants. Il déteste cette légende, qui transforme la protection des plus faibles en menace pour obtenir leur obéissance.\n\nLa Ligue lui a demandé de juger les actes de ceux que le royaume honorait encore comme des héros. Krampus a accepté d'entendre les témoins, pas de décider si les légumes avaient mérité leur liberté. Cette liberté ne dépend pas de son verdict. Il s'oppose à Ailula quand un accord dispense les puissants de répondre de leurs actes, et à Carotus quand la colère fait oublier un innocent. Sa sévérité commence par les règles qu'il impose aux siens.",
       "accessory": "Bâton runique du Solstice.",
       "likes": [
         "La discipline",
@@ -1348,7 +1350,7 @@
       "rarity": "mythique",
       "event": "halloween",
       "personality": "Charismatique, élégant, mystérieux et calculateur.",
-      "story": "Protecteur des anciennes légendes d'Halloween, Lord Noctis règne sur les Brumes Rouges. Malgré son apparence inquiétante, il maintient l'équilibre entre le monde des vivants et celui des ombres.",
+      "story": "Lord Noctis règne sur les Brumes Rouges, où les chemins changent avec les anciennes promesses. Il connaît les pactes qui empêchent les ombres de franchir certaines portes et les noms que les familles préfèrent garder loin du soleil. Son élégance rassure autant qu'elle inquiète : Noctis sait obtenir une confidence sans jamais élever la voix.\n\nLes archives de ses domaines contiennent pourtant des droits de récolte qu'il avait longtemps traités comme de simples héritages. Il les a ouverts aux délégués de la Ligue et renoncé à ceux qui prétendaient posséder des êtres vivants. Ailula reconnaît en lui un interlocuteur habile, pas un allié assuré. Noctis doit apprendre à perdre un privilège sans présenter cette perte comme un sacrifice héroïque. Son plus difficile adversaire reste la facilité avec laquelle un seigneur peut appeler ordre ce qui lui profite.",
       "accessory": "Couronne vampirique de rubis.",
       "likes": [
         "La nuit",
@@ -1409,7 +1411,7 @@
       "rarity": "mythique",
       "event": "halloween",
       "personality": "Douce, calme, mystérieuse et protectrice.",
-      "story": "Lady Etheria guide les âmes perdues vers les chemins de la lumière. Sa lanterne magique éclaire les voyageurs qui se perdent dans les brumes d'Halloween.",
+      "story": "Lady Etheria porte une lanterne qui n'oblige personne à suivre sa lumière. Elle attend à la lisière des brumes, là où les voyageurs ne savent plus s'ils cherchent un chemin ou un souvenir. Elle guide les esprits sans retenir ceux qui souhaitent encore dire adieu, et écoute les vivants qui n'ont pas trouvé de tombe où déposer une fleur.\n\nAprès la Grande Récolte, sa lanterne s'est remplie de noms végétaux absents des monuments du royaume. Elle les a confiés à Tooth Fairy et à Ossarium, avec l'accord de leurs proches. Plusieurs familles refusent encore que leurs souvenirs entrent dans des archives lapines ; Etheria respecte ce choix. Elle ne parle pas de réconciliation à ceux qui cherchent d'abord leurs disparus. Éclairer un passage ne doit pas servir à presser quelqu'un de laisser son histoire derrière lui.",
       "accessory": "Lanterne spectrale.",
       "likes": [
         "Les étoiles",
@@ -1470,7 +1472,7 @@
       "rarity": "mythique",
       "event": "halloween",
       "personality": "Sage, stoïque, juste et imposant.",
-      "story": "Gardien des royaumes oubliés, King Ossarium préserve les reliques et les souvenirs des héros tombés depuis longtemps.",
+      "story": "King Ossarium préserve les reliques des royaumes oubliés. Dans ses galeries, chaque arme est accompagnée d'un nom et d'un récit dont il indique aussi les lacunes. Il avait longtemps honoré les héros du royaume sans examiner ce que leurs victoires avaient coûté aux autres peuples.\n\nFlamme lui a rapporté les bornes du Grand Potager ; Etheria, des noms qu'aucune chronique ne contenait. Ossarium a réservé des salles aux témoignages végétaux, placées sous la responsabilité de ceux qui les confient. Il n'expose plus comme trophées les vestiges pris à leurs familles. Cette décision a mécontenté plusieurs lignées lapines auxquelles il était lié. Le Roi des Os refuse désormais qu'une mémoire soit jugée moins digne parce qu'elle n'a laissé ni armure ni squelette dans la terre.",
       "accessory": "Couronne d'os royale.",
       "likes": [
         "L'histoire",
@@ -1530,7 +1532,7 @@
       "rarity": "mythique",
       "event": "halloween",
       "personality": "Génial, excentrique, curieux et imprévisible.",
-      "story": "Doctor Stitch passe son temps à inventer des machines étranges et des créatures mécaniques qui finissent souvent par sauver Halloween.",
+      "story": "Doctor Stitch travaille lorsque les orages éclairent les fenêtres de son laboratoire. Ses créatures mécaniques sont nées d'un désir sincère de réparer ce qui était brisé, mais il a longtemps confondu l'affection qu'il leur portait avec le droit de choisir leur existence. Une de ses créations est partie sans demander son avis. Il garde sa place libre à l'établi.\n\nLe soulèvement des légumes a donné un nom à une question qu'il évitait : qu'arrive-t-il lorsque ceux que l'on considérait comme des choses disent non ? Avec Archy et Sakura, il prépare maintenant ses expériences avec des règles d'accord, de retrait et de responsabilité. Spark lui fournit des mécanismes que l'on peut arrêter sans les détruire. Stitch reste excentrique et impatient face aux limites techniques ; il essaie de ne plus traiter les limites des autres comme des pannes à réparer.",
       "accessory": "Sacoche d'inventions.",
       "likes": [
         "Les éclairs",
@@ -1590,11 +1592,11 @@
       "rarity": "mythique",
       "event": "halloween",
       "personality": "Protecteur, sauvage, loyal et courageux.",
-      "story": "Fenrabbit veille sur les forêts anciennes et protège les créatures de la nuit. Sous la pleine lune, sa puissance devient légendaire.",
+      "story": "Fenrabbit veille sur les anciennes forêts et suit les pistes que les habitants du jour ne voient pas. Sa réputation de Roi de la Pleine Lune vient des meutes qu'il a détournées des hameaux, non d'une couronne qu'on lui aurait remise. Il aime courir et pister, mais sait combien le mot chasse peut effrayer ceux qui ont été désignés comme des proies.\n\nLorsque Zukk a franchi la frontière des bois avec des réfugiés, Fenrabbit l'a d'abord poursuivi avant de comprendre ce qu'il protégeait. Ils ont établi depuis des signes de passage avec Myco. Aucun n'a renoncé à défendre les siens ; ils ont cessé de confondre toute présence étrangère avec une invasion. Fenrabbit réserve sa fureur aux véritables menaces. Sa force lui plaît moins que la possibilité de la retenir quand une silhouette surgit dans les fougères.",
       "accessory": "Collier de pierre lunaire.",
       "likes": [
         "La forêt",
-        "La chasse",
+        "Les pistes nocturnes",
         "La lune"
       ],
       "dislikes": [
@@ -1650,7 +1652,7 @@
       "rarity": "rare",
       "event": "nouvel_an_chinois",
       "personality": "Joyeux, généreux et malicieux ; il préfère partager la chance plutôt que la garder.",
-      "story": "Jinfu garde les enveloppes de vœux du Pavillon des Premières Lueurs. Chaque Nouvel An, il traverse le royaume pour distribuer des souhaits écrits à ceux qui n'osent plus espérer. Il croit que la prospérité commence par un repas partagé et un geste attentionné. Lorsque les légumes envahissent les jardins de fête, il rejoint Wushi pour protéger les provisions, tandis que Denghua éclaire leur chemin.",
+      "story": "Jinfu garde les enveloppes de vœux du Pavillon des Premières Lueurs. Il accompagne les cortèges pour porter les souhaits de ceux qui ne peuvent pas voyager et garde les enveloppes revenues sans destinataire. Sa chance tient moins à des miracles qu'à son talent pour remarquer qui manque encore à une table.\n\nAu premier Nouvel An après la Grande Récolte, une partie des provisions fut arrêtée sur une route revendiquée par la Ligue. Jinfu découvrit que les papiers du convoi décrivaient des habitants comme des marchandises. Il fit modifier le chargement, puis traversa avec l'accord des communautés concernées. Wushi protégea le passage et Denghua balisa les haltes. Jinfu continue de croire aux repas partagés, mais refuse qu'une fête demande à quelqu'un d'abandonner sa liberté pour y contribuer.",
       "accessory": "Enveloppes rouges et talisman doré de prospérité.",
       "likes": [
         "Les repas partagés",
@@ -1708,7 +1710,7 @@
       "rarity": "mythique",
       "event": "nouvel_an_chinois",
       "personality": "Fier, patient et protecteur ; il apprend à maîtriser sa force avant de l'utiliser.",
-      "story": "Longyun veille sur les nuages qui entourent le Pavillon des Premières Lueurs. Selon une légende du royaume, un dragon lui confia une étincelle de son souffle après qu'il eut sauvé une lanterne emportée par la tempête. Depuis, il accompagne les cortèges du Nouvel An et repousse les vents menaçant la fête. Wushi est son partenaire d'entraînement ; Yuehua lui rappelle que la douceur peut protéger aussi sûrement que la puissance.",
+      "story": "Longyun garde l'étincelle qu'un dragon lui confia après le sauvetage d'une lanterne emportée par la tempête. Il a d'abord cru devoir rendre ce présent par des exploits éclatants. Son premier souffle pendant un cortège renversa les abris d'une rue ; Yuehua l'aida à les reconstruire avant qu'il ne reprenne l'entraînement avec Wushi.\n\nDepuis, il mesure sa maîtrise à ce qu'il épargne autour de lui. Lors des tensions avec la Ligue, il a protégé une délégation végétale au lieu de disperser sa marche, malgré les ordres d'un officier du pavillon. Shogun Aubergine a salué ce choix sans lui accorder pour autant sa confiance. Longyun conserve ce salut comme un devoir, pas comme un pardon. Il voudrait transmettre à d'autres une force capable de faire de la place plutôt que d'occuper tout le ciel.",
       "accessory": "Ornements de dragon et perle lumineuse des nuages.",
       "likes": [
         "Les cortèges",
@@ -1766,7 +1768,7 @@
       "rarity": "legendaire",
       "event": "nouvel_an_chinois",
       "personality": "Digne, réfléchi et juste ; il écoute les plus petits avant de prendre une décision.",
-      "story": "Huangdi dirige le Pavillon des Premières Lueurs, un refuge où chaque voyageur trouve une place pendant la fête. Son titre est une responsabilité : ouvrir les réserves, accueillir les familles et veiller à ce que personne ne commence l'année seul. Il prépare les festivités avec Yuehua et confie à Wushi la sécurité des chemins. Son plus grand trésor est un registre de vœux conservé depuis la fondation du pavillon.",
+      "story": "Huangdi dirige le Pavillon des Premières Lueurs et conserve le registre des vœux confiés à ses prédécesseurs. Son titre d'empereur lui impose, selon la tradition, d'ouvrir les réserves et d'accueillir les voyageurs avant de célébrer sa propre maison. Il écoutait volontiers les plus petits ; il a dû apprendre que l'on peut écouter longtemps sans partager aucun pouvoir.\n\nLa Ligue lui a présenté des familles que son registre ne savait classer autrement que parmi les cultures. Huangdi a reconnu publiquement cette faute et ouvert des négociations où les délégués végétaux gardent leur mandat propre. Leur liberté n'est pas un cadeau impérial. Ailula exige des garanties écrites, Carotus des terres effectivement rendues. Avec Yuehua, Huangdi prépare un conseil capable de lui dire non. C'est le premier projet dont il ne peut pas, seul, décider la réussite.",
       "accessory": "Couronne de cérémonie et sceau du pavillon.",
       "likes": [
         "Les conseils partagés",
@@ -1824,7 +1826,7 @@
       "rarity": "legendaire",
       "event": "nouvel_an_chinois",
       "personality": "Bienveillante, déterminée et attentive ; sa sérénité cache un grand courage.",
-      "story": "Yuehua veille sur le jardin intérieur du Pavillon des Premières Lueurs. Elle y cultive les fleurs offertes aux voyageurs pour symboliser un nouveau départ. Pendant le Nouvel An, elle organise les retrouvailles et aide Huangdi à entendre les souhaits de chacun. Elle a appris à Denghua à préserver une lumière douce même au cœur des tempêtes, et accueille Longyun lorsqu'il doute de sa maîtrise.",
+      "story": "Yuehua entretient le jardin intérieur du Pavillon des Premières Lueurs. Les fleurs qui y sont offertes aux voyageurs viennent d'accords avec leurs cultivateurs, et les branches anciennes portent les rubans des familles réunies. Elle sait apaiser une assemblée, mais n'accepte plus que l'on utilise sa sérénité pour écourter la colère des autres.\n\nPendant les premières discussions avec la Ligue, elle a quitté la place de médiatrice qu'on lui avait attribuée sans consulter les délégués végétaux. Elle a préféré travailler aux côtés de Meli sur les passages de pollinisation et de Sakura sur les refuges. Ces accords n'exigent pas que les blessés se déclarent réconciliés. Yuehua aide Huangdi à transformer les règles du pavillon, encourage Longyun à maîtriser sa force et rappelle à Denghua que l'espoir n'a pas besoin d'effacer la nuit pour éclairer.",
       "accessory": "Parure de fleurs et éventail de cérémonie.",
       "likes": [
         "Les fleurs de printemps",
@@ -1882,7 +1884,7 @@
       "rarity": "epique",
       "event": "nouvel_an_chinois",
       "personality": "Rêveur, minutieux et chaleureux ; il remarque toujours ceux qui restent à l'écart.",
-      "story": "Denghua fabrique les lanternes du Pavillon des Premières Lueurs. Dans chacune, il glisse un souhait confié par un habitant du royaume. Sa lumière ne réalise pas les rêves à leur place : elle guide les voyageurs et leur rappelle pourquoi ils avancent. Durant les nuits de fête, il accompagne Jinfu dans les villages et allume le chemin que Wushi protège. Umbra lui a enseigné à respecter l'obscurité plutôt qu'à vouloir l'effacer.",
+      "story": "Denghua fabrique les lanternes du Pavillon des Premières Lueurs et y glisse, avec permission, les souhaits de leurs porteurs. Il remarque les voyageurs qui s'arrêtent avant les portes, ceux qui regardent une fête sans savoir s'ils y sont invités. Yuehua lui a appris la patience du travail ; Umbra, le respect des espaces qui doivent rester sombres.\n\nAu début du soulèvement, ses lanternes révélaient malgré lui les routes empruntées par des familles végétales. Shinobi Oignon l'en a averti sans lui demander d'arrêter d'aider. Ensemble, ils ont conçu des signes qui indiquent une halte sans exposer ses occupants. Denghua accompagne toujours Jinfu et Wushi dans les cortèges. Il aime leurs lumières, mais vérifie désormais à qui elles peuvent servir avant de les suspendre au-dessus d'un chemin.",
       "accessory": "Lanterne enchantée et pinceau à vœux.",
       "likes": [
         "Les lanternes",
@@ -1940,7 +1942,7 @@
       "rarity": "epique",
       "event": "nouvel_an_chinois",
       "personality": "Courageux, discipliné et loyal ; sous ses airs de guerrier, il adore faire rire les enfants.",
-      "story": "Wushi est le gardien des portes du Pavillon des Premières Lueurs. Sa fourrure rayée lui a valu le surnom de Lapin Tigre, mais il ne cherche jamais à impressionner par la peur. Il rythme les cortèges avec son tambour et entraîne les jeunes compagnons à défendre leurs amis. Lorsque la Ligue des Légumes menace les réserves du Nouvel An, il forme la première ligne avec Longyun. Huangdi lui fait confiance, Jinfu lui rappelle de célébrer entre deux entraînements, et Koda reconnaît en lui un frère de courage.",
+      "story": "Wushi garde les portes du Pavillon des Premières Lueurs. Son tambour rythmait autrefois les cortèges et les exercices d'une seule façon : avancer ensemble. Koda lui a appris qu'une équipe avait aussi besoin de savoir se retirer, protéger un blessé et attendre celui qui ne pouvait plus suivre. Il a ajouté ces rythmes à ses leçons, au grand plaisir des jeunes compagnons qui apprennent avec lui.\n\nLorsque la Ligue a contesté le passage d'un convoi de provisions, Wushi a d'abord reçu l'ordre de dégager la route. Jinfu lui montra les noms dissimulés dans les registres de chargement. Wushi a refusé l'assaut et couvert la renégociation du passage avec Longyun. Il demeure loyal au pavillon, mais sa loyauté ne consiste plus à défendre toute décision prise en son nom. Ses rayures impressionnent ; il préfère que son tambour annonce un chemin sûr.",
       "accessory": "Tenue de fête et tambour du gardien.",
       "likes": [
         "Les entraînements",
@@ -1996,10 +1998,10 @@
   },
   "bosses": {
     "carotte": {
-      "name": "LORD CAROTUS",
+      "name": "Lord Carotus",
       "nickname": "Le Cavalier Sans Tête",
       "rang": "Chef Suprême de la Ligue des Légumes Libres",
-      "story": "Autrefois simple carotte du Grand Potager, Lord Carotus fut récolté lors de la légendaire Grande Récolte.\nSon corps fut détruit, mais une énergie ancienne enfouie sous les terres lui permit de revenir.\nSans tête.\nDepuis ce jour, il dirige la révolte.",
+      "story": "Avant de porter une armure, Carotus reconnaissait les habitants du Grand Potager au rythme de leurs racines contre les pierres. Leurs échanges existaient déjà ; les lapins ne savaient pas, ou ne voulaient pas, les entendre. Lors de la Grande Récolte, ses rangées furent arrachées malgré les signaux de détresse. Carotus revint des terres éventrées sans sa tête, soutenu par l'énergie ancienne du sous-sol. Cette énergie lui donna la force de marcher et de parler aux lapins ; elle n'inventa ni son peuple ni sa souffrance.\n\nLes survivants l'ont choisi pour porter leurs exigences. La Ligue des Légumes réclame l'arrêt des récoltes d'êtres éveillés, la restitution des terres habitées et le droit d'y vivre sans permission royale. Carotus organise les convois de réfugiés autant que les lignes de défense. Les familles peuvent contester ses décisions ; il redoute pourtant qu'une concession mal comprise ouvre de nouveau leurs portes aux récolteurs.\n\nIl ne combat pas parce qu'il refuse de partager un surplus. Il combat parce qu'un voisin n'est pas un surplus. La colère le pousse parfois à voir un ennemi sous chaque oreille lapine. Brutus lui rappelle alors qu'ils se sont soulevés pour que personne ne soit réduit à son espèce. Carotus cherche une paix qui protège les siens même lorsqu'il ne sera plus là pour la défendre.",
       "arme": "Faux du Moissonneur",
       "personality": [
         "Charismatique",
@@ -2013,9 +2015,9 @@
         "Les anciennes légendes"
       ],
       "dislikes": [
-        "Les lapins",
-        "Les récoltes",
-        "Les trahisons"
+        "Les récoltes imposées",
+        "Les promesses sans garanties",
+        "La disparition des témoins"
       ],
       "quote": "Vous nous avez arrachés de la terre. Nous allons vous y remettre.",
       "power": "Soulèvement des Racines: Entrave tous les lapins : leur prochaine attaque inflige 25 % de dégâts en moins.",
@@ -2035,13 +2037,14 @@
         "multiplier": 1.75
       },
       "combatAbility": "roots",
-      "attackName": "Croc de Racine"
+      "attackName": "Croc de Racine",
+      "lootIngredient": "market_carrot"
     },
     "oignon": {
-      "name": "SHINOBI OIGNON",
+      "name": "Shinobi Oignon",
       "nickname": "Maître des Ombres",
       "rang": "Chef des assassins",
-      "story": "Conçu pour infiltrer les terriers lapins.\nIl est capable de se fondre dans l'obscurité et de disparaître à volonté.\nSes shurikens sont fabriqués à partir de ses propres couches d'oignon.",
+      "story": "Shinobi Oignon tenait les comptes d'un jardin où chaque couche de terre portait une histoire familiale. Après la Grande Récolte, les survivants cherchaient des proches dans des registres qui ne mentionnaient que des poids et des livraisons. Il apprit à entrer dans les dépôts, copier les itinéraires et repartir avant que les gardes ne referment leurs rondes. Son silence est né de ce travail, pas d'une absence d'émotions.\n\nIl commande aujourd'hui les éclaireurs qui font sortir les familles des zones de récolte. Ses lames sont taillées dans des couches qu'il peut renouveler ; les couches les plus anciennes, marquées de noms, restent à l'abri. Umbra transporte certains de ses messages et Denghua l'aide à baliser les refuges sans les exposer. Il se méfie des promesses de transparence faites par ceux qui possèdent encore toutes les archives.\n\nOignon réclame la liste des disparus, l'ouverture des registres de transport et la protection des témoins. Il refuse de fournir les adresses des potagers libres en échange d'une reconnaissance symbolique. Sa tension avec Bananax vient des opérations trop bruyantes qui mettent ces refuges en danger. Il voudrait qu'un jour ses missions servent seulement à retrouver les vivants, plus à les cacher.",
       "arme": "Shuriken en épluchures d'oignon",
       "personality": [
         "Froid",
@@ -2050,14 +2053,14 @@
         "Calculateur"
       ],
       "likes": [
-        "Le silence",
-        "L'entraînement",
-        "Les missions secrètes"
+        "Les refuges sûrs",
+        "Les archives rendues aux familles",
+        "Les missions préparées avec soin"
       ],
       "dislikes": [
-        "Le bruit",
-        "La désorganisation",
-        "Bananax"
+        "Les identités livrées sans accord",
+        "Les opérations imprudentes",
+        "Les registres falsifiés"
       ],
       "quote": "Les larmes arrivent toujours avant la mort.",
       "power": "Chagrin du Potager: Brouille la vue de toute l’équipe : dégâts réduits de 20 % pendant les deux prochaines actions de chaque lapin.",
@@ -2079,10 +2082,10 @@
       "attackName": "Larme tranchante"
     },
     "choux": {
-      "name": "BRUTUS CHOU",
+      "name": "Brutus Chou",
       "nickname": "Le Rempart Vivant",
       "rang": "Général des armées",
-      "story": "Brutus était cultivé pour devenir un simple repas d'hiver.\nAnnée après année, il voyait les plus gros choux être choisis les premiers.\nQuand la révolte a commencé, il a décidé qu'aucun légume ne devait être jugé par sa taille.\nIl est devenu le protecteur des potagers libres.",
+      "story": "Brutus grandissait au milieu de choux dont la taille décidait de l'ordre de récolte. Chaque voisin devenu assez fort pour abriter les autres risquait d'être emporté le premier. Il avait appris à tenir ses feuilles serrées pour paraître plus petit. Lorsque Carotus revint du Grand Potager, Brutus les ouvrit pour la première fois autour d'un groupe de fuyards. C'est ainsi qu'il devint le Rempart Vivant.\n\nIl protège les pépinières, les assemblées et ceux qui évacuent les blessés. Il exige que les abris disposent d'une sortie et que les décisions de la Ligue puissent être discutées par les familles qu'elles engagent. Koda a déjà tenu une barricade à ses côtés ; cette rencontre ne lui a pas fait oublier les uniformes qui venaient récolter les siens. Il juge les garanties à ce qu'elles empêchent réellement.\n\nBrutus réclame l'inviolabilité des refuges et la fin du classement de son peuple selon son rendement. Hors des combats, il répare des toits avec Elf Rabbit et garde les sièges pour les anciens aux réunions. Il n'attend pas que les lapins le trouvent admirable pour avoir droit à la sécurité. Son bouclier protège aussi ceux qui ne sont ni forts, ni utiles, ni capables de rendre un service.",
       "arme": "Hache de bûcheron géante",
       "personality": [
         "Loyal",
@@ -2091,9 +2094,9 @@
         "Protecteur"
       ],
       "likes": [
-        "La loyauté",
-        "Les jeunes légumes",
-        "La discipline"
+        "Les refuges ouverts",
+        "Les pépinières libres",
+        "Les engagements tenus"
       ],
       "dislikes": [
         "La lâcheté",
@@ -2121,26 +2124,26 @@
       "attackName": "Heurt du Rempart"
     },
     "piment": {
-      "name": "PIMENTOR",
+      "name": "Pimentor",
       "nickname": "Maître Démolisseur",
       "rang": "Expert en explosifs",
-      "story": "Le champ de Pimentor servait à rendre les plats lapins plus épicés.\nLes piments les plus forts étaient toujours arrachés avant les autres.\nPimentor a retourné ce cadeau contre les lapins.\nMaintenant ses explosifs brûlent tout ce qu'ils touchent.",
+      "story": "Pimentor connaît l'odeur du métal des clôtures mieux que celle des cuisines auxquelles sa famille était destinée. Il avait d'abord fabriqué ses poudres pour ouvrir un canal obstrué. Pendant la Grande Récolte, il s'en servit pour briser les grilles d'un enclos et fit sortir ses voisins sous les cris des gardes. Les survivants ont retenu l'ouverture ; lui se souvient aussi du feu qui gagna un abri voisin.\n\nLa Ligue l'appelle lorsqu'une route est murée ou qu'un dépôt doit être évacué. Il rit fort avant ses interventions, compte plusieurs fois les sorties et supporte mal qu'on prenne cette préparation pour de la peur. Bananax partage son goût du risque ; Patator les oblige à vérifier que les familles sont à couvert. Pimentor travaille parfois sur les plans de Spark, qu'il corrige sans ménager leur auteur.\n\nIl réclame l'ouverture des enclos et l'interdiction des installations qui enferment des personnes pour les récolter. Sa cause est légitime ; une explosion qui frappe des civils ne le devient pas pour autant. Il sait cette différence et n'arrive pas toujours à dompter sa colère assez tôt. Le défi qu'il refuse encore d'avouer est de sauver un passage sans laisser derrière lui un autre endroit inhabitable.",
       "arme": "Bombes Capsaïcine",
       "personality": [
-        "Hyperactif",
-        "Instable",
-        "Drôle",
-        "Dangereux"
+        "Inventif",
+        "Impulsif",
+        "Exubérant",
+        "Protecteur sous ses bravades"
       ],
       "likes": [
-        "Les explosions",
-        "Les expériences",
-        "Le chaos"
+        "Les mécanismes libérés",
+        "Les passages ouverts",
+        "Faire rire ses compagnons"
       ],
       "dislikes": [
-        "L'ennui",
-        "La pluie",
-        "Les règles"
+        "Les enclos de récolte",
+        "Les opérations sans évacuation",
+        "Qu'on confonde prudence et lâcheté"
       ],
       "quote": "Si ça n'explose pas, c'est pas fini.",
       "power": "Brasier Écarlate: Frappe aussi les autres lapins encore debout : 35 % des dégâts principaux, avant leur protection.",
@@ -2162,26 +2165,26 @@
       "attackName": "Griffe ardente"
     },
     "banane": {
-      "name": "BANANAX",
+      "name": "Bananax",
       "nickname": "Le Dérangé",
       "rang": "Berserker",
-      "story": "Bananax a mûri trop vite à cause de l'énergie qui a transformé les légumes.\nSa mutation l'a rendu instable.\nIl ne rêve pas de conquête ni de justice.\nIl veut simplement faire payer les lapins qui ont détruit sa plantation.",
+      "story": "Bananax vient des plantations tropicales reliées au royaume par les navires marchands. La Ligue porte un ancien nom de potager, mais accueille aussi les fruits et tous les peuples que les cargaisons traitaient comme des denrées. Bananax y a trouvé une place après la destruction de sa plantation. L'énergie qui lui permit de fuir accéléra sa maturation et bouleversa ses repères ; ce qu'il vécut ensuite n'a rien d'une plaisanterie sur un fruit devenu fou.\n\nIl parle trop fort, change de plan sans prévenir et déteste la pitié. Ses compagnons connaissent aussi celui qui revient chercher un sac laissé derrière parce qu'il contient les souvenirs d'une famille. Avec Pimentor, il ouvre les routes que les convois de la Ligue ne peuvent plus emprunter. Oignon leur reproche les traces qu'ils laissent ; Bananax lui reproche les attentes qui paraissent interminables quand un enclos va être vidé.\n\nIl réclame la fin des cargaisons de personnes, le retour des survivants dispersés et une terre où les familles tropicales puissent se reconstruire. Corsaire lui a remis d'anciens manifestes de transport. Bananax les conserve sans lui offrir l'absolution qu'on attend parfois d'un rescapé. Il veut encore rire avec les siens sans que ce rire soit pris pour la preuve qu'il ne leur est rien arrivé.",
       "arme": "Tronçonneuse fruitière",
       "personality": [
-        "Fou",
-        "Violent",
+        "Fougueux",
         "Imprévisible",
-        "Énergique"
+        "Moqueur",
+        "Farouchement attaché aux survivants"
       ],
       "likes": [
-        "Le combat",
-        "Le chaos",
+        "Les plaisanteries entre compagnons",
+        "Les routes de retour",
         "Pimentor"
       ],
       "dislikes": [
-        "Les ordres",
-        "La patience",
-        "Être ignoré"
+        "La pitié mise en spectacle",
+        "Les cargaisons sans noms",
+        "Qu'on décide de sa place"
       ],
       "quote": "Je n'entends que le chaos.",
       "power": "Fureur des Tropiques: Ses deux prochaines attaques sont renforcées de 25 %, mais il subit 20 % de dégâts supplémentaires pendant deux impacts.",
@@ -2203,10 +2206,10 @@
       "attackName": "Bourrasque tropicale"
     },
     "courgette": {
-      "name": "ZUKK",
+      "name": "Zukk",
       "nickname": "Le Traqueur Vert",
       "rang": "Éclaireur Suprême",
-      "story": "Avant la guerre, Zukk observait les lapins depuis les haies.\nIl a vu des générations entières de légumes disparaître sans laisser de traces.\nQuand la Ligue est née, il est devenu ses yeux et ses oreilles.\nIl chasse maintenant ceux qui chassaient autrefois son peuple.",
+      "story": "Zukk observait les haies du Grand Potager lorsque les lapins pensaient encore n'y voir que des cultures. Il connaissait les voix qui se transmettaient les nouvelles d'un rang à l'autre et les silences laissés après les passages des récolteurs. Pendant la Grande Récolte, il guida plusieurs familles par un fossé que les cartes royales indiquaient comme infranchissable. Il retourna ensuite chercher celles qui n'avaient pas suivi.\n\nSes missions consistent à reconnaître les lieux habités, surveiller les convois armés et maintenir les routes d'évacuation. Il ne chasse pas les lapins pour ce qu'ils sont ; il suit ceux qui viennent reprendre des personnes ou leurs terres. Myco lui a ouvert des chemins forestiers et Flamme l'aide à retrouver les bornes que les anciens registres ont recouvertes. Fenrabbit connaît maintenant ses signaux de passage.\n\nZukk réclame des frontières reconnues pour les potagers libres et le droit de les faire respecter. Il refuse qu'on confonde cette défense avec une invasion parce qu'un ancien plan coloriait leurs terres autrement. Il aimerait redevenir simplement celui qui connaît les sentiers. Pour l'instant, il reste celui qui doit vérifier ce qui approche au bout du chemin.",
       "arme": "Tomahawk des Racines",
       "personality": [
         "Patient",
@@ -2220,9 +2223,9 @@
         "L'observation"
       ],
       "dislikes": [
-        "Les bavards",
-        "Les villes",
-        "Les imprudents"
+        "Les récolteurs armés",
+        "Les frontières effacées",
+        "Les promesses sans passage sûr"
       ],
       "quote": "Les traces racontent toujours une histoire.",
       "power": "Serment du Traqueur: Marque sa cible : elle subit 25 % de dégâts supplémentaires lors des deux prochaines attaques du boss qui la touchent.",
@@ -2239,29 +2242,30 @@
         "multiplier": 1.75
       },
       "combatAbility": "mark",
-      "attackName": "Griffe du Traqueur"
+      "attackName": "Griffe du Traqueur",
+      "lootIngredient": "market_courgette"
     },
     "tomate": {
-      "name": "TOMARAK",
+      "name": "Tomarak",
       "nickname": "Seigneur de la Peste Rouge",
       "rang": "Alchimiste de guerre",
-      "story": "Tomarak était destiné à finir dans des sauces et des soupes.\nAprès son éveil, il s'est mis à étudier les maladies qui touchaient les plantes.\nIl est persuadé que les lapins détruisent l'équilibre naturel du royaume.\nIl a développé des toxines capables de paralyser ses ennemis.",
+      "story": "Tomarak soignait déjà les maladies des cultures avant de pouvoir expliquer son travail aux lapins. Il connaissait les terrains épuisés, les eaux souillées et les rangées entières détruites pour sauver le rendement d'une parcelle. Après la Grande Récolte, ses abris devinrent des dispensaires pleins de survivants que les médecines du royaume décrivaient à peine.\n\nIl a étudié des toxines capables de paralyser un récolteur assez longtemps pour faire passer une évacuation. Ce savoir lui a donné une influence qu'il défend âprement. Sakura lui ouvre ses jardins et Archy partage ses recherches, mais tous deux s'opposent à ses essais sans consentement. Tomarak les accuse parfois de préférer une méthode parfaite à des vies sauvées. Cette urgence ne lui donne pourtant aucun droit sur les corps de ceux qu'il prétend protéger.\n\nIl réclame l'accès à une eau saine, la réparation des sols et des soins adaptés à son peuple. Il veut aussi que les villages végétaux contrôlent les produits répandus sur leurs terres. Ses revendications ne deviennent pas moins justes parce que certains de ses actes doivent être contestés. Son risque le plus grave est de reproduire, au nom de la survie, la logique qui rendait les siens sacrifiables.",
       "arme": "Lance-acide toxique",
       "personality": [
+        "Brillant",
         "Cynique",
-        "Intelligent",
-        "Cruel",
-        "Calculateur"
+        "Intransigeant",
+        "Tenté de justifier ses méthodes par l'urgence"
       ],
       "likes": [
-        "Les expériences",
-        "Les toxines",
-        "Les connaissances"
+        "Les dispensaires autonomes",
+        "Les connaissances préservées",
+        "Les terres qui guérissent"
       ],
       "dislikes": [
-        "L'ignorance",
-        "Les guérisseurs",
-        "L'échec"
+        "Les eaux empoisonnées",
+        "L'ignorance entretenue",
+        "Les secours conditionnés à l'obéissance"
       ],
       "quote": "La victoire est une maladie contagieuse.",
       "power": "Venin du Crépuscule: Empoisonne sa cible : elle perd 4 % de ses PV maximum à la fin des deux prochains tours du boss. Sa prochaine attaque est affaiblie de 15 %.",
@@ -2282,10 +2286,10 @@
       "attackName": "Morsure acide"
     },
     "ail": {
-      "name": "COMTE AILULA",
+      "name": "Comte Ailula",
       "nickname": "Le Noble Immortel",
       "rang": "Diplomate",
-      "story": "Ailula était cultivé dans les jardins des nobles lapins.\nIl vivait entouré de luxe pendant que les autres légumes étaient récoltés.\nLorsqu'il prit conscience de cette injustice, il abandonna sa vie privilégiée pour rejoindre la rébellion.",
+      "story": "Ailula poussait dans les jardins des grandes maisons lapines. Des cloches de verre le protégeaient du gel ; les jardiniers louaient son élégance tout en préparant le jour où il serait servi à table. Cette proximité du luxe lui avait donné des privilèges, pas la liberté. Quand il rejoignit les premières assemblées de la Ligue, plusieurs survivants lui demandèrent où il se trouvait pendant que leurs champs étaient vidés.\n\nIl n'a pas effacé cette question en devenant diplomate. Il lit les contrats, négocie avec Huangdi et confronte Noctis aux droits hérités de ses domaines. Son aisance lui permet d'entrer dans des salles fermées aux autres ; elle peut aussi l'amener à préférer un accord élégant à une protection suffisante. Carotus et Krampus ne le laissent pas oublier qui doit pouvoir juger les termes obtenus.\n\nAilula réclame la reconnaissance des potagers libres, la fin des titres de propriété sur les personnes et des engagements que la Ligue puisse faire respecter. Il refuse une place honorifique réservée à quelques légumes tandis que les autres resteraient des ressources. Son ambition demeure réelle. La question est de savoir s'il saura partager le pouvoir qu'il conquiert au nom des siens.",
       "arme": "Canne-épée",
       "personality": [
         "Élégant",
@@ -2294,14 +2298,14 @@
         "Ambitieux"
       ],
       "likes": [
-        "Le pouvoir",
+        "Les accords qui engagent réellement",
         "Les débats",
         "L'élégance"
       ],
       "dislikes": [
-        "La vulgarité",
-        "Bananax",
-        "Le désordre"
+        "Les exceptions réservées aux puissants",
+        "Les titres de propriété sur les personnes",
+        "Les signatures sans conséquences"
       ],
       "quote": "La conquête commence par une conversation.",
       "power": "Couronne des Ombres: Renforce ses deux prochaines attaques de 20 % et réduit de 20 % les deux prochains coups reçus.",
@@ -2323,10 +2327,10 @@
       "attackName": "Sceau royal"
     },
     "mais": {
-      "name": "MARÉCHAL ÉPI-DOR",
+      "name": "Maréchal Épi-Dor",
       "nickname": "Le Tireur d'Élite",
       "rang": "Chef de l'artillerie",
-      "story": "Épi-Dor a assisté aux premières récoltes de masse.\nIl fut l'un des premiers légumes à comprendre qu'un conflit approchait.\nDepuis, il entraîne les tireurs de la Ligue.",
+      "story": "Épi-Dor fut l'un des premiers à comprendre que les récoltes de masse menaçaient autre chose que la saison présente : les semences emportées ne reviendraient jamais aux familles qui les avaient élevées. Il avait conservé dans une grange un petit registre des lignées de son village. Pendant la Grande Récolte, il choisit de sauver ce registre et les réserves vivantes avant de défendre sa maison.\n\nIl entraîne les sentinelles de la Ligue à couvrir les distances sans tirer sur ce qu'elles ne savent pas identifier. Ses traits de lumière n'utilisent pas les semences qu'il protège. Mocha lui fournit des signaux et Nova les relevés des saisons ; Easter King accueille des dépôts placés sous la garde des communautés végétales. Épi-Dor garde son goût de la compétition, mais ne compte jamais les blessés comme des points.\n\nIl réclame le droit de conserver, semer et transmettre les lignées de son peuple sans prélèvement imposé ni confiscation. Il refuse que les réserves nécessaires à leur avenir servent de rançon pour obtenir une trêve. Quand les autres parlent d'une victoire prochaine, il demande surtout qui pourra encore planter au printemps suivant.",
       "arme": "Double revolvers maïs",
       "personality": [
         "Confiant",
@@ -2334,14 +2338,14 @@
         "Courageux"
       ],
       "likes": [
-        "Le tir",
+        "Les semences protégées",
         "La précision",
-        "La compétition"
+        "Les compétitions sans victimes"
       ],
       "dislikes": [
-        "Les ratés",
-        "Les embuscades",
-        "Les tricheurs"
+        "Les récoltes qui empêchent de replanter",
+        "Les tirs sans identification",
+        "Les réserves prises en otage"
       ],
       "quote": "Un seul tir suffit.",
       "power": "Flèche du Zénith: Prépare sa prochaine frappe : dégâts augmentés de 35 % et moitié de la protection ignorée.",
@@ -2361,10 +2365,10 @@
       "attackName": "Trait solaire"
     },
     "aubergine": {
-      "name": "SHOGUN AUBERGINE",
+      "name": "Shogun Aubergine",
       "nickname": "Le Gardien Violet",
       "rang": "Maître des Lames",
-      "story": "Les Aubergines étaient autrefois considérées comme les plus élégantes des cultures.\nMais même elles finissaient dans l'assiette des lapins.\nShogun Aubergine a juré de restaurer l'honneur et la dignité de tous les légumes.",
+      "story": "Shogun Aubergine a grandi dans un jardin admiré pour la beauté de ses cultures. Il y apprit que l'on pouvait être célébré et nié dans le même geste : les visiteurs louaient son peuple sans imaginer lui demander son avis. Il s'est juré de défendre une dignité qui ne dépende ni de l'élégance, ni de la force, ni du rang.\n\nSes combattants prêtent serment de protéger les personnes qui se retirent d'un affrontement et de ne pas transformer une victoire en droit de récolte. Il défend ces règles devant Carotus comme devant les capitaines lapins. Bambou a changé l'accueil de son jardin après l'avoir entendu ; Longyun a gagné son respect en refusant un assaut. Le respect n'est pourtant pas une alliance et ne remplace pas les garanties que son peuple exige.\n\nIl réclame l'interdiction de traiter un captif comme une denrée et la reconnaissance de la parole des communautés végétales. Il accepte des duels encadrés pour arrêter une escalade, jamais pour décider qui mérite d'être libre. Perdre un combat ne retire à personne son droit d'exister. Cette conviction est la règle devant laquelle il incline lui-même son sabre.",
       "arme": "Katana Violet Ancestral",
       "personality": [
         "Honorable",
@@ -2372,14 +2376,14 @@
         "Calme"
       ],
       "likes": [
-        "L'honneur",
+        "La dignité sans privilège",
         "L'entraînement",
-        "La discipline"
+        "Les retraites respectées"
       ],
       "dislikes": [
-        "Les tricheurs",
-        "La lâcheté",
-        "Le chaos"
+        "L'humiliation des vaincus",
+        "Les serments à sens unique",
+        "La violence contre les captifs"
       ],
       "quote": "La maîtrise précède la victoire.",
       "power": "Tranchant du Shogun: Prépare un coup critique : sa prochaine attaque inflige 60 % de dégâts supplémentaires.",
@@ -2401,10 +2405,10 @@
       "attackName": "Lame violette"
     },
     "patate": {
-      "name": "PATATOR LE BROYEUR",
+      "name": "Patator Le Broyeur",
       "nickname": "Le Colosse des Terres",
       "rang": "Briseur de siège",
-      "story": "Patator poussait dans une terre pauvre où les légumes disparaissaient plus vite qu'ils ne poussaient.\nIl a vu trop de champs vidés et abandonnés.\nLorsque la Ligue a levé son étendard, il s'est engagé pour que plus aucun légume ne soit laissé derrière.",
+      "story": "Patator connaît les terres pauvres où l'on compte davantage les convois qui repartent que les saisons qui reviennent. Il a vu les champs vidés, les abris s'effondrer et ceux qui ne pouvaient pas fuir être laissés derrière. Lorsque la Ligue s'est formée, il a d'abord porté des couvertures et des pierres pour les refuges, avant de porter une arme.\n\nSa puissance pourrait abattre un rempart ; il passe pourtant plus de temps à consolider les routes qu'à les détruire. Nopal l'aide à rouvrir les canaux abandonnés et Brutus à organiser les haltes. Pimentor le trouve trop prudent ; Patator lui demande toujours où dormiront les familles si l'explosion réussit trop bien. Hors combat, il répare les marches qui font trébucher les plus petits et se souvient de ceux qui préfèrent ne pas être touchés pour être aidés.\n\nIl réclame des terres habitables, l'accès à l'eau et des moyens de reconstruire les villages déplacés. Il ne veut pas seulement que les récolteurs s'en aillent : il veut que les survivants aient un endroit où rester. Sa loyauté va aux personnes avant les chefs, même à ceux qu'il aime et dont il porte la bannière.",
       "arme": "Marteau de Roc",
       "personality": [
         "Gentil hors combat",
@@ -2412,13 +2416,13 @@
         "Loyal"
       ],
       "likes": [
-        "Aider les autres",
-        "La nourriture",
-        "Ses amis"
+        "Les maisons reconstruites",
+        "Les canaux ouverts à tous",
+        "Ses compagnons"
       ],
       "dislikes": [
-        "Les injustices",
-        "Les menteurs",
+        "Les expulsions",
+        "Les victoires qui détruisent les refuges",
         "L'abandon"
       ],
       "quote": "Je me bats pour ceux qui ne peuvent plus le faire.",
@@ -2490,7 +2494,8 @@
         "multiplier": 1.2
       },
       "combatPower": 5,
-      "combatFacing": "right"
+      "combatFacing": "right",
+      "story": "Radis Fripon surveille un petit passage du Grand Potager avec une clochette beaucoup trop sonore pour un éclaireur. Il préfère déplacer une pancarte ou nouer les lacets d'un visiteur plutôt que le voir avancer sans comprendre qu'il entre chez quelqu'un. Ses plaisanteries ne signifient pas que la limite est un jeu.\n\nDepuis la Grande Récolte, il aide les patrouilles à reconnaître les convois et signale les départs précipités à Zukk. Il demande que l'on s'annonce avant de traverser les rangées habitées et que l'on n'en arrache rien. Il a peur des gros casques lapins, mais rêve encore de pouvoir proposer une visite de son village sans devoir d'abord en garder l'entrée."
     },
     "debut_navet": {
       "name": "Navet Bougon",
@@ -2507,7 +2512,8 @@
         "multiplier": 1.2
       },
       "combatPower": 7,
-      "combatFacing": "right"
+      "combatFacing": "right",
+      "story": "Navet Bougon entretient une réserve d'eau dont le niveau baisse chaque fois qu'un convoi détourne le canal principal. Son air renfrogné lui vaut un surnom commode : on rit de son humeur plus facilement qu'on ne répare sa vanne. Il connaît pourtant chaque famille qui dépend de cette réserve et sait lesquelles ont besoin d'aide sans oser la demander.\n\nIl s'est engagé dans les patrouilles de la Ligue lorsque les puits ont été réservés aux récolteurs. Patator lui apporte des matériaux et Nopal les nouvelles des canaux ouverts. Navet demande un accès stable à l'eau et le droit de rester près des terres qu'il entretient. Il n'attend pas de devenir aimable aux yeux de tous pour que cette demande soit prise au sérieux."
     },
     "debut_petit_pois": {
       "name": "Petit Pois Malicieux",
@@ -2524,7 +2530,8 @@
         "multiplier": 1.2
       },
       "combatPower": 9,
-      "combatFacing": "right"
+      "combatFacing": "right",
+      "story": "Petit Pois Malicieux connaît les trous de toutes les palissades du voisinage. Il s'en servait pour organiser des jeux de piste ; après la Grande Récolte, il a commencé à y faire passer des messages. Il aime toujours égarer les patrouilles qui poursuivent un messager et laisse parfois un dessin moqueur là où elles pensaient trouver sa cachette.\n\nOignon lui apprend à protéger les noms confiés à sa mémoire. Denghua lui fournit des repères que l'on peut retirer une fois les voyageurs passés. Petit Pois réclame des routes où sa communauté puisse circuler sans être saisie comme une cargaison. Ce qu'il souhaiterait le plus est assez simple : que sa prochaine course soit de nouveau une course, pas la seule façon d'arriver libre à destination."
     }
   },
   "exploration": {

@@ -336,7 +336,9 @@ def main():
         return 0
     if not cfg['remote_apply_validated']:
         raise StateError('Application distante non validée.')
-    locked = wait_for_state(store, 'actions:' + os.getenv('GITHUB_RUN_ID', str(uuid.uuid4())))
+    from lock_recovery import terminal_action
+    locked = wait_for_state(store, 'actions:' + os.getenv('GITHUB_RUN_ID', str(uuid.uuid4())),
+                            recover=lambda lock: terminal_action(store, lock))
     if locked.data.get('ownership') != 'hybrid':
         locked.close()
         raise StateError('Relais Windows non validé : refus de double traitement.')
@@ -395,6 +397,8 @@ if __name__ == '__main__':
         import traceback
         frame = traceback.extract_tb(exc.__traceback__)[-1]
         diagnostic = {'type': type(exc).__name__, 'file': Path(frame.filename).name, 'line': frame.lineno}
+        if isinstance(exc, StateError):
+            diagnostic['message'] = str(exc)
         try:
             folder = ROOT / '.cloudinary-local/reports'
             folder.mkdir(parents=True, exist_ok=True)

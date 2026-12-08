@@ -168,7 +168,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Nom du lapin actif (chacun a le sien).
         function currentRabbitName() {
-            return game.speciesNames[game.species] || (getSpecies()[game.species] || {}).name || "";
+            const name = game.speciesNames[game.species] || (getSpecies()[game.species] || {}).name || "";
+            return window.LapinousNames?.display(name) ?? name;
         }
 
         let game = freshGame();
@@ -365,6 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // pouvoir aussi arrêter les effets quand le téléphone masque le jeu.
         const playingPageAudio = new Set();
         let audioPageInactive = document.hidden;
+        window.LapinousActionAudio?.init(()=>!audioPageInactive&&!document.hidden&&!game.audio?.muted&&game.audio?.sfx!==false);
         let seasonalAudioContext = null;
         function playPageAudio(audio) {
             if (audioPageInactive || document.hidden) return Promise.reject(new Error('Page masquée'));
@@ -534,6 +536,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         function suspendPageAudio() {
             audioPageInactive = true;
+            window.LapinousActionAudio?.stopAll();
             clearTimeout(seasonResumeTimer);
             clearTimeout(careAudioTimer);
             playingPageAudio.forEach(audio => { audio.pause(); audio.currentTime = 0; });
@@ -560,6 +563,7 @@ document.addEventListener("DOMContentLoaded", () => {
         window.toggleLapinousAudio = function () {
             ensureNewSystems();
             game.audio.muted = !game.audio.muted;
+            if(game.audio.muted)window.LapinousActionAudio?.stopAll();
             autoSave();
             updateAmbience();
             renderAudioButton();
@@ -621,19 +625,22 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         let autoNestWarningShown=false;
         function autoSave(leaving=false) {
+            window.LapinousWallet?.render(game);
             if(body.classList.contains("game-running")) renderRecordsButton();
             try {
                 if(saveLoadBlocked)return false;
                 lastSavedRaw=window.LapinousSaveSafety.write(localStorage,AUTOSAVE_KEY,serializeGame(),lastSavedRaw);
                 saveWarningShown=false;
+                // Synchroniser les échéances importantes, jamais envoyer une alerte d'autosave.
+                window.LapinousNotifications?.sync();
             } catch (e) {
                 if(!saveWarningShown){saveWarningShown=true;showToast("Sauvegarde non enregistrée : "+e.message+" Exporte ta partie en JSON avant de fermer le jeu.","warn",12000);}
                 return false;
             }
             if(body.classList.contains('game-running'))try{
                 const nest=window.LapinousAutoNests.capture(localStorage,lastSavedRaw,currentRabbitName(),Date.now(),leaving===true);
-                if(nest){autoNestWarningShown=false;showToast('🐰 Petit nid enregistré dans ce navigateur.','success',3500);syncAutoNestsToFolder();}
-            }catch(error){if(!autoNestWarningShown){autoNestWarningShown=true;showToast('Partie enregistrée, mais le petit nid n’a pas pu être créé : '+error.message,'warn',10000);}}
+                if(nest){autoNestWarningShown=false;showToast('🐰 Sauvegarde du terrier enregistrée dans ce navigateur.','success',3500);syncAutoNestsToFolder();}
+            }catch(error){if(!autoNestWarningShown){autoNestWarningShown=true;showToast('Partie enregistrée, mais la sauvegarde du terrier n’a pas pu être créée : '+error.message,'warn',10000);}}
             return true;
         }
         window.LapinousPrepareUpdate=()=>!body.classList.contains('game-running')||autoSave(true)===true;
@@ -645,10 +652,10 @@ document.addEventListener("DOMContentLoaded", () => {
         let nestFolderWarning=false;
         function syncAutoNestsToFolder(){
             return window.LapinousLocalFiles.writeAutoNests(readAutoNests()).then(written=>{
-                if(written){nestFolderWarning=false;showToast('📁 Petits nids copiés dans ton dossier de sauvegardes.','success',3500);}
+                if(written){nestFolderWarning=false;showToast('📁 Sauvegardes du terrier copiées dans ton dossier de sauvegardes.','success',3500);}
                 else if(!nestFolderWarning){nestFolderWarning=true;showToast('Pour copier les autosauvegardes sur disque : Sauvegardes → Choisir / reconnecter le dossier « Lapinous sauvegarde ». Ce navigateur doit autoriser l’écriture.','warn',12000);}
                 return written;
-            }).catch(()=>{showToast('Copie des petits nids sur disque impossible. Les copies du navigateur sont conservées.','warn',10000);return false;});
+            }).catch(()=>{showToast('Copie des sauvegardes du terrier sur disque impossible. Les copies du navigateur sont conservées.','warn',10000);return false;});
         }
         function loadSavesList() {
             try {
@@ -753,7 +760,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 row.className = "save-slot";
                 row.innerHTML = `
                 <div class="save-slot-info">
-                    <strong>${entry.automatic ? '🐰 ' : idx === 0 ? '⭐ ' : ''}${combatEscape(entry.name)}</strong>
+                    <strong>${entry.automatic ? '🐰 ' : idx === 0 ? '⭐ ' : ''}${combatEscape(entry.automatic ? entry.name.replace(/^Petit nid de /, "Sauvegarde du terrier de ") : entry.name)}</strong>
                     ${entry.automatic?'Sauvegarde automatique · ':''}${combatEscape(entry.data.rabbitName || "Sans nom")} — Niveau ${entry.data.progress?.[entry.data.species]?.currentLevel || entry.data.currentLevel || 1} — ${date}
                 </div>
                 <div class="save-slot-actions">
@@ -1074,6 +1081,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 return true;
             });
         }
+        function importantNotificationPeriods(){
+            if(adminTesting)return [];
+            const windows=loadEventWindows(),periods=[],year=new Date().getFullYear();
+            for(let y=year;y<=year+1;y++){
+                const anchors={halloween:new Date(y,9,31),noel:new Date(y,11,25),paques:getEasterDate(y),nouvel_an_chinois:getChineseNewYearDate(y)};
+                for(const [event,anchor] of Object.entries(anchors)){
+                    const width=Number(windows[event]);if(!anchor||!Number.isFinite(width)||width<0||width>366)continue;
+                    const startsAt=event==='nouvel_an_chinois'?new Date(y,anchor.getMonth(),anchor.getDate()-width).getTime():anchor.getTime()-width*86400000;
+                    periods.push({event,year:y,label:EVENT_LABELS[event],startsAt});
+                }
+            }
+            return periods;
+        }
+        window.LapinousNotifications?.init({game:()=>game,species:getSpecies,periods:importantNotificationPeriods});
         window.addEventListener("lapinous:startup-complete",checkEventReminders);
         document.addEventListener("visibilitychange",checkEventReminders);
         setInterval(checkEventReminders,60000);
@@ -1275,14 +1296,14 @@ document.addEventListener("DOMContentLoaded", () => {
                         <span class="rarity-badge small" style="background:${rarity.color};">${rarity.label}</span>
                     </div>
                     <p><em>${s.personality}</em></p>
-                    <p>${s.story}</p>
+                    <p>${combatEscape(s.story || '').replace(/\n/g, '<br>')}</p>
                     <p><strong>Accessoire :</strong> ${s.accessory}</p>
                     <p><strong>Aime :</strong> ${(s.likes || []).join(", ") || "—"}</p>
                     <p><strong>N'aime pas :</strong> ${(s.dislikes || []).join(", ") || "—"}</p>
                     <p><strong>Ultime (coup critique) :</strong> ${s.power}</p>
                     <p><strong>Amis :</strong> ${combatEscape((s.friends || []).map(k=>getSpecies()[k]?.name).filter(Boolean).join(", ") || "Aucun connu")}</p><p><strong>Rivalités :</strong> ${combatEscape((s.rivals || []).map(k=>getSpecies()[k]?.name).filter(Boolean).join(", ") || "Aucune connue")}</p>${encyclopediaProgressHtml(key)}
                     <button class="action-btn" onclick="switchActiveSpecies('${key}'); bootstrap.Modal.getOrCreateInstance(document.querySelector('#encyclopediaModal')).hide();">🐰 Choisir ce lapin</button>
-                    <p class="entry-quote">« ${s.quote} »</p>
+                    <p class="entry-quote">« ${combatEscape(s.quote || '')} »</p>
                 </div>
             </div>`;
             document.getElementById("encyclopediaGrid").style.display = "none";
@@ -1304,13 +1325,13 @@ document.addEventListener("DOMContentLoaded", () => {
                         <span class="rarity-badge small" style="background:#7a3a3a;">Difficulté ${b.difficulty ?? "?"}</span>
                     </div>
                     ${b.rang ? `<p><em>${b.rang}</em></p>` : ""}
-                    ${b.story ? `<p>${b.story.replace(/\n/g, "<br>")}</p>` : ""}
+                    ${b.story ? `<p>${combatEscape(b.story).replace(/\n/g, "<br>")}</p>` : ""}
                     ${b.arme ? `<p><strong>Arme :</strong> ${b.arme}</p>` : ""}
                     ${b.personality ? `<p><strong>Personnalité :</strong> ${Array.isArray(b.personality) ? b.personality.join(", ") : b.personality}</p>` : ""}
                     <p><strong>Aime :</strong> ${(b.likes || []).join(", ") || "—"}</p>
                     <p><strong>N'aime pas :</strong> ${(b.dislikes || []).join(", ") || "—"}</p>
                     ${b.power ? `<p><strong>Pouvoir :</strong> ${b.power}</p>` : ""}
-                    ${b.quote ? `<p class="entry-quote">« ${b.quote} »</p>` : ""}
+                    ${b.quote ? `<p class="entry-quote">« ${combatEscape(b.quote)} »</p>` : ""}
                 </div>
             </div>`;
             document.getElementById("encyclopediaGrid").style.display = "none";
@@ -1481,6 +1502,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // BARRES DE STATUT
         // ============================================================
         function updateStatusBars() {
+            window.LapinousWallet?.render(game);
             const away=!!window.LapinousExploration?.busy(game,game.species);
             body.classList.toggle('rabbit-exploring',away);
             let note=document.getElementById('explorationAwayNote');
@@ -1569,6 +1591,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         }
 
+        let kitchenRecipeSelection='',kitchenRecipeGame=null;
         window.openKitchenFridge = () => {
             if (!window.LapinousVisibility.allowed("pantry")) return;
             if (game.currentZone !== "cuisine" && !body.classList.contains("cuisine")) return;
@@ -1585,6 +1608,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!dialog.open) dialog.showModal();
             const sessionGame = game,
                 sessionSpecies = game.species;
+            if(kitchenRecipeGame!==game){kitchenRecipeGame=game;kitchenRecipeSelection='';}
             window.LapinousPantry.mount(
                 dialog,
                 () => window.LapinousShop.getCatalog(),
@@ -1592,6 +1616,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 (id) => progress().food < 100 || !!window.LapinousShop.getCatalog()?.recipes?.find(recipe=>recipe.item===id)?.bonus,
                 {
                     inventory: () => game.inventory || {},
+                    selectedRecipe:kitchenRecipeSelection,
+                    select:id=>{kitchenRecipeSelection=id;},
+                    sound:(kind,valid)=>window.LapinousActionAudio?.start(kind,valid),
                     valid: () =>
                         window.LapinousVisibility.allowed("pantry") &&
                         game === sessionGame &&
@@ -1666,7 +1693,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 sp.faceImg ||
                 sp.coteImg ||
                 "./assets/img/lapins_jouables/sans_evenements/mystery.svg";
-            const name = game.speciesNames[key] || sp.name;
+            const rawName = game.speciesNames[key] || sp.name;
+            const name = window.LapinousNames?.display(rawName) ?? rawName;
             return `<div class="collection-switcher collection-carousel"><p class="upgrade-locked-note">Tes lapins (${collectionCarouselIndex + 1}/${owned.length}) :</p><div class="collection-carousel-main"><button class="collection-arrow" onclick="moveCollectionCarousel(-1)">‹</button><button class="collection-card carousel-big ${key === game.species ? "active" : ""}" onclick="switchActiveSpecies('${key}')"><img src="${img}" alt="${combatEscape(name)}" onerror="this.src='./assets/img/lapins_jouables/sans_evenements/mystery.svg'"><span>${combatEscape(name)}${key === game.species ? " · actif" : ""}</span></button><button class="collection-arrow" onclick="moveCollectionCarousel(1)">›</button></div></div>`;
         }
         window.moveCollectionCarousel = function (dir) {
@@ -1729,7 +1757,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         sp.faceImg ||
                         sp.coteImg ||
                         "./assets/img/lapins_jouables/sans_evenements/mystery.svg";
-                    const name = game.speciesNames[key] || sp.name || key;
+                    const rawName = game.speciesNames[key] || sp.name || key;
+                    const name = window.LapinousNames?.display(rawName) ?? rawName;
                     return `<button class="salon-rabbit-friend friend-${index % 8}" onclick="switchActiveSpecies('${key}')" title="Jouer avec ${combatEscape(name)}">
                 <img src="${img}" alt="${combatEscape(name)}" onerror="this.onerror=null;this.src='./assets/img/lapins_jouables/sans_evenements/mystery.svg';">
                 <span>${combatEscape(name)}</span>
@@ -2437,7 +2466,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     const maxed = level >= 5;
                     const ready = unlocked && !maxed && editable && owned && pr.attackFragments > 0;
                     return `<article class="rabbit-technique-card ${!unlocked ? "locked" : maxed ? "mastered" : ready ? "ready" : ""}">
-                    <div class="rabbit-technique-info"><span class="rabbit-technique-status">${!unlocked ? "🔒 Verrouillée" : maxed ? "✓ Maîtrisée" : "✦ Disponible"} · Attaque ${index + 1}</span><strong>${combatEscape(t.name)}</strong><small>${effect}</small>
+                    <div class="rabbit-technique-info"><span class="rabbit-technique-status">${!unlocked ? "🔒 Verrouillée" : maxed ? "✓ Maîtrisée" : "✦ Disponible"} · Attaque ${index + 1}</span><strong title="${techniqueSymbol(t).label}">${techniqueSymbol(t).icon} ${combatEscape(t.name)}</strong><small>${effect}</small>
                     <div class="rabbit-technique-progress"><span>Amélioration</span><b>${level}/5</b></div><progress value="${level}" max="5" aria-label="Amélioration de ${combatEscape(t.name)}">${level}/5</progress>
                     ${!unlocked ? `<small class="rabbit-technique-hint">Déblocage au niveau ${techniqueUnlockLevel(index)} de ce lapin.</small>` : ""}</div>
                     ${editable && owned ? `<button type="button" class="rabbit-technique-upgrade" onclick="upgradeRabbitAttack('${key}',${index})" ${!ready ? "disabled" : ""}>${!unlocked ? "🔒 Verrouillée" : maxed ? "✓ Maximum" : "Améliorer<span>💎 1 fragment</span>"}</button>` : ""}</article>`;
@@ -2535,7 +2564,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 ${duplicateChoiceHtml()}
                 ${salonOwnedRabbitsSceneHtml()}
                 <div class="egg-shop"><details class="egg-rate-guide"><summary>🥚 Voir les œufs et leurs taux d’apparition</summary><div class="egg-rates-display" data-egg-rates>${eggRatesMarkup()}</div></details>
-                    <div class="carrot-counter">🥕 ${game.carrots} · 🥚 ${game.eggs}</div>
                     <div class="action-row">
                         <button class="action-btn" onclick="buyEgg()"><span class="action-icon-emoji">🥚</span><span>Acheter (${EGG_COST} 🥕)</span></button>
                         <button class="action-btn upgrade" onclick="openEgg()" ${game.eggs > 0 ? "" : "disabled"}><span class="action-icon-emoji">🎁</span><span>Ouvrir un œuf</span></button><button class="action-btn upgrade" onclick="openTenEggs()" ${game.eggs >= 10 && !game.pendingDuplicate ? "" : "disabled"}><span>🥚 Ouvrir 10 œufs</span></button>
@@ -2641,6 +2669,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 .forEach((btn) => btn.classList.toggle("active", btn.dataset.zone === zone));
         }
         function refreshCurrentZone() {
+            window.LapinousWallet?.render(game);
             updateGameArea(currentZone);
         }
 
@@ -2724,7 +2753,7 @@ document.addEventListener("DOMContentLoaded", () => {
             updateStatusBars();
         }
         function rewardMinigame(key,level){const amount=window.LapinousEconomy.mini(game,key,level);if(amount)showToast(`Niveau réussi : +${amount} carottes, en plus de ton amitié !`,"success");}
-        function awardBattleLoot(){const item=window.LapinousEconomy.loot(game,window.LapinousShop.getCatalog()?.items||[],window.LapinousReplay?.random(game,"battleLoot")||Math.random);if(item)showToast(`Butin : ${item.name} ×1 dans la réserve de cuisine !`,"success");}
+        function awardBattleLoot(boss){const item=window.LapinousEconomy.loot(game,window.LapinousShop.getCatalog()?.items||[],window.LapinousReplay?.random(game,"battleLoot")||Math.random,boss);if(item)showToast(`Butin : ${item.name} ×1 dans la réserve de cuisine !`,"success");}
         function gainFriendship(amount) {
             const scaled = Math.max(
                 1,
@@ -3584,7 +3613,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const rewards = window.LapinousTeamRules.victory(boss);
                 const reward = rewards.carrots;
                 game.carrots += reward;
-                if (rewards.loot) awardBattleLoot();
+                if (rewards.loot) awardBattleLoot(boss);
                 ensureNewSystems();
                 if (rewards.bossAchievement) recordAchievement("bossesDefeated");
                 playSfx("victory");
@@ -3629,6 +3658,45 @@ document.addEventListener("DOMContentLoaded", () => {
         let fightMode = "manual";
         let fightSpeed = 1;
         let autoFightTimer = null;
+        // Dialogue éphémère : aucune récompense, dépense ou donnée de sauvegarde.
+        let fightConversation = null;
+        const opponentConversations = {
+            carotte: ["Vous nous avez arrachés de la terre. Nous allons vous y remettre.", "Votre peuple a le droit de vivre. Nous ne sommes pas venus récolter qui que ce soit.", "Alors que vos actes portent autant que vos paroles. Ici, personne ne sera emporté."],
+            oignon: ["Un pas de plus, et vous entrez sur une route de réfugiés.", "Nous ne demanderons ni leurs noms ni leur refuge. Nous pouvons rester ici.", "Bien. Vous affronterez ma garde, pas les familles derrière moi."],
+            choux: ["Derrière mes feuilles, il y a des gens qui comptent sur moi.", "Nous les laisserons hors de ce combat. Tu as ma parole.", "Une parole ne fait pas un abri. Montrez-moi ce qu'elle vaut."],
+            piment: ["Encore un panier de provisions ? Approchez, et je vous le réduis en cendres !", "Pas de panier. Et pas de feu près des abris, Pimentor.", "Je connais le prix d'une étincelle mal placée. On règle ça sur ce terrain."],
+            banane: ["Vous savez ce qu'on écrit sur une caisse pleine de prisonniers ? Marchandise.", "Nous savons que ce mot ne dit pas qui vous êtes. Personne ne repartira dans une caisse.", "J'ai déjà entendu des promesses bien emballées. Cette fois, je reste debout."],
+            courgette: ["Ces sentiers ne sont pas un garde-manger. Faites demi-tour.", "Nous respectons vos terres. Pourquoi garder ce passage seul ?", "Parce qu'il suffit d'un passage oublié pour qu'une famille disparaisse. Je ne l'oublierai pas."],
+            tomate: ["Vous voulez traverser ? Regardez d'abord ce que votre eau a laissé dans notre sol.", "Les malades ont besoin de soins. Se battre ne les guérira pas.", "Non. Mais je ne laisserai plus personne approcher nos réserves sans répondre de ses actes."],
+            ail: ["On m'offrait une serre dorée. La porte restait fermée de l'extérieur.", "Une cage reste une cage, même quand on l'appelle un privilège.", "Voilà un début de conversation convenable. Voyons si vous savez aussi tenir votre position."],
+            mais: ["Ces semences portent notre prochain printemps. Vous n'y toucherez pas.", "Nous ne vous demanderons pas de les céder pour prouver votre bonne volonté.", "Alors gardez vos distances. Je défends ceux qui ne sont pas encore sortis de terre."],
+            aubergine: ["Je vous propose un affrontement à découvert. Aucun civil dans notre duel.", "D'accord. Mais aucun résultat ne décidera du droit de ton peuple à vivre.", "Sur ce point, nous nous comprenons. Maintenant, en garde."],
+            patate: ["La route est fermée. Nous réparons ce que les convois ont écrasé.", "Nous laisserons passer les blessés et les ouvriers, quel que soit leur camp.", "Alors placez-vous loin du chantier. Mes gens ont assez de ruines à relever."],
+            debut_radis: ["Halte ! Ce petit bout de chemin est surveillé par un très grand radis !", "Très grand, vraiment ? Nous pouvons parler sans piétiner tes plantations.", "Très grand par le courage ! Et maintenant, essayez donc de passer ma garde."],
+            debut_navet: ["Pas question de salir le canal. C'est notre eau, pas votre raccourci.", "On restera sur la terre ferme. Tu veilles sur tout le village ?", "Quelqu'un doit bien le faire. Et non, ce n'est pas une raison pour m'appeler bougon."],
+            debut_petit_pois: ["Vous ne rattraperez jamais le meilleur messager des sentiers !", "On ne va pas te mettre en sac. Tu transportes des nouvelles ?", "Des nouvelles qui doivent arriver ! Si vous voulez un défi, restez sur cette clairière."],
+        };
+        function renderFightConversation() {
+            const c = fightConversation;
+            if (!c) return;
+            const rabbitTurn = c.step % 2 === 1;
+            const name = rabbitTurn ? c.rabbitName : c.boss.name;
+            const last = c.step === c.lines.length - 1;
+            gameArea.innerHTML = `<section class="fight-conversation" aria-label="Dialogue avant le combat"><div class="fight-conversation-portraits"><img class="conversation-rabbit ${rabbitTurn?'speaking':''}" style="${combatSpriteStyle(c.rabbit, "rabbit")}" src="${combatEscape(c.rabbit.coteImg||c.rabbit.faceImg||'./assets/img/lapins_jouables/sans_evenements/mystery.svg')}" alt="${combatEscape(c.rabbitName)}"><img class="conversation-opponent ${rabbitTurn?'':'speaking'}" style="${combatSpriteStyle(c.boss, "boss")}" src="${combatEscape(c.boss.coteImg||c.boss.faceImg||'./assets/img/boss/mystery_boss.svg')}" alt="${combatEscape(c.boss.name)}"></div><div class="fight-conversation-content"><div class="fight-conversation-bubble" aria-live="polite" aria-atomic="true"><strong>${combatEscape(name)}</strong><p>${combatEscape(c.lines[c.step])}</p></div><div class="fight-conversation-actions"><button class="action-btn adventure" onclick="advanceFightConversation()">${last?'⚔️ Commencer le combat':'Continuer →'}</button><button class="ghost-btn" onclick="cancelFightConversation()">← Revenir à l’équipe</button></div></div></section>`;
+            gameArea.querySelector('.fight-conversation-actions .action-btn')?.focus();
+        }
+        window.advanceFightConversation = function () {
+            const c = fightConversation;
+            if (!c || !gameArea.querySelector('.fight-conversation')) return;
+            if (c.step < c.lines.length - 1) { c.step++; renderFightConversation(); return; }
+            fightConversation = null;
+            beginTacticalFight(c.key);
+        };
+        window.cancelFightConversation = function () {
+            const c = fightConversation;
+            fightConversation = null;
+            if (c) window.prepareFight(c.key);
+        };
         function queueAutoFight() {
             clearTimeout(autoFightTimer);
             const f = tacticalFight;
@@ -3711,7 +3779,8 @@ document.addEventListener("DOMContentLoaded", () => {
             };
         }
         function rabbitDisplayName(r) {
-            return game.speciesNames?.[r.key] || r.sp.name || r.key;
+            const name = game.speciesNames?.[r.key] || r.sp.name || r.key;
+            return window.LapinousNames?.display(name) ?? name;
         }
         function techniqueFor(r, index) {
             const defaults = [
@@ -3726,6 +3795,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const fallback = defaults[index] || defaults[0];
             return {
                 name: String(configured?.name || fallback.name),
+                damageType: ['physical','magic'].includes(configured?.damageType)?configured.damageType:undefined,
                 kind: ["damage", "heal", "guard"].includes(configured?.kind)
                     ? configured.kind
                     : fallback.kind,
@@ -3734,6 +3804,14 @@ document.addEventListener("DOMContentLoaded", () => {
                         ? Number(configured.mult)
                         : fallback.mult,
             };
+        }
+        // Repère visuel seulement : ne change ni dégâts, ni coûts, ni sauvegardes.
+        // Le catalogue peut préciser damageType pour lever une ambiguïté de nom.
+        function techniqueSymbol(t) {
+            if(t.kind==='guard')return {icon:'🛡️',label:'Protection'};
+            if(t.kind==='heal')return {icon:'💚',label:'Soin et récupération de PV'};
+            const magic=t.damageType==='magic'||(t.damageType!=='physical'&&/givre|glace|flamme|feu|éclair|foudre|ombre|lumière|céleste|magie|magique|sortilège|spectr|astral|lunaire|solaire/i.test(t.name||''));
+            return magic?{icon:'🪄',label:'Attaque magique'}:{icon:'⚔️',label:'Attaque physique'};
         }
         function ultimateName(r) {
             return `${powerName(r.sp) || r.sp.name} — Coup critique`;
@@ -3758,7 +3836,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             : t.kind === "guard"
                               ? ` · protection ${Math.round(Math.min(0.75, 0.55 + level * 0.04) * 100)} %`
                               : "";
-                    return `<li><b>${combatEscape(t.name)}</b><span>${low}${high > low ? `–${high}` : ""} dégâts${extra}</span></li>`;
+                    return `<li><b title="${techniqueSymbol(t).label}">${techniqueSymbol(t).icon} ${combatEscape(t.name)}</b><span>${low}${high > low ? `–${high}` : ""} dégâts${extra}</span></li>`;
                 })
                 .join("");
             const config = criticalConfig(r.sp);
@@ -3861,7 +3939,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const low = Math.round(stats.attackBase),
                 high = Math.round(stats.attackBase + stats.attackSpread);
             const config = criticalConfig(boss), ability=window.LapinousBossAbilities.get(boss,key);
-            return `<div class="fight-preview-stats"><div class="fight-stat-chips"><span>❤️ ${hp} PV</span><span>⚔️ ${stats.power} puissance</span></div><ul><li><b>${combatEscape(boss.attackName||"Attaque")}</b><span>${low}–${high} dégâts</span></li><li class="preview-ultimate"><b>🌟 ${powerName(boss)}</b><span>${Math.round(low * config.multiplier)}–${Math.round(high * config.multiplier)} dégâts · +${config.chargePerTurn} % charge/tour${!ability&&powerMode(boss) === "heal" ? " · soin 20 %" : !ability&&powerMode(boss) === "support" ? " · protection 40 %" : ""}</span></li></ul>${ability?`<div class="boss-preview-ability"><strong>${ability.icon} ${combatEscape(ability.name)}</strong><p>${combatEscape(ability.description)}</p><small>Conseil : ${combatEscape(ability.tip)}</small></div>`:''}<small>Valeurs avant protection adverse.</small></div>`;
+            return `<div class="fight-preview-stats"><div class="fight-stat-chips"><span>❤️ ${hp} PV</span><span>⚔️ ${stats.power} puissance</span></div><ul><li><b>${combatEscape(boss.attackName||"Attaque")}</b><span>${low}–${high} dégâts</span></li><li class="preview-ultimate"><b>🌟 ${powerName(boss)}</b><span>${Math.round(low * config.multiplier)}–${Math.round(high * config.multiplier)} dégâts · +${config.chargePerTurn} % charge/tour${!ability&&powerMode(boss) === "heal" ? " · soin 20 %" : !ability&&powerMode(boss) === "support" ? " · protection 40 %" : ""}</span></li></ul>${ability?`<div class="boss-preview-ability"><strong>${ability.icon} ${combatEscape(ability.name)}</strong><p>${combatEscape(ability.description)}</p><small>Conseil : ${combatEscape(ability.tip)}</small></div>`:''}<small>Valeurs avant protection adverse.</small>${boss.story?`<details class="opponent-story"><summary>Qui est mon adversaire ?</summary><p>${combatEscape(boss.story).replace(/\n/g,'<br>')}</p>${boss.quote?`<p><em>${combatEscape(boss.quote)}</em></p>`:''}</details>`:''}</div>`;
         }
         function nextLivingIndex(f, from) {
             if (!f.team.some((x) => x.hp > 0)) return -1;
@@ -3908,6 +3986,17 @@ document.addEventListener("DOMContentLoaded", () => {
             autoSave();
         };
         window.startTacticalFight = function (key) {
+            if (tacticalFight && !tacticalFight.finished) return;
+            const boss = getOpponents()[key];
+            const rabbitKey = selectedFightTeam[0], rabbit = getSpecies()[rabbitKey];
+            if (!boss || !rabbit || !selectedFightTeam.length) return;
+            if(selectedFightTeam.some(k=>window.LapinousExploration.busy(game,k))){showToast('Un lapin de cette équipe est en exploration. Choisis un autre compagnon.','warn');return;}
+            clearTimeout(autoFightTimer);
+            const lines = opponentConversations[key] || [boss.quote || "Je garde ce passage. Que venez-vous chercher ?", "Nous sommes prêts à vous écouter. Aucun combat ne donne le droit de posséder quelqu'un.", "Alors restons sur ce terrain, et laissons les autres à l'écart."];
+            fightConversation = {key,boss,rabbit,rabbitName:rabbitDisplayName({key:rabbitKey,sp:rabbit}),lines,step:0};
+            renderFightConversation();
+        };
+        function beginTacticalFight(key) {
             if(selectedFightTeam.some(k=>window.LapinousExploration.busy(game,k))){showToast('Un lapin de cette équipe est en exploration. Choisis un autre compagnon.','warn');return;}
             const boss = getOpponents()[key];
             if (!boss || !selectedFightTeam.length) return;
@@ -3931,7 +4020,7 @@ document.addEventListener("DOMContentLoaded", () => {
             clearTimeout(autoFightTimer);
             playSfx("monsterCombat");
             renderTacticalFight(`${rabbitDisplayName(team[0])} ouvre le combat !`);
-        };
+        }
         function renderTacticalFight(message) {
             const f = tacticalFight;
             if (!f) return;
@@ -3945,7 +4034,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const skills = Array.from({ length: skillN }, (_, i) => {
                 if (!isTechniqueUnlocked(r, i)) return "";
                 const t = techniqueFor(r, i);
-                return `<button class="fight-command" onclick="tacticalAction('skill',${i})" >✨ ${combatEscape(t.name)}</button>`;
+                return `<button class="fight-command" onclick="tacticalAction('skill',${i})" title="${techniqueSymbol(t).label}">${techniqueSymbol(t).icon} ${combatEscape(t.name)}</button>`;
             }).join("");
             const fighters = f.team
                 .map(
@@ -4000,7 +4089,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     heal = Math.max(8, Math.round(r.maxHp * 0.22 + bonus));
                     r.hp = Math.min(r.maxHp, r.hp + heal);
                     dmg = Math.round(r.power * 0.45 + bonus);
-                    msg = `✨ ${name} utilise ${t.name} ! +${heal} PV et ${dmg} dégâts.`;
+                    msg = `${techniqueSymbol(t).icon} ${name} utilise ${t.name} ! +${heal} PV et ${dmg} dégâts.`;
                 } else if (t.kind === "guard") {
                     playSfx("shieldActivation");
                     r.guard = Math.max(
@@ -4011,7 +4100,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     msg = `🛡️ ${name} utilise ${t.name} ! ${dmg} dégâts et se protège.`;
                 } else {
                     dmg = Math.round(r.power * t.mult + bonus + Math.random() * 8);
-                    msg = `✨ ${name} utilise ${t.name} ! — ${dmg} dégâts.`;
+                    msg = `${techniqueSymbol(t).icon} ${name} utilise ${t.name} ! — ${dmg} dégâts.`;
                 }
             } else if (type === "ultimate") {
                 dmg = Math.round(r.power * criticalConfig(r.sp).multiplier + Math.random() * 12);
@@ -4127,14 +4216,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 const rewards = window.LapinousTeamRules.victory(f.boss);
                 const reward = rewards.carrots;
                 game.carrots += reward;
-                if (rewards.loot) awardBattleLoot();
+                if (rewards.loot) awardBattleLoot(f.boss);
                 if (rewards.bossAchievement) recordAchievement("bossesDefeated");
                 const friendshipRewards=[];
                 f.team.forEach((x) => {
                     const old = game.species;
                     game.species = x.key;
                     x.friendshipGained=gainFriendship(3);
-                    friendshipRewards.push(`${game.speciesNames[x.key]||getSpecies()[x.key].name} : +${x.friendshipGained} 💛`);
+                    friendshipRewards.push(`${rabbitDisplayName(x)} : +${x.friendshipGained} 💛`);
                     game.species = old;
                 });
                 playSfx("victory");
@@ -5254,6 +5343,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 refreshCurrentZone();
             },
             sound: playSfx,
+            startSound:(kind,valid)=>window.LapinousActionAudio?.start(kind,valid),
             toast: showToast,
         });
         document.addEventListener(

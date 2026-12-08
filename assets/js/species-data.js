@@ -13,14 +13,14 @@ const BASE_SPECIES = {
     az: {
         name: "Azazel", nickname: "le Premier Lapin", rarity: "divin",
         personality: "Calme, sage, intemporel et bienveillant.",
-        story: "Bien avant la naissance des royaumes, avant les gardiens et avant les légendes, Azazel parcourait déjà les plaines du monde. On raconte qu'il fut le premier lapin à fouler cette terre et que toutes les lignées actuelles descendent de lui. Ni roi, ni gardien, ni dieu au sens traditionnel, Azazel représente l'origine même de la vie et de l'équilibre. Les plus anciens mythes racontent que lorsqu'il ferme les yeux, le monde rêve, et lorsqu'il les ouvre, une nouvelle ère commence.",
+        story: "Bien avant les royaumes et leurs gardiens, Azazel parcourait déjà les plaines que les chroniques nommeraient Warrenfall. Les plus anciens mythes font de lui le Premier Lapin et l'origine de toutes les lignées. Il ne revendique ni trône ni possession sur ce qui est né après lui. Son Halo des Origines lui rappelle les liens entre les vies ; il ne lui permet pas de décider à leur place.\n\nLa Grande Récolte l'a confronté à une faute qu'aucune ancienneté ne pouvait excuser : il avait laissé les habitudes du royaume devenir plus importantes que les voix qu'elles étouffaient. Carotus ne lui a demandé ni bénédiction ni miracle. Il lui a demandé pourquoi ceux qu'on appelait des ressources n'avaient jamais trouvé place dans les grands récits de l'équilibre. Azazel a choisi d'entendre cette question sans se cacher derrière une légende.\n\nIl accompagne ceux qui tentent de réparer, protège les refuges lorsqu'on l'y invite et refuse qu'une victoire transforme une personne en propriété. Il ne réécrira pas les souvenirs pour rendre la paix plus facile, et ne fera pas disparaître le conflit d'un souffle. L'équilibre qu'il cherche ne consiste pas à remettre chacun à son ancienne place : il doit pouvoir être construit par ceux qui n'avaient encore jamais eu le droit de la choisir.",
         accessory: "Halo des Origines.",
         likes: ["L'équilibre", "Le silence", "La nature", "Toutes les créatures"],
         dislikes: ["Le chaos", "La corruption", "La destruction inutile"],
         quote: "Avant toutes les légendes, il y avait simplement la vie.",
         power: "Souffle Originel : restaure entièrement les alliés et purifie tous les effets négatifs.",
-        faceImg: "./assets/img/lapins_jouables/sans_evenements/azazel_face.png",
-        coteImg: "./assets/img/lapins_jouables/sans_evenements/azazel_cote.png",
+        faceImg: "./assets/img/az/az_divin_face.png",
+        coteImg: "./assets/img/az/az_divin_trois_quarts.png",
         friends: [], rivals: [], hidden: true, noMalus: true,
     },
 };

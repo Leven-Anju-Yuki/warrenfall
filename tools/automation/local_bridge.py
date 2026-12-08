@@ -87,7 +87,7 @@ def export(root, backup, key):
     return state
 
 
-def main():
+def run_main(remember, recover):
     load_dotenv(ROOT / '.env')
     parser = argparse.ArgumentParser()
     parser.add_argument('command', choices=['export', 'run'])
@@ -104,7 +104,10 @@ def main():
         if not cfg['enabled']:
             raise StateError('Relais local non activé ; chaîne Windows historique conservée.')
         store = GitHubStore(os.getenv('WARRENFALL_STATE_REPO'), os.getenv('WARRENFALL_STATE_TOKEN'), cfg['state_branch'], cfg['state_file'])
-        locked = wait_for_state(store, 'windows:' + str(uuid.uuid4()))
+        owner = 'windows:' + str(uuid.uuid4())
+        # Le reçu doit précéder l'acquisition distante (crash juste après le PUT inclus).
+        remember(owner)
+        locked = wait_for_state(store, owner, recover=recover)
         if locked.data.get('ownership') != 'hybrid':
             locked.close()
             raise StateError('Passage de relais non validé.')
@@ -116,7 +119,20 @@ def main():
             pending.replace(folder / name)
         child_env = {**os.environ, 'WARRENFALL_LOCAL_LOCK_OWNER': locked.owner,
                      'LAPINOUS_IMAGE_BACKUP_DIR': str(args.backup_dir)}
-        completed = subprocess.run(['node', 'tools/update-images.mjs', '--backup-local'], cwd=ROOT, env=child_env)
+        recovered = next((entry['previous']['owner'] for entry in reversed(locked.data.get('lock_recoveries', []))
+                          if entry.get('next_owner') == owner), None)
+        previous_exit = recover.exit_code(recovered) if recovered else None
+        if recovered and recover.phase(recovered) == 'publishing' and type(previous_exit) is int:
+            # Node est confirmé terminé : reprendre l'export et la publication,
+            # sans recommencer les transferts ou les sauvegardes déjà effectués.
+            from types import SimpleNamespace
+            completed = SimpleNamespace(returncode=previous_exit)
+            print('Reprise de publication du relais ; synchronisation terminée non rejouée.')
+        else:
+            # Si Python meurt pendant Node, ne jamais présumer que le fils est arrêté.
+            remember(owner, 'synchronizing')
+            completed = subprocess.run(['node', 'tools/update-images.mjs', '--backup-local'], cwd=ROOT, env=child_env)
+        remember(owner, 'publishing', completed.returncode)
         # Même un transfert échoué est communiqué, sans autoriser la corbeille.
         state = export(ROOT, args.backup_dir, key)
         tombstones = {op['id'] for op in locked.data.get('operations', {}).values() if op.get('status') == 'done'}
@@ -150,9 +166,22 @@ def main():
     print(f'Export privé : {len(state["attestations"])} preuves ; {len(state["blocked"])} blocages. Aucun envoi.')
 
 
+def main():
+    from lock_recovery import local_relay_guard
+    with local_relay_guard(ROOT) as (remember, recover):
+        return run_main(remember, recover)
+
+
 if __name__ == '__main__':
     try:
         sys.exit(main())
-    except Exception:
-        print('Relais local interrompu : vérifier la configuration et le verrou privé ; aucun déverrouillage forcé.', file=sys.stderr)
+    except Exception as exc:
+        import traceback
+        frame = traceback.extract_tb(exc.__traceback__)[-1]
+        diagnostic = {'type': type(exc).__name__, 'file': Path(frame.filename).name, 'line': frame.lineno}
+        if isinstance(exc, StateError):
+            diagnostic['message'] = str(exc)
+        folder = ROOT / '.cloudinary-local'
+        (folder / 'relay-failure.json').write_text(json.dumps(diagnostic, ensure_ascii=False), encoding='utf-8')
+        print('Relais local interrompu : ' + json.dumps(diagnostic, ensure_ascii=False), file=sys.stderr)
         sys.exit(1)

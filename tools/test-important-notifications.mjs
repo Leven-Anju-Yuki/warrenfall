@@ -1,0 +1,28 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const values=new Map(),storage={getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v)};
+function node(){const children=new Map();return {children:[],textContent:'',disabled:false,checked:false,setAttribute(){},append(...nodes){this.children.push(...nodes);},showModal(){this.open=true;},close(){this.open=false;},querySelector(key){if(!children.has(key))children.set(key,node());return children.get(key);}};}
+const root=node(),body=node(),document={body,getElementById:()=>root,createElement:node};
+const window={};vm.runInNewContext(fs.readFileSync('assets/js/important-notifications.js','utf8'),{window,localStorage:storage,document});
+const api=window.LapinousNotifications,now=Date.now();
+const game={ownedSpecies:['azur','myco'],speciesNames:{azur:'Azur',myco:'Myco'},inventory:{mint:9},carrots:40,exploration:{trips:{azur:{id:'trip-1',rabbit:'azur',endsAt:now+3600000,claimed:false},myco:{id:'trip-2',rabbit:'myco',endsAt:now+3600000,claimed:false}}},autoSaves:[{id:'autosave',savedAt:now}]};
+const original=JSON.stringify(game),periods=[{event:'noel',year:2026,label:'Noël',startsAt:now+60000}];
+const options={events:true,explorations:true};
+const jobs=api.plan(game,{},periods,options,now);
+assert.equal(jobs.length,2);assert.equal(jobs[1].type,'exploration_return');assert.equal(jobs[1].members.length,2,'Simultaneous returns should be grouped');
+assert.ok(jobs.every(job=>['event_start','exploration_return'].includes(job.type)));
+assert.equal(api.plan(game,{},[{event:'autosave',year:2026,startsAt:now}],{events:true,explorations:false},now).length,0);
+assert.equal(api.plan(game,{},periods,{events:false,explorations:false},now).length,0);
+assert.equal(JSON.stringify(game),original,'Planning must not touch game data or mark trips claimed');
+const old=JSON.parse(original);old.exploration.trips.azur.claimed=true;old.exploration.trips.myco.endsAt=now-24*3600000;
+assert.equal(api.plan(old,{},[],options,now).length,0,'No claimed returns or stale reminder flood');
+let subscribed=0,disabled=0;const deliveries=[];
+api.init({game:()=>game,species:()=>({}),periods:()=>periods});
+const dialog=body.children[0];root.children[0].onclick();assert.equal(dialog.querySelector('[data-notification-enable]').disabled,true,'Never claim ready without a connected transport');
+api.configureTransport({ready:true,enable:async()=>{subscribed++;return true;},disable:async()=>{disabled++;},replaceSchedule:async jobs=>deliveries.push(JSON.parse(JSON.stringify(jobs)))});
+await api.sync();assert.equal(deliveries.length,0,'No scheduling before voluntary opt-in');
+root.children[0].onclick();await dialog.querySelector('[data-notification-enable]').onclick();assert.equal(subscribed,1);assert.equal(deliveries.length,1);
+await api.sync();await api.sync();assert.equal(deliveries.length,1,'Identical autosaves must not reschedule or notify');
+game.exploration.trips.azur.claimed=true;await api.sync();assert.equal(deliveries.length,2);assert.equal(deliveries[1].find(job=>job.type==='exploration_return').members.length,1);
+await dialog.querySelector('[data-notification-disable]').onclick();assert.equal(disabled,1);assert.equal(api.preferences().enabled,false);
+await api.sync();assert.equal(deliveries.length,2);
+console.log('Important notifications: strict categories, no autosave alerts, grouped returns, stale/claimed filtering, opt-in, transport gate, deduplication and disable OK');

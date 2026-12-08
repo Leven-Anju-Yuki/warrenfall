@@ -13,8 +13,12 @@
     game.carrots=(Number(game.carrots)||0)+reward;
     return reward;
   }
-  function loot(game,items,random=Math.random){
-    const pool=items.filter(item=>item.category==='market'&&item.kind==='restore'&&item.stat==='food');
+  function loot(game,items,random=Math.random,enemy={}){
+    const ingredients=items.filter(item=>item.category==='market'&&item.kind==='restore'&&item.stat==='food');
+    // Un ingrédient existant correspondant au boss remplace le tirage générique.
+    // Chaque nouvelle victoire est éligible : aucune limite par espèce ou par jour.
+    const matching=ingredients.filter(item=>item.id===enemy?.lootIngredient);
+    const pool=matching.length?matching:ingredients;
     if(!pool.length||random()>=.35)return null;
     const item=pool[Math.min(pool.length-1,Math.floor(random()*pool.length))];
     game.inventory ||= {};game.inventory[item.id]=(Number(game.inventory[item.id])||0)+1;

@@ -7,6 +7,8 @@ import json
 import re
 import time
 import requests
+import datetime as dt
+import os
 
 
 class StateError(RuntimeError):
@@ -81,12 +83,20 @@ class GitHubStore:
 
 
 class LockedState:
-    def __init__(self, store, owner):
+    def __init__(self, store, owner, recover=None):
         self.store, self.owner = store, owner
         self.data, self.revision = store.read()
-        if self.data.get('lock'):
-            raise StateBusy('Traitement déjà verrouillé ; reprise manuelle après vérification du propriétaire.')
-        self.data['lock'] = {'owner': owner}
+        previous = self.data.get('lock')
+        if previous:
+            if recover is None or not recover(previous):
+                raise StateBusy('État verrouillé par ' + str(previous.get('owner', 'inconnu'))
+                                + ' ; aucune preuve d’arrêt du propriétaire, mutations interdites.')
+            self.data.setdefault('lock_recoveries', []).append({
+                'previous': copy.deepcopy(previous), 'next_owner': owner,
+                'at': dt.datetime.now(dt.timezone.utc).isoformat(), 'revision': self.revision})
+        self.data['lock'] = {'owner': owner, 'acquired_at': dt.datetime.now(dt.timezone.utc).isoformat()}
+        if owner.startswith('actions:') and os.getenv('GITHUB_REPOSITORY'):
+            self.data['lock']['repository'] = os.environ['GITHUB_REPOSITORY']
         self.save()
 
     def save(self):
@@ -95,21 +105,27 @@ class LockedState:
         self.revision = self.store.write(copy.deepcopy(self.data), self.revision)
 
     def close(self):
+        previous = self.data['lock']
         self.data['lock'] = None
-        self.revision = self.store.write(self.data, self.revision)
+        try:
+            self.revision = self.store.write(self.data, self.revision)
+        except Exception:
+            # Un échec de libération doit rester réessayable avec le même propriétaire.
+            self.data['lock'] = previous
+            raise
 
     # Pas d'expiration du verrou : un runner ancien ne peut pas continuer à supprimer
     # après une reprise concurrente. Un crash bloque jusqu'à contrôle explicite.
 
 
-def wait_for_state(store, owner, timeout=600, interval=10):
+def wait_for_state(store, owner, timeout=600, interval=10, recover=None):
     """Attend la fin du relais concurrent, sans voler ni expirer son verrou."""
     deadline = time.monotonic() + timeout
     while True:
         try:
-            return LockedState(store, owner)
-        except StateBusy:
+            return LockedState(store, owner, recover=recover)
+        except StateBusy as exc:
             remaining = deadline - time.monotonic()
             if remaining <= 0:
-                raise StateBusy('Relais encore verrouillé après attente ; aucun traitement concurrent lancé.') from None
+                raise StateBusy(str(exc) + ' Attente maximale atteinte (' + str(timeout) + ' s).') from None
             time.sleep(min(interval, remaining))

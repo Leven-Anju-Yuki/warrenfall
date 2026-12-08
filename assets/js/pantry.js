@@ -41,11 +41,21 @@
     stage.style.backgroundImage=background?`url("${window.LapinousImages?.url(background)||background}")`:'';
     const actor = dialog.querySelector('.pantry-chef'), sprite = actor.querySelector('img'), speech = actor.querySelector('p');
     sprite.src = poses.greeting;
+    // Le sprite du Chef a les mains vides : superposer la provision réellement choisie.
+    const held=document.createElement('span');held.className='pantry-held-provision';held.hidden=true;actor.append(held);
+    function showProvision(id){
+      const item=catalog.items.find(entry=>entry.id===id)||catalog.recipes?.find(entry=>entry.item===id);
+      held.innerHTML=item?.image?`<img src="${escape(window.LapinousImages?.url(item.image)||item.image)}" alt="${escape(item.name)}">`:escape(item?.emoji||'');
+      held.hidden=false;
+    }
     sprite.onerror = () => {sprite.onerror=null;sprite.src=window.LapinousImageManifest?.['assets/img/accompagnateurs/Chef/05_attente_droite.png']||poses.idle;};
     const valid = () => dialog.open && actor.isConnected && (!cooking.valid || cooking.valid());
     const wait = ms => new Promise(resolve => setTimeout(resolve, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms));
     const buttons = [...dialog.querySelectorAll('[data-pantry-use]')];
     const picker = dialog.querySelector('#pantryRecipe'), cook = dialog.querySelector('#pantryCook');
+    let serve=null;
+    if(cook){serve=document.createElement('button');serve.type='button';serve.id='pantryServe';cook.after(serve);}
+    if(picker&&catalog.recipes?.some(recipe=>recipe.id===cooking.selectedRecipe))picker.value=cooking.selectedRecipe;
     const ingredients = dialog.querySelector('#pantryIngredients');
     if (ingredients) {
       ingredients.classList.add('pantry-recipe-ingredients');
@@ -58,7 +68,7 @@
       const choices=document.createElement('div');choices.className='pantry-recipe-choices';choices.hidden=true;
       choices.innerHTML=(catalog.recipes||[]).map(recipe=>`<button type="button" data-recipe-choice="${escape(recipe.id)}" aria-pressed="${recipe.id===picker.value}">${escape(recipe.emoji)} ${escape(recipe.name)}</button>`).join('');
       picker.parentElement.append(choices);
-      choices.addEventListener('click',event=>{const choice=event.target.closest('[data-recipe-choice]');if(!choice||actor.dataset.busy)return;picker.value=choice.dataset.recipeChoice;choices.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button===choice)));updateRecipe();});
+      choices.addEventListener('click',event=>{const choice=event.target.closest('[data-recipe-choice]');if(!choice||actor.dataset.busy)return;picker.value=choice.dataset.recipeChoice;updateRecipe();});
     }
     // La molette fait glisser les provisions horizontalement sur leurs planches.
     const tracks=[...dialog.querySelectorAll('.pantry-shelves,.pantry-ready-shelves')];
@@ -72,7 +82,8 @@
     buttons.forEach(button=>{
       const show=()=>{
         const detail=button.querySelector('.pantry-details');if(!detail)return;
-        info.innerHTML=detail.innerHTML+`<span class="pantry-eat-hint">${button.classList.contains('pantry-unavailable')?'Choisir cette recette pour la cuisiner':canUse(button.dataset.pantryUse)?'Cliquer pour manger cet aliment':'Barre pleine : aliment conserve dans la reserve'}</span>`;info.hidden=false;
+        const recipe=catalog.recipes?.find(entry=>entry.item===button.dataset.pantryUse);
+        info.innerHTML=detail.innerHTML+`<span class="pantry-eat-hint">${recipe?'Choisir ce plat, puis Préparer ou Servir':canUse(button.dataset.pantryUse)?'Cliquer pour manger cet aliment':'Barre pleine : aliment conserve dans la reserve'}</span>`;info.hidden=false;
         const rect=button.getBoundingClientRect(),box=info.getBoundingClientRect();
         info.style.left=Math.max(12,Math.min(innerWidth-box.width-12,rect.left))+'px';
         info.style.top=Math.max(12,Math.min(innerHeight-box.height-12,rect.bottom+8))+'px';
@@ -84,8 +95,12 @@
     function updateRecipe() {
       if (!cook) return;
       const recipe = selected(), stock = cooking.inventory?.() || {};
+      if(recipe)cooking.select?.(recipe.id);
+      dialog.querySelectorAll('[data-recipe-choice]').forEach(choice=>choice.setAttribute('aria-pressed',String(choice.dataset.recipeChoice===recipe?.id)));
+      buttons.forEach(button=>{const chosen=!!recipe&&button.dataset.pantryUse===recipe.item;button.classList.toggle('pantry-selected-recipe',chosen);if(catalog.recipes?.some(entry=>entry.item===button.dataset.pantryUse))button.setAttribute('aria-pressed',String(chosen));});
       ingredients.innerHTML = `<strong class="pantry-recipe-name">${escape(recipe?.name || '')}</strong>${escape(window.LapinousMealBonuses?.describe(recipe?.bonus)||'')}` + Object.entries(recipe?.ingredients || {}).map(([id,count]) => `<span class="pantry-ingredient ${stock[id] >= count ? 'available' : 'missing'}">${escape(catalog.items.find(item => item.id === id)?.name || id)} <b>${stock[id] || 0}/${count}</b></span>`).join('');
       cook.disabled = !!actor.dataset.busy || !recipe || !Object.entries(recipe.ingredients).every(([id,count]) => stock[id] >= count);
+      if(serve){serve.textContent=`Servir ce plat · ×${stock[recipe?.item]||0}`;serve.disabled=!!actor.dataset.busy||!recipe||!(stock[recipe.item]>0)||!canUse(recipe.item);}
     }
     function lock(busy) {
       if (busy) actor.dataset.busy = 'true'; else delete actor.dataset.busy;
@@ -97,7 +112,8 @@
     /** Deplace le Chef horizontalement sans modifier la hauteur de ses pieds. */
     async function moveActor(to){
       const animation=actor.animate([{transform:`translateX(${actorX}px)`},{transform:`translateX(${to}px)`}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:550,easing:'ease-in-out',fill:'forwards'});
-      await animation.finished;actorX=to;
+      const stop=cooking.sound?.('walk',valid)||(()=>{});
+      try{await animation.finished;actorX=to;}finally{stop();}
     }
     /** Passe au produit suivant ; un seul retour au centre suffit pour une recette. */
     async function retrieve(button,label,returnAfter=true){
@@ -137,7 +153,8 @@
       const offset=position.left+position.width/2-origin.left-origin.width/2;
       const move=async(from,to)=>{
         const animation=actor.animate([{transform:`translateX(${from}px)`},{transform:`translateX(${to}px)`}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:550,easing:'ease-in-out',fill:'forwards'});
-        await animation.finished;
+        const stop=cooking.sound?.('walk',valid)||(()=>{});
+        try{await animation.finished;}finally{stop();}
       };
       try{
         speech.textContent='Je range ton plat sur son etagere?';
@@ -163,16 +180,23 @@
     buttons.forEach(button => button.addEventListener('click',async () => {
       if(actor.dataset.busy)return;
       const recipe=catalog.recipes?.find(entry=>entry.item===button.dataset.pantryUse);
-      if(recipe&&picker){picker.value=recipe.id;dialog.querySelectorAll('[data-recipe-choice]').forEach(choice=>choice.setAttribute('aria-pressed',String(choice.dataset.recipeChoice===recipe.id)));updateRecipe();
-        if(!(cooking.inventory?.()[recipe.item]>0)){speech.textContent=cook.disabled?'Il manque des ingrédients pour ce plat.':'Je peux cuisiner ce plat. Appuie sur Préparer ce plat.';return;}}
+      if(recipe&&picker){picker.value=recipe.id;updateRecipe();speech.textContent=cook.disabled?'Recette sélectionnée. Il manque des ingrédients pour la préparer.':'Recette sélectionnée. Appuie sur Préparer ce plat, ou Servir pour utiliser un plat en réserve.';return;}
       if(!canUse(button.dataset.pantryUse)){speech.textContent='La barre de nourriture est pleine. Garde cette provision pour plus tard.';return;}
       lock(true);
       try {
         if (!await retrieve(button, button.getAttribute('aria-label'))) return;
-        sprite.src = poses.thanks; speech.textContent = 'Voil? ta provision !';
+        sprite.src = poses.thanks; showProvision(button.dataset.pantryUse); speech.textContent = 'Voici ta provision !';
         await wait(900); if (valid() && canUse(button.dataset.pantryUse)) onUse(button.dataset.pantryUse);
-      } finally { if (valid()) { sprite.style.transform = ''; sprite.src = poses.idle; lock(false); } }
+      } finally { held.hidden=true; if (valid()) { sprite.style.transform = ''; sprite.src = poses.idle; lock(false); } }
     }));
+    serve?.addEventListener('click',async()=>{
+      const recipe=selected();
+      if(actor.dataset.busy||serve.disabled||!recipe||!valid()||!canUse(recipe.item)||!(cooking.inventory?.()[recipe.item]>0))return;
+      const button=buttons.find(entry=>entry.dataset.pantryUse===recipe.item);if(!button)return;
+      lock(true);
+      try{if(!await retrieve(button,recipe.name)||!valid())return;sprite.src=poses.thanks;showProvision(recipe.item);speech.textContent='Voici ton plat !';await wait(900);if(valid()&&canUse(recipe.item))onUse(recipe.item);}
+      finally{held.hidden=true;if(valid()){sprite.style.transform='';sprite.src=poses.idle;lock(false);}}
+    });
     picker?.addEventListener('change',updateRecipe);
     cook?.addEventListener('click',async () => {
       if (actor.dataset.busy || cook.disabled || !window.LapinousVisibility.allowed('recipes')) return;
@@ -186,8 +210,9 @@
         sprite.src=poses.walkingLeft;sprite.style.transform=actorX>0?'scaleX(-1)':'';
         await moveActor(0);if(!valid())return; sprite.style.transform='';
         sprite.src = poses[recipe.preparation === 'cutting' ? 'cutting' : 'cooking'];
-        speech.textContent = `Je pr?pare ${recipe.name}?`;
-        await wait(3000); if (!valid()) return;
+        speech.textContent = `Je prépare ${recipe.name}…`;
+        const stop=cooking.sound?.(recipe.preparation==='cutting'?'cutting':'cooking',valid)||(()=>{});
+        try{await wait(3000);}finally{stop();} if (!valid()) return;
         sprite.src = poses.thanks; speech.textContent = 'Ton plat est pret !';
         await wait(500); if (!valid()) return;
         if (await deposit(recipe) && valid()) cooking.complete?.(recipe.id);

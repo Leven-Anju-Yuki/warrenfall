@@ -4,7 +4,46 @@ Warrenfall est un jeu de collection et de gestion de lapins virtuels. Le joueur 
 
 Le projet fonctionne comme un petit jeu web responsive, avec un univers visuel composé de plusieurs pièces, une encyclopédie, des événements saisonniers et un Dashboard permettant de gérer le contenu sans modifier directement tout le code.
 
+## Le récit de Warrenfall : la terre n'est pas une assiette
+
+Warrenfall rassemble des terriers, des jardins habités, des forêts et des royaumes saisonniers. Les lapins y ont longtemps organisé leurs routes et leurs réserves comme si tout ce qui poussait pouvait être prélevé. Dans les potagers, pourtant, des communautés échangeaient déjà par les racines, entretenaient leurs lignées et gardaient leurs souvenirs. Leur difficulté à se faire entendre n'était pas une absence de conscience.
+
+La **Grande Récolte** a arraché des familles et dispersé leurs survivants. L'énergie ancienne du sous-sol a permis à certains de marcher et de parler aux lapins ; elle n'a pas créé leur peuple et ne transforme pas leur liberté en anomalie à guérir. Carotus, revenu sans sa tête, est devenu l'un des porte-parole de la **Ligue des Légumes**. Le nom est historique : la Ligue accueille aussi les fruits, dont Bananax et les familles des plantations tropicales.
+
+### Ce que défend la Ligue
+
+- Ne plus être récolté, vendu ou transporté comme une denrée.
+- Garder ses terres, ses refuges et ses routes ; pouvoir revenir après une expulsion.
+- Retrouver les disparus et accéder aux registres de récolte et de transport.
+- Disposer d'eau saine, de sols habitables et de soins adaptés.
+- Conserver et transmettre ses semences sans confiscation.
+- Choisir ce que sa communauté partage, sans perdre sa protection si elle refuse.
+
+Ces droits ne dépendent ni d'une victoire militaire ni d'une autorisation accordée par les lapins. La Ligue n'est pas un bloc sans désaccords : Brutus protège les refuges, Oignon les témoins, Épi-Dor les semences, Patator la reconstruction. Ailula négocie, Zukk surveille les frontières et Carotus doit répondre devant ceux qui lui ont confié leur mandat. Pimentor et Bananax défendent des survivants avec une colère qui peut mettre leurs opérations en danger. Les méthodes de Tomarak peuvent être contestées sans nier la légitimité de son peuple à vivre.
+
+### La place des lapins
+
+Les compagnons ne sont pas tous coupables des mêmes actes, mais ils ont hérité d'habitudes et d'institutions qu'ils doivent examiner. Mocha entretenait les cloches de récolte ; Caramel connaissait les provisions sans toujours en connaître l'origine ; les archives de Noctis abritaient des privilèges que sa bonne volonté ne suffisait pas à rendre justes. Les changer exige des actes et des garanties, pas seulement des excuses.
+
+Les liens se construisent aussi hors des combats : Azur accueille des réfugiés, Myco et Zukk ouvrent des passages, Sakura et les soigneurs végétaux discutent leurs méthodes, Meli et Yuehua négocient la pollinisation. Flamme retrouve des traces effacées, Etheria accompagne les familles et Ossarium révise les récits des anciens vainqueurs. Aucun de ces gestes n'oblige les légumes à pardonner ou à renoncer à leur autonomie.
+
+Azazel demeure le Premier Lapin des légendes, sans devenir un dieu qui décide du dénouement. Son rôle est d'entendre, protéger et accompagner la réparation ; il ne possède ni la vie née après lui ni le droit d'effacer les souvenirs pour faciliter la paix. Les deux portraits de **Santa Rabbit** représentent le même gardien, dans les chroniques du Grand Hiver et dans son atelier actuel.
+
+### Combattre sans nier l'autre
+
+Un adversaire n'est pas une personne dont l'existence serait une erreur. Les affrontements du jeu mettent les personnages K.O. et les renvoient se reposer ; une victoire ne supprime pas leur cause. Les duels encadrés que défend Shogun Aubergine peuvent décider qui garde un passage, jamais qui mérite la liberté. Une prime ou un butin n'est pas le corps du vaincu et n'autorise pas à récolter son peuple.
+
+Pour rendre possible une vie commune, les réserves et échanges doivent respecter les accords des communautés concernées. Une feuille ou une récolte partagée ne devient pas un droit de prélèvement permanent ; une personne ne devient jamais une ration. Le mot « carottes » employé pour la monnaie du jeu ne mesure pas un nombre de vies.
+
+### Mystères et continuité
+
+L'origine précise de l'énergie ancienne, l'effacement des bornes du Grand Potager et le sort de plusieurs convois restent des questions ouvertes du récit. Elles ne servent pas à révéler que la Ligue aurait finalement tort d'exiger sa liberté. Le conflit peut évoluer par la reconnaissance, la réparation et des accords effectifs, sans imposer l'oubli aux survivants.
+
+Les histoires et citations sont lisibles dans les fiches : 39 profils du catalogue, Azazel, 11 chefs de la Ligue et 3 membres de patrouille. Les aspirations et pistes narratives ci-dessus ne sont pas de nouvelles quêtes déjà programmées. Les identifiants, raretés, affinités chiffrées, événements et règles de combat restent distincts de cette réécriture.
+
 ## Suivi du projet
+
+Les notifications importantes sur téléphone sont en préparation. La cloche près des ressources ouvre les préférences : début de période et retour des compagnons d'exploration. Aucun rappel d'autosauvegarde n'est prévu. Elles restent désactivées tant que le service d'envoi distant n'est pas connecté ; les timers du navigateur ne garantissent pas une alerte lorsque le jeu est fermé. Le consentement devra être demandé sur chaque appareil, avec une désactivation accessible. Les échéances préparées ne contiennent ni sauvegarde complète, ni inventaire, ni contenu des butins. OneSignal et la programmation des retours doivent encore être configurés et validés sur un téléphone, application fermée.
 
 Depuis le 27 octobre 2026, à la demande explicite de Florie, la chaîne Windows existante de 20 h tente d'abord de publier les changements publics sur `main`, puis exécute Cloudinary et demande le bilan distant. Le message de commit décrit les domaines modifiés et les corrections reconnues dans le diff. Aucun commit vide, push forcé ou fusion automatique ; un index préparé manuellement reste intact. Secrets, sauvegardes de joueurs, états privés, batterie et originaux d'images sont exclus. Un échec Git ne bloque pas Cloudinary : reçu dans `.cloudinary-local/nightly-git.json`, repris dans le bilan distant. Le PC doit être allumé pour publier son travail local. Simulation sans publication : `python -B tools/automation/nightly_git.py`.
 
@@ -969,7 +1008,7 @@ Installation mobile : le bouton Installer est accessible sur l’écran de rotat
 
 Tirages et restauration : chaque partie conserve désormais sa suite d'œufs, de trouvailles et de butins. Avec le même catalogue, recharger la même copie redonne les mêmes prochains résultats ; une ouverture ×10 suit la même suite que dix ouvertures simples. Les anciens fichiers restent chargeables et les soldes sont restaurés avec la copie. Ce contrôle local ne garantit pas l'authenticité d'un fichier modifié et ne supprime aucun ancien gain.
 
-Fichiers de sauvegarde : les nouveaux exports et Petits nids sur disque sont encodés avec un contrôle d'intégrité, lorsqu'il est disponible dans le navigateur. Un contenu retouché ou endommagé est refusé avant de remplacer la partie ; conserve toujours sa copie d'origine. Les anciens JSON, anciens objets et gros soldes restent acceptés sans réduction. Le format interne des parties reste inchangé. Les nouveaux fichiers nécessitent la version du jeu qui sait lire cette enveloppe sur l'autre appareil ; ne désinstalle pas l'application pour les charger. Si le contrôle est indisponible, l'export JSON simple reste proposé en secours. Cette empreinte publique n'est pas une preuve anti-triche serveur et peut être recalculée.
+Fichiers de sauvegarde : les nouveaux exports et Sauvegardes du terrier sur disque sont encodés avec un contrôle d'intégrité, lorsqu'il est disponible dans le navigateur. Un contenu retouché ou endommagé est refusé avant de remplacer la partie ; conserve toujours sa copie d'origine. Les anciens JSON, anciens objets et gros soldes restent acceptés sans réduction. Le format interne des parties reste inchangé. Les nouveaux fichiers nécessitent la version du jeu qui sait lire cette enveloppe sur l'autre appareil ; ne désinstalle pas l'application pour les charger. Si le contrôle est indisponible, l'export JSON simple reste proposé en secours. Cette empreinte publique n'est pas une preuve anti-triche serveur et peut être recalculée.
 
 Vérifications : `node tools/test-team-rules.mjs`, `node tools/test-install-visibility.mjs`, `node tools/test-pwa.mjs`, puis `node tools/test-landscape-game.mjs --quick --family --ui-only --adventure` (ajouter `--desktop` pour le PC). Les tests utilisent un profil isolé ; aucune partie réelle ni service distant n’est modifié.
 
@@ -1003,5 +1042,5 @@ Technologies : Python (`requests`, `python-dotenv`, `zoneinfo`), Node.js pour le
 Voir [l’architecture et les validations](docs/MIGRATION_GITHUB_ACTIONS.md). Deux validations distantes ont confirmé les trois pièces jointes Discord et la persistance entre runners, sans suppression Cloudinary ni modification Trello. Les tâches Windows et leurs horaires sont conservés. La sauvegarde permanente n’est jamais purgée ; seule Cloudinary applique les échéances de sept jours après contrôle des preuves.
 # Emplacement des autosauvegardes
 
-Les trois Petits nids restent dans le navigateur et sont aussi copiés dans « Lapinous sauvegarde » après sélection et autorisation du dossier via le menu Sauvegardes. Trois fichiers tournants réservés conservent le nom, le jour et l’heure, sans supprimer les fichiers manuels. Sur les navigateurs sans accès aux dossiers, utiliser l’export manuel. Voir [les limites et le fonctionnement des sauvegardes](docs/SAUVEGARDES_JOUEURS.md), notamment la validation serveur nécessaire pour empêcher la triche.
+Les trois Sauvegardes du terrier restent dans le navigateur et sont aussi copiés dans « Lapinous sauvegarde » après sélection et autorisation du dossier via le menu Sauvegardes. Trois fichiers tournants réservés conservent le nom, le jour et l’heure, sans supprimer les fichiers manuels. Sur les navigateurs sans accès aux dossiers, utiliser l’export manuel. Voir [les limites et le fonctionnement des sauvegardes](docs/SAUVEGARDES_JOUEURS.md), notamment la validation serveur nécessaire pour empêcher la triche.
 

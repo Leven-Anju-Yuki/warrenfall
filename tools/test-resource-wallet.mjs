@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const window={};vm.runInNewContext(fs.readFileSync('assets/js/resource-wallet.js','utf8'),{window});
+const node=()=>({textContent:'',attributes:{},setAttribute(key,value){this.attributes[key]=value;}});
+const carrots=[node(),node()],eggs=[node()];
+const root={querySelectorAll:selector=>selector==='[data-wallet-carrots]'?carrots:eggs};
+const game={carrots:99621,eggs:128,inventory:{mint:4},future:{keep:true}};
+const original=JSON.stringify(game);
+window.LapinousWallet.render(game,root);
+assert.equal(carrots[0].textContent,(99621).toLocaleString('fr-FR'));assert.equal(carrots[1].textContent,carrots[0].textContent);
+assert.equal(eggs[0].textContent,'128');assert.ok(eggs[0].attributes['aria-label'].includes('œufs'));
+assert.equal(JSON.stringify(game),original,'Rendering must preserve all saved values');
+game.carrots-=30;game.eggs++;
+window.LapinousWallet.render(game,root);assert.equal(carrots[0].textContent,(99591).toLocaleString('fr-FR'));assert.equal(eggs[0].textContent,'129');
+window.LapinousWallet.render({},root);assert.equal(carrots[0].textContent,'0');assert.equal(eggs[0].textContent,'0');
+console.log('Resource wallet: all visible counters refreshed, purchases/eggs reflected, accessible labels and unchanged saves OK');

@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const window={};vm.runInNewContext(fs.readFileSync('assets/js/character-names.js','utf8'),{window});
+const display=window.LapinousNames.display;
+for(const [input,expected] of [['NOPAL','Nopal'],['LORD CAROTUS','Lord Carotus'],['lord noctis','Lord Noctis'],['Peatch Black','Peatch Black'],['ÉPI-DOR','Épi-Dor'],['azazel','Azazel'],['日本語','日本語'],['','']])assert.equal(display(input),expected);
+const content=JSON.parse(fs.readFileSync('lapinous-content.json','utf8'));
+for(const section of ['species','bosses','opponents'])for(const item of Object.values(content[section]))assert.equal(item.name,display(item.name));
+const game={speciesNames:{nopal:'NOPAL'},inventory:{market_carrot:8},carrots:42};const before=JSON.stringify(game);
+assert.equal(display(game.speciesNames.nopal),'Nopal');assert.equal(JSON.stringify(game),before);
+console.log('Character names: each word capitalized, accents, Unicode and unchanged saved values OK');

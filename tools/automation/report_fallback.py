@@ -57,6 +57,16 @@ def recover_reports(folder):
         if completed.exists():
             reports[channel] = completed.read_text(encoding='utf-8')
     diagnostic = failure.read_text(encoding='utf-8') if failure.exists() else 'Consulter l’étape en échec dans les journaux Actions.'
+    if failure.exists():
+        try:
+            problem = json.loads(diagnostic)
+            explanation = problem.get('message') or (str(problem.get('type')) + ' dans '
+                + str(problem.get('file')) + ':' + str(problem.get('line')))
+        except (ValueError, AttributeError):
+            explanation = 'Diagnostic technique disponible dans le bilan général.'
+        # La cause précise doit être visible dans CHAQUE bilan de secours.
+        for channel in ('images', 'trello'):
+            reports[channel] += '\n\n## Erreurs\n- Chaîne principale non exécutée : ' + explanation + '\n'
     reports['bilan'] = header + '# Bilan de secours détaillé\n' + diagnostic + '\n\n' + reports['images'] + '\n\n' + reports['trello']
     return reports
 

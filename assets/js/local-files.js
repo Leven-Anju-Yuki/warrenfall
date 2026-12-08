@@ -46,12 +46,12 @@
   let nestQueue=Promise.resolve();
   function nestFilename(entry,slot){
     const d=new Date(entry.savedAt),pad=n=>String(n).padStart(2,'0');
-    if(!Number.isFinite(d.getTime()))throw Error('Date du petit nid invalide.');
+    if(!Number.isFinite(d.getTime()))throw Error('Date de la sauvegarde du terrier invalide.');
     const stamp=`${pad(d.getDate())}-${pad(d.getMonth()+1)}-${d.getFullYear()}_${pad(d.getHours())}h${pad(d.getMinutes())}-${pad(d.getSeconds())}-${String(d.getMilliseconds()).padStart(3,'0')}`;
     return `warrenfall-petit-nid-auto-${slot}-${stamp}.json`;
   }
   function writeAutoNests(entries){
-    if(!Array.isArray(entries)||entries.length>3)throw Error('Trois petits nids maximum.');
+    if(!Array.isArray(entries)||entries.length>3)throw Error('Trois sauvegardes du terrier maximum.');
     const snapshot=JSON.parse(JSON.stringify(entries));
     const job=nestQueue.then(async()=>{
       const folder=await recall('player');
@@ -64,7 +64,7 @@
         const text=window.LapinousSaveFiles?await window.LapinousSaveFiles.encode(data):JSON.stringify(data,null,2);
         const file=await folder.getFileHandle(name,{create:true});
         await write(file,text);
-        if(await (await file.getFile()).text()!==text)throw Error('Copie du petit nid non confirmée.');
+        if(await (await file.getFile()).text()!==text)throw Error('Copie de la sauvegarde du terrier non confirmée.');
         keep.add(name);
       }
       if(keep.size)for await(const [name,file]of folder.entries()){

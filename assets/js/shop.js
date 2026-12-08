@@ -125,7 +125,7 @@
         if (catalog) [catalog.cashier.presentation,catalog.cashier.thanks].forEach(src => { const preload = new Image(); preload.src = src; });
         const dialog = document.createElement('dialog');
         dialog.id='shopDialog';dialog.className='shop-dialog';dialog.setAttribute('aria-labelledby','shopTitle');
-        dialog.innerHTML=`<div class="shop-layout"><aside class="shop-cashier"><img id="shopCashierImage" alt="Lapin caissier"><p id="shopCashierSpeech" aria-live="polite"></p></aside><section class="shop-panel"><header class="shop-header"><div><small>LE COMPTOIR DU TERRIER</small><h2 id="shopTitle">Magasin</h2></div><button type="button" class="shop-close" aria-label="Fermer le magasin">×</button></header><div class="shop-wallet" id="shopWallet"></div><div class="shop-tabs" role="group" aria-label="Rayons du magasin"><button type="button" data-shop-tab="items">Articles</button><button type="button" data-shop-tab="market">Marché</button><button type="button" data-shop-tab="evolution">Évolution</button><button type="button" data-shop-tab="fragments">Fragments</button><button type="button" data-shop-tab="cart">Panier (0)</button><button type="button" data-shop-tab="carrots">Carottes</button></div><div class="shop-body" id="shopBody"></div><div class="shop-cart-summary" id="shopCartSummary"></div><p id="shopMessage" class="shop-message" role="status" aria-live="polite"></p></section></div>`;
+        dialog.innerHTML=`<div class="shop-layout"><aside class="shop-cashier"><img id="shopCashierImage" alt="Lapin caissier"><p id="shopCashierSpeech" aria-live="polite"></p></aside><section class="shop-panel"><header class="shop-header"><div><small>LE COMPTOIR DU TERRIER</small><h2 id="shopTitle">Magasin</h2></div><div class="shop-wallet" id="shopWallet"></div><button type="button" class="shop-close" aria-label="Fermer le magasin">×</button></header><div class="shop-tabs" role="group" aria-label="Rayons du magasin"><button type="button" data-shop-tab="items">Articles</button><button type="button" data-shop-tab="market">Marché</button><button type="button" data-shop-tab="evolution">Évolution</button><button type="button" data-shop-tab="fragments">Fragments</button><button type="button" data-shop-tab="cart">Panier (0)</button><button type="button" data-shop-tab="carrots">Carottes</button></div><div class="shop-body" id="shopBody"></div><div class="shop-cart-summary" id="shopCartSummary"></div><p id="shopMessage" class="shop-message" role="status" aria-live="polite"></p></section></div>`;
         document.body.appendChild(dialog);
         const button=document.createElement('button');button.id='shopButton';button.className='shop-trigger';button.type='button';button.textContent='🛍️';button.title='Magasin';button.setAttribute('aria-label','Ouvrir le magasin');button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','shopDialog');document.body.appendChild(button);
         const content=dialog.querySelector('#shopBody'),message=dialog.querySelector('#shopMessage'),speech=dialog.querySelector('#shopCashierSpeech'),image=dialog.querySelector('#shopCashierImage');
@@ -139,7 +139,7 @@
         let walkingAvailable=null;
         const inventoryButton=document.createElement('button');inventoryButton.id='inventoryButton';inventoryButton.className='shop-trigger inventory-trigger';inventoryButton.type='button';inventoryButton.textContent='🌿';inventoryButton.title='Inventaire';inventoryButton.setAttribute('aria-label','Ouvrir ton inventaire');inventoryButton.setAttribute('aria-haspopup','dialog');inventoryButton.setAttribute('aria-controls','shopDialog');document.body.appendChild(inventoryButton);
         const owned=()=> (api.game().ownedSpecies||[]).filter(key=>api.species()[key]);
-        const name=key=>api.game().speciesNames?.[key]||api.species()[key]?.name||'Lapin';
+        const name=key=>{const value=api.game().speciesNames?.[key]||api.species()[key]?.name||'Lapin';return window.LapinousNames?.display(value)??value;};
         const portrait=key=>api.species()[key]?.faceImg||api.species()[key]?.coteImg||'./assets/img/lapins_jouables/sans_evenements/mystery.svg';
         // Les plats sont d?finis uniquement dans recipes ; item garde leur cl? de stock.
         const getItem=id=>catalog.items.find(item=>item.id===id)||catalog.recipes?.filter(()=>catalog.recipesEnabled).map(recipe=>({...recipe,id:recipe.item,category:'prepared'})).find(item=>item.id===id);
@@ -155,7 +155,7 @@
             if(thanks)thankTimer=setTimeout(()=>cashier(false),4000);
             else if(greeting)thankTimer=setTimeout(()=>{if(dialog.open)cashier(false);},1200);
         }
-        let workshopTimer,workshopPose='idle',workshopUntil=0;
+        let workshopTimer,workshopPose='idle',workshopUntil=0,stopWorkshopSound=()=>{};
         const workshopImages=new Map();
         for(const role of ['artisan','fragmentKeeper'])for(const pose of ['working','walkingLeft']){
             const source=catalog.companions?.[role]?.[pose];if(!source)continue;
@@ -173,8 +173,9 @@
         }
         // Une pose temporaire revient à l'attente et s'annule quand on change de rayon.
         function workshopAction(pose,duration=1800){
-            const role=workshopRole();if(!role)return;clearTimeout(workshopTimer);workshopPose=pose;workshopUntil=Date.now()+duration;showWorkshopPose(pose);
-            workshopTimer=setTimeout(()=>{if(workshopRole()===role){workshopPose='idle';workshopUntil=0;showWorkshopPose('idle');}},duration);
+            const role=workshopRole();if(!role)return;clearTimeout(workshopTimer);stopWorkshopSound();workshopPose=pose;workshopUntil=Date.now()+duration;showWorkshopPose(pose);
+            if(pose==='working'&&role==='artisan')stopWorkshopSound=api.startSound?.('forge',()=>dialog.open&&workshopRole()===role)||(()=>{});
+            workshopTimer=setTimeout(()=>{stopWorkshopSound();if(workshopRole()===role){workshopPose='idle';workshopUntil=0;showWorkshopPose('idle');}},duration);
         }
         function appendZoneCompanion(){
             const companion=catalog.companions?.[workshopRole()];if(!companion?.idle)return;
@@ -224,16 +225,19 @@
             if(Math.abs(to-from)<3)return;
             image.src=catalog.cashier.walkingLeft||catalog.cashier.presentation;
             image.style.transform=to<from?'':'scaleX(-1)';
-            const movement=image.parentElement.animate([{transform:`translateX(${from}px)`},{transform:`translateX(${to}px)`}],{duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.max(700,Math.abs(to-from)*3),fill:'forwards',easing:'linear'});
-            cashierMovement=movement;requestAnimationFrame(actorBounds);try{await movement.finished;}catch(error){if(error.name!=='AbortError')throw error;}finally{if(version===cashierTrip){cashierX=to;image.parentElement.style.transform=`translateX(${to}px)`;}movement.cancel();}
+            // translate est indépendant du transform:none!important du décor.
+            // Le miroir du sprite reste sur l'image, le trajet sur son conteneur.
+            const movement=image.parentElement.animate([{translate:`${from}px 0`},{translate:`${to}px 0`}],{duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.max(700,Math.abs(to-from)*3),fill:'forwards',easing:'linear'});
+            const stopSound=api.startSound?.('walk',()=>dialog.open&&version===cashierTrip)||(()=>{});
+            cashierMovement=movement;requestAnimationFrame(actorBounds);try{await movement.finished;}catch(error){if(error.name!=='AbortError')throw error;}finally{stopSound();if(version===cashierTrip){cashierX=to;image.parentElement.style.translate=`${to}px 0`;}movement.cancel();}
         }
         async function cashierCollect(button){
-            if(tab!=='market'||cashierMoving)return;
-            cashierMoving=true;clearTimeout(thankTimer);const version=cashierTrip;
+            if(!['market','items'].includes(tab)||cashierMoving)return false;
+            cashierMoving=true;clearTimeout(thankTimer);const version=cashierTrip,ray=tab;
             const original=image.getBoundingClientRect(),destination=(button.closest('.shop-consumable')||button).getBoundingClientRect();
             const offset=cashierX+destination.left+destination.width/2-original.left-original.width/2;
-            try{await cashierWalk(offset);if(!dialog.open||tab!=='market'||version!==cashierTrip)return;image.src=catalog.cashier.back||catalog.cashier.presentation;await new Promise(resolve=>setTimeout(resolve,500));}
-            finally{cashierMoving=false;if(version===cashierTrip&&dialog.open&&tab==='market'){image.src=catalog.cashier.idle||catalog.cashier.presentation;image.style.transform='';speech.textContent='Je garde tes articles. Que veux-tu ajouter ?';}}
+            try{speech.textContent='Je vais chercher ton article…';await cashierWalk(offset);if(!dialog.open||tab!==ray||version!==cashierTrip)return false;image.src=catalog.cashier.back||catalog.cashier.presentation;await new Promise(resolve=>setTimeout(resolve,500));return dialog.open&&tab===ray&&version===cashierTrip;}
+            finally{if(version===cashierTrip){cashierMoving=false;if(dialog.open&&tab===ray){image.src=catalog.cashier.idle||catalog.cashier.presentation;image.style.transform='';speech.textContent='Je garde tes articles. Que veux-tu ajouter ?';}}}
         }
         async function cashierDeposit(){
             if(cashierMoving)return false;
@@ -250,7 +254,7 @@
             const actor=content.querySelector('.shop-zone-companion');
             const selected=content.querySelector(`[data-shop-evolve="${room}"]`)?.closest('.shop-evolution-card');
             if(!actor||!selected){forging=false;return;}
-            clearTimeout(workshopTimer);workshopUntil=0;forging=true;
+            clearTimeout(workshopTimer);stopWorkshopSound();workshopUntil=0;forging=true;
             const buttons=[...content.querySelectorAll('[data-shop-evolve]')];
             const states=buttons.map(button=>button.disabled);buttons.forEach(button=>button.disabled=true);
             const valid=()=>dialog.open&&tab==='evolution'&&actor.isConnected;
@@ -262,16 +266,17 @@
                 const sprite=actor.querySelector('.shop-zone-sprite');
                 if(sprite)sprite.style.transform=returning?'':'scaleX(-1)';
                 const movement=actor.animate([{transform:`translateX(${from}px)`},{transform:`translateX(${to}px)`}],{duration:reduced?1:1400,easing:'ease-in-out',fill:'forwards'});
-                try{await movement.finished;}finally{actor.style.transform=`translateX(${to}px)`;movement.cancel();}
+                const stopSound=api.startSound?.('walk',valid)||(()=>{});
+                try{await movement.finished;}finally{stopSound();actor.style.transform=`translateX(${to}px)`;movement.cancel();}
             };
             try{
                 await walk(0,distance);if(!valid())return;
                 showWorkshopPose('thanks');await new Promise(resolve=>setTimeout(resolve,600));if(!valid())return;
                 await walk(distance,0,true);if(!valid())return;
-                showWorkshopPose('working');await new Promise(resolve=>setTimeout(resolve,8000));if(!valid())return;
+                showWorkshopPose('working');stopWorkshopSound=api.startSound?.('forge',valid)||(()=>{});await new Promise(resolve=>setTimeout(resolve,8000));stopWorkshopSound();if(!valid())return;
                 showWorkshopPose('thanks');await new Promise(resolve=>setTimeout(resolve,1000));
             }finally{
-                forging=false;
+                forging=false;stopWorkshopSound();
                 if(valid()){actor.style.transform='';showWorkshopPose('idle');buttons.forEach((button,index)=>button.disabled=states[index]);}
             }
         }
@@ -344,7 +349,7 @@
             dialog.querySelector('#shopWallet').hidden=tab==='inventory';
             if(cartGame!==game){cart=[];cartGame=game;}
             if(!keys.includes(target))target=keys.includes(game.species)?game.species:keys[0];
-            dialog.querySelector('#shopWallet').textContent=`🥕 ${game.carrots} carottes disponibles`;
+            dialog.querySelector('#shopWallet').textContent=`\u{1F955} ${game.carrots.toLocaleString('fr-FR')}`;
             dialog.querySelector('[data-shop-tab="cart"]').textContent=`Panier (${cart.length})`;
             dialog.querySelectorAll('[data-shop-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.shopTab===tab);b.setAttribute('aria-pressed',String(b.dataset.shopTab===tab));});
             const summary=dialog.querySelector('#shopCartSummary');summary.hidden=tab==='cart'||tab==='inventory';
@@ -446,8 +451,8 @@
             if(!catalog){api.toast('Le catalogue n’a pas pu charger.','warn');return;}
             if(!owned().length){api.toast('Adopte un compagnon avant de visiter le magasin.','warn');return;}
             if(api.inCombat()){api.toast('Termine le combat avant de visiter le magasin.','warn');return;}
-            clearTimeout(apothecaryTimer);
-            cashierTrip++;cashierX=0;image.parentElement.style.transform='';image.style.transform='';target=api.game().species;tab=initialTab;chosenIndex=0;message.textContent='';cashier(false,true);render();if(!dialog.open)dialog.showModal();workshopAction('greeting',1000);
+            clearTimeout(apothecaryTimer);stopWorkshopSound();
+            cashierTrip++;cashierMovement?.cancel();cashierMoving=false;cashierX=0;image.parentElement.style.translate='';image.parentElement.style.transform='';image.style.transform='';target=api.game().species;tab=initialTab;chosenIndex=0;message.textContent='';cashier(false,true);render();if(!dialog.open)dialog.showModal();workshopAction('greeting',1000);
             if(tab==='inventory'){
                 const actor=content.querySelector('#inventoryHerbalist');
                 actor.src=herbalistPoses.greeting;
@@ -461,7 +466,7 @@
         window.openLapinousMarket=()=>{document.getElementById('kitchenFridgeDialog')?.close();open('market');};
         window.openLapinousInventory=()=>open('inventory');inventoryButton.addEventListener('click',window.openLapinousInventory);
         dialog.querySelector('.shop-close').addEventListener('click',()=>dialog.close());
-        dialog.addEventListener('close',()=>{cashierTrip++;cashierMovement?.cancel();cashierMoving=false;clearTimeout(workshopTimer);workshopUntil=0;clearTimeout(thankTimer);clearTimeout(apothecaryTimer);retrieveVersion++;retrieveAnimation?.cancel();retrieving=false;(tab==='inventory'?inventoryButton:button).focus();});
+        dialog.addEventListener('close',()=>{cashierTrip++;cashierMovement?.cancel();cashierMoving=false;clearTimeout(workshopTimer);stopWorkshopSound();workshopUntil=0;clearTimeout(thankTimer);clearTimeout(apothecaryTimer);retrieveVersion++;retrieveAnimation?.cancel();retrieving=false;(tab==='inventory'?inventoryButton:button).focus();});
         dialog.addEventListener('change',event=>{if(event.target.id==='shopSkill'){chosenIndex=Number(event.target.value);render();}});
         dialog.addEventListener('error',event=>{if(event.target.id==='inventoryHerbalist'&&(window.LapinousImages?.local(event.target.getAttribute('src'))||event.target.getAttribute('src'))===walkingSrc){walkingAvailable=false;event.target.src=herbalistPoses.back;return;}if(event.target.matches('img')&&(window.LapinousImages?.local(event.target.getAttribute('src'))||event.target.getAttribute('src'))!=='./assets/img/lapins_jouables/sans_evenements/mystery.svg')event.target.src='./assets/img/lapins_jouables/sans_evenements/mystery.svg';},true);
         dialog.addEventListener('click',async event=>{
@@ -476,13 +481,17 @@
             const clicked=event.target.closest('button');if(!clicked||clicked.disabled)return;
             if(clicked.dataset.cartInspect!==undefined){inspectCartItem(clicked);return;}
             if(clicked.dataset.shopEvolve){await forgeEvolution(clicked.dataset.shopEvolve);}
-            if(clicked.dataset.shopTab&&rayAllowed(clicked.dataset.shopTab)){if(tab==='market'&&clicked.dataset.shopTab==='cart'&&cart.length){if(!await cashierDeposit())return;}else if(cashierMoving)return;if(tab==='market'&&clicked.dataset.shopTab!=='market'){cashierX=0;cashierTrip++;image.parentElement.style.transform='';image.style.transform='';}clearTimeout(workshopTimer);workshopUntil=0;tab=clicked.dataset.shopTab;message.textContent='';render();workshopAction('greeting',1000);}
+            if(clicked.dataset.shopTab&&rayAllowed(clicked.dataset.shopTab)){if(['market','items'].includes(tab)&&clicked.dataset.shopTab==='cart'&&cart.length){if(!await cashierDeposit())return;}else if(cashierMoving)return;if(['market','items'].includes(tab)&&clicked.dataset.shopTab!==tab){cashierX=0;cashierTrip++;cashierMovement?.cancel();image.parentElement.style.translate='';image.parentElement.style.transform='';image.style.transform='';}clearTimeout(workshopTimer);stopWorkshopSound();workshopUntil=0;tab=clicked.dataset.shopTab;message.textContent='';render();workshopAction('greeting',1000);}
             if(clicked.dataset.shopRabbit){target=clicked.dataset.shopRabbit;chosenIndex=0;message.textContent='';render();content.querySelector('.shop-rabbit-choice.selected')?.focus();}
             if(clicked.dataset.shopAdd){
                 if(cashierMoving)return;
                 const item=getItem(clicked.dataset.shopAdd);
                 if(!item||alreadyAdded(item,target,chosenIndex))return;
-                if(tab==='market'){await cashierCollect(clicked);if(!dialog.open||tab!=='market')return;}
+                if(['market','items'].includes(tab)){
+                    const purchaseGame=api.game(),purchaseRay=tab;
+                    try{if(!await cashierCollect(clicked)||!dialog.open||tab!==purchaseRay||api.game()!==purchaseGame||api.inCombat())return;}
+                    catch(error){message.textContent='La marchande n’a pas pu récupérer cet article. Réessaie.';return;}
+                }
                 const pr=api.progress(target);
                 if(item.kind==='reset'){
                     try{
@@ -550,7 +559,8 @@
                     const groundTransform=getComputedStyle(herbalist.parentElement).transform.replace(/^none$/,'');
                     const move=async(from,to)=>{
                         retrieveAnimation=herbalist.parentElement.animate([{transform:groundTransform+' '+from},{transform:groundTransform+' '+to}],{duration,easing:'ease-in-out',fill:'forwards'});
-                        await retrieveAnimation.finished;
+                        const stopSound=api.startSound?.('walk',valid)||(()=>{});
+                        try{await retrieveAnimation.finished;}finally{stopSound();}
                     };
                     content.querySelector('#inventorySpeech').textContent='Je vais chercher ton remède…';
                     setWalking(false);

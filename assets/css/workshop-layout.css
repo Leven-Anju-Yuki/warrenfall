@@ -10,9 +10,9 @@
 @media(min-width:1000px){.inventory-dialog .inventory-drawer>img{width:clamp(38px,4vw,72px)!important;height:clamp(38px,6dvh,72px)!important}.inventory-dialog .inventory-drawer>strong{font-size:12px!important}}
 @media(max-height:500px){.shop-dialog.inventory-dialog .inventory-cabinet{left:3%!important;width:65%!important;height:70%!important}.shop-dialog.inventory-dialog .inventory-herbalist{right:1%!important;width:25%!important}}
 /* Les artisans restent dans leur atelier, à distance des bords. */
-.shop-dialog.zone-evolution .shop-zone-companion,html.phone-ui .shop-dialog.zone-evolution .shop-zone-companion{right:16%!important;width:18%!important;height:40%!important;bottom:10%!important}
-.shop-dialog.zone-fragments .shop-zone-companion,html.phone-ui .shop-dialog.zone-fragments .shop-zone-companion{left:41%!important;width:18%!important;height:50%!important;bottom:8%!important}
-.shop-dialog.zone-fragments .shop-product-visual{position:absolute!important;left:15%!important;top:auto!important;bottom:33%!important;width:16%!important;height:18%!important;padding:0!important}
+.shop-dialog.zone-evolution .shop-zone-companion,html.phone-ui .shop-dialog.zone-evolution .shop-zone-companion{right:14%!important;width:21%!important;height:46%!important;bottom:10%!important}
+.shop-dialog.zone-fragments .shop-zone-companion,html.phone-ui .shop-dialog.zone-fragments .shop-zone-companion{left:39%!important;width:21.5%!important;height:58%!important;bottom:8%!important}
+.shop-dialog.zone-fragments .shop-product-visual{position:absolute!important;left:17.25%!important;top:auto!important;bottom:33%!important;width:11.5%!important;height:12.5%!important;padding:0!important}
 .shop-dialog.zone-fragments .shop-product-visual img{width:100%!important;height:100%!important;object-fit:contain;object-position:center bottom}
 .shop-dialog.zone-fragments .shop-items{display:none!important}
 .shop-dialog.zone-fragments .fragment-controls{position:absolute;right:2%;top:4%;bottom:auto;width:36%;height:auto;max-height:92%;display:flex;flex-direction:column;gap:12px;padding:14px;box-sizing:border-box;border:1px solid #c9ae82;border-radius:18px;background:#fff8e9f2;color:#513b2b;overflow:hidden}
@@ -24,7 +24,7 @@
 .fragment-controls select{box-sizing:border-box;width:100%;min-height:40px;padding:7px;border:1px solid #bd9d69;border-radius:9px;background:#fffdf7;color:#513b2b;font:inherit}
 .fragment-controls button[data-shop-add]{min-height:44px;border:1px solid #657841;border-radius:10px;background:#768d50;color:#fffdf6}
 .fragment-controls h3{margin:0 0 8px;font-size:15px}
-@media(max-height:500px){.shop-dialog.zone-fragments .fragment-controls{width:41%;padding:7px;gap:6px}.shop-dialog.zone-fragments .shop-zone-companion,html.phone-ui .shop-dialog.zone-fragments .shop-zone-companion{left:34%!important;width:20%!important;height:45%!important}.shop-dialog.zone-fragments .fragment-controls .shop-rabbit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.fragment-controls .shop-rabbit-choice{min-height:74px}.fragment-controls .shop-rabbit-choice img{width:32px!important;height:36px!important}.fragment-controls h3{font-size:12px}.fragment-controls select{min-height:32px}}
+@media(max-height:500px){.shop-dialog.zone-fragments .fragment-controls{width:41%;padding:7px;gap:6px}.shop-dialog.zone-fragments .shop-zone-companion,html.phone-ui .shop-dialog.zone-fragments .shop-zone-companion{left:33%!important;width:23%!important;height:52%!important}.shop-dialog.zone-fragments .fragment-controls .shop-rabbit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.fragment-controls .shop-rabbit-choice{min-height:74px}.fragment-controls .shop-rabbit-choice img{width:32px!important;height:36px!important}.fragment-controls h3{font-size:12px}.fragment-controls select{min-height:32px}}
 @media(max-height:500px){.shop-dialog.zone-fragments .fragment-controls{overflow:auto;display:block}.shop-dialog.zone-fragments .fragment-controls .shop-fragment-details{max-height:none;overflow:visible;margin-bottom:8px!important}.shop-dialog.zone-fragments .fragment-controls .shop-rabbit-grid{max-height:none!important;overflow:visible}.shop-dialog.zone-fragments .fragment-controls .shop-fragment-rabbits{overflow:visible}}
 /* Le GIF du Jardin regarde déjà à droite ; aucun miroir ne lui est appliqué. */
 .agility-runner-rabbit{width:clamp(96px,18dvh,190px)!important;height:clamp(96px,18dvh,190px)!important;overflow:hidden;bottom:32px!important;mix-blend-mode:normal}
@@ -92,7 +92,12 @@ html.phone-ui .pantry-workshop #pantryIngredients.pantry-recipe-ingredients{left
 .quiz-more a{display:inline-block;padding:8px 0;color:#4d642f;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .pantry-illustrated .pantry-chef>p,html.phone-ui .pantry-illustrated .pantry-chef>p{top:auto!important;bottom:calc(100% + 6px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;margin:0!important;width:max-content!important;max-width:min(30vw,340px)!important;z-index:12}
 /* Accompagnateurs plus lisibles sur téléphone, dans l'espace libre du décor. */
-html.phone-ui .shop-dialog.zone-evolution .shop-zone-companion{right:10%!important;width:29%!important;height:76%!important;bottom:10%!important}
-html.phone-ui .shop-dialog.zone-fragments .shop-zone-companion{left:30%!important;width:27%!important;height:76%!important;bottom:8%!important}
+html.phone-ui .shop-dialog.zone-evolution .shop-zone-companion{right:8%!important;width:33%!important;height:84%!important;bottom:10%!important}
+html.phone-ui .shop-dialog.zone-fragments .shop-zone-companion{left:26%!important;width:30%!important;height:84%!important;bottom:8%!important}
 html.phone-ui .shop-dialog .shop-zone-companion>img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain;object-position:center bottom}
 html.phone-ui .shop-dialog.inventory-dialog .inventory-herbalist{right:1%!important;width:30%!important;height:80%!important;bottom:8%!important}
+/* Sélectionner un plat ne le consomme pas : deux actions explicites. */
+.pantry-workshop>.pantry-meals,html.phone-ui .pantry-workshop>.pantry-meals{display:flex!important;flex-wrap:wrap;justify-content:flex-end;gap:8px;max-width:48%}
+.pantry-workshop #pantryServe{min-height:40px;padding:10px 16px;border:1px solid #b08d54;border-radius:14px;background:#fff7e6;color:#604729;font:inherit}
+.pantry-workshop #pantryServe:disabled{opacity:.55}
+.pantry-ready .pantry-selected-recipe .pantry-picture{filter:drop-shadow(0 0 5px #b39538);outline:2px solid #a68d44;outline-offset:2px;border-radius:10px}

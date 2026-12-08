@@ -111,16 +111,16 @@
   },
   {
     "section": "Tes sauvegardes",
-    "title": "Trois Petits nids pour revenir en arrière.",
+    "title": "Trois sauvegardes du terrier pour revenir en arrière.",
     "image": "./assets/img/oeuf/rare.png",
-    "where": "Disquette → Sauvegardes → Petits nids",
-    "text": "En plus de la reprise automatique, le jeu garde trois instantanés nommés « Petit nid », avec leur date et leur heure.",
+    "where": "Disquette → Sauvegardes → Sauvegardes du terrier",
+    "text": "En plus de la reprise automatique, le jeu garde trois instantanés nommés « Sauvegarde du terrier », avec leur date et leur heure.",
     "points": [
-      "Un nouveau Petit nid est créé environ toutes les cinq minutes pendant le jeu. Un instantané peut aussi être créé au départ de la page, avec au moins une minute entre deux copies.",
-      "Seuls les trois plus récents restent disponibles : le nouveau remplace le plus ancien Petit nid. Tes sauvegardes manuelles ne sont pas supprimées par cette rotation.",
-      "Ouvre les sauvegardes avec la disquette, repère la date et l’heure du Petit nid, puis utilise Charger pour reprendre cet état. Tu retrouveras la progression de cet instant, pas les actions réalisées après."
+      "Une nouvelle sauvegarde du terrier est créée environ toutes les cinq minutes pendant le jeu. Un instantané peut aussi être créé au départ de la page, avec au moins une minute entre deux copies.",
+      "Seuls les trois plus récents restent disponibles : la nouvelle remplace la plus ancienne sauvegarde du terrier. Tes sauvegardes manuelles ne sont pas supprimées par cette rotation.",
+      "Ouvre les sauvegardes avec la disquette, repère la date et l’heure de la sauvegarde du terrier, puis utilise Charger pour reprendre cet état. Tu retrouveras la progression de cet instant, pas les actions réalisées après."
     ],
-    "tip": "Le message « Petit nid enregistré dans ce navigateur » confirme la copie locale. Si un dossier de sauvegardes est connecté et autorisé, les Petits nids y sont aussi copiés ; sinon ils restent dans le navigateur."
+    "tip": "Le message « Sauvegarde du terrier enregistrée dans ce navigateur » confirme la copie locale. Si un dossier de sauvegardes est connecté et autorisé, les sauvegardes du terrier y sont aussi copiées ; sinon elles restent dans le navigateur."
   },
   {
     "section": "Tes sauvegardes",
@@ -133,7 +133,7 @@
       "Pour reprendre ce fichier, utilise Importer / Charger une sauvegarde. Sur un autre appareil, il faut d’abord y transférer ton fichier.",
       "Le dossier « Lapinous sauvegarde » n’est utilisé que si ton navigateur permet de le choisir et d’y écrire. Sur les téléphones sans cet accès, utilise le téléchargement et l’import de fichiers."
     ],
-    "tip": "Effacer les données du site peut supprimer la reprise automatique et les Petits nids du navigateur. Une copie téléchargée à part évite de dépendre uniquement de ces enregistrements."
+    "tip": "Effacer les données du site peut supprimer la reprise automatique et les Sauvegardes du terrier du navigateur. Une copie téléchargée à part évite de dépendre uniquement de ces enregistrements."
   },
   {
     "section": "À toi de jouer",

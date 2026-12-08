@@ -1,14 +1,63 @@
 # Magasin et apothicaire
 
+## Tarifs rééquilibrés — 7 décembre 2026
+
+Les soins simples restent accessibles. Les boosts d'entraînement, d'amitié et de progression deviennent des achats de préparation plus coûteux, selon leur effet, leur durée et leur nombre d'utilisations. Aucun effet ni stock déjà acquis ne change.
+
+| Article | Ancien prix | Nouveau prix |
+| --- | ---: | ---: |
+| Panier gourmand — nourriture complète | 15 | 60 |
+| Potion de repos — prochain sommeil +50 % | 75 | 160 |
+| Élixir d'endurance — prochain entraînement −25 % d'énergie | 60 | 120 |
+| Bandes d'entraînement — prochain entraînement −50 % d'énergie | 90 | 180 |
+| Baume des pattounes — trois entraînements −20 % d'énergie | 110 | 260 |
+| Potion d'apprentissage — prochain entraînement +50 % d'expérience | 100 | 240 |
+| Baume de toilette — pertes de propreté divisées par deux, 10 minutes | 70 | 180 |
+| Huile de brossage — prochain brossage amélioré | 85 | 160 |
+| Sachet de complicité — prochaine interaction +5 amitié | 65 | 160 |
+| Élixir de progression — un niveau | 1 500 | 2 400 |
+
+Prix en carottes. Inchangés : lingettes 10, potion nourrissante 45, fraîcheur 50, élixir d'énergie 65, infusion et bain complets 150, extracteur 330. Les ingrédients du Marché et les recettes gardent leurs tarifs. Les quantités possédées et la progression ne sont pas modifiées ; seuls les prochains achats utilisent ces prix.
+
+L'extracteur rend les fragments d'une seule compétence au même lapin et la remet à 0/5, sans toucher aux autres. Le déblocage des techniques dépend du niveau 1/10/20/30/40/50 selon la rareté. Le paiement complet est validé sur copies avant tout débit ; les achats et l'utilisation restent indisponibles pendant un combat.
+
+## Tarifs rééquilibrés — 7 décembre 2026
+
+Les soins simples restent accessibles. Les boosts d'entraînement, d'amitié et de progression deviennent des achats de préparation plus coûteux, selon leur effet, leur durée et leur nombre d'utilisations. Aucun effet ni stock déjà acquis ne change.
+
+| Article | Ancien prix | Nouveau prix |
+| --- | ---: | ---: |
+| Panier gourmand — nourriture complète | 15 | 60 |
+| Potion de repos — prochain sommeil +50 % | 75 | 160 |
+| Élixir d'endurance — prochain entraînement −25 % d'énergie | 60 | 120 |
+| Bandes d'entraînement — prochain entraînement −50 % d'énergie | 90 | 180 |
+| Baume des pattounes — trois entraînements −20 % d'énergie | 110 | 260 |
+| Potion d'apprentissage — prochain entraînement +50 % d'expérience | 100 | 240 |
+| Baume de toilette — pertes de propreté divisées par deux, 10 minutes | 70 | 180 |
+| Huile de brossage — prochain brossage amélioré | 85 | 160 |
+| Sachet de complicité — prochaine interaction +5 amitié | 65 | 160 |
+| Élixir de progression — un niveau | 1 500 | 2 400 |
+
+Prix en carottes. Inchangés : lingettes 10, potion nourrissante 45, fraîcheur 50, élixir d'énergie 65, infusion et bain complets 150, extracteur 330. Les ingrédients du Marché et les recettes gardent leurs tarifs. Les quantités possédées et la progression ne sont pas modifiées ; seuls les prochains achats utilisent ces prix.
+
 Mise à jour : 8 octobre 2026. Boutique, inventaire et documents juridiques restent réservés à l’administrateur local pendant les travaux.
 
 ## Boutique et panier
 
 Le bouton 🛍️ ouvre Articles, Fragments, Panier et Carottes. Les onglets sont au niveau du titre. Les soins montrent leurs images ; détails et bouton d’achat apparaissent au survol, au focus ou au toucher. Fragments occupe la largeur avec l’extracteur à gauche et les lapins à droite. Le panier regroupe les quantités avec +/− et retrait ; le total et la confirmation restent hors de la zone qui défile. Le panier est conservé après fermeture, pas après rechargement ou changement de partie.
 
-Les soins coûtent 15 carottes : infusion (énergie), bain (propreté), panier gourmand (nourriture). Ils sont stockés dans un inventaire partagé ; l’utilisation restaure à 100 % la barre du lapin actif. Une barre pleine ne consomme rien. L’extracteur coûte 30 carottes : il rend les fragments d’une seule compétence au même lapin et la remet à 0/5, sans toucher aux autres. Le déblocage des techniques dépend du niveau 1/10/20/30/40/50 selon la rareté. Le paiement complet est validé sur copies avant tout débit. Pas d’achat ni d’utilisation pendant un combat.
 
-Les achats de carottes avec de l’argent réel ne sont pas implémentés ; changer carrotPurchasesEnabled ne crée pas de paiement.
+Les achats de carottes avec de l’argent réel restent indisponibles ; changer `carrotPurchasesEnabled` ne crée pas de paiement. Un premier moteur serveur est préparé dans `services/carrot_payments.py`, testé sans réseau dans `tools/test_carrot_payments.py`. Il ne possède encore ni route publique, ni connexion à un prestataire, ni crédit dans les sauvegardes du jeu.
+
+### Préparation des paiements — 7 décembre 2026
+
+Le moteur conserve en SQLite les commandes, les montants en centimes, la quantité de carottes et les confirmations. Les prix proviennent de packs définis côté serveur ; le navigateur ne décide ni du prix ni de la récompense. Une commande garde son prix initial si le catalogue évolue. Les notifications répétées ou concurrentes ne créditent qu'une fois ; une panne du prestataire permet une nouvelle tentative. Les modes essai et réel sont distingués. Les montants des tests sont fictifs : aucun tarif commercial n'est fixé.
+
+Avant ouverture, il reste à relier ce moteur à un prestataire choisi (Stripe ou PayPal), à un hébergement serveur persistant et à une identité joueur authentifiée et récupérable. Pour Stripe, créer les sessions côté serveur avec une clé d'idempotence, vérifier les signatures des webhooks et relire le paiement via son API avant confirmation. Références : [confirmation des paiements](https://docs.stripe.com/checkout/fulfillment) et [création des sessions](https://docs.stripe.com/api/checkout/sessions/create). Aucune clé secrète dans le code public du jeu.
+
+Le total acheté enregistré par ce moteur n'est pas encore un solde utilisable. Ne pas l'ajouter automatiquement à `game.carrots` : cela doublerait les achats à chaque reconnexion ou après import d'une ancienne sauvegarde. Il faut d'abord un portefeuille serveur qui conserve les crédits, les dépenses, les remboursements et leur historique, puis définir la reprise hors ligne et la récupération des achats sur un autre appareil. Les anciennes carottes gagnées et sauvegardes restent conservées ; aucune migration de partie n'est mise en œuvre ici.
+
+La recette de bout en bout doit utiliser le mode test du prestataire : paiement accepté/refusé/en attente, retour interrompu, notification en double, ancienne sauvegarde, changement d'appareil et panne de stockage. L'authentification, les limites de requêtes, les remboursements, les textes de vente et les tarifs doivent être finalisés avant d'activer des paiements réels. Aucun service n'a été déployé et aucun paiement n'a été effectué pendant cette préparation.
 
 ## Inventaire indépendant et apothicaire
 

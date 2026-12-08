@@ -7,4 +7,16 @@ const restored=JSON.parse(JSON.stringify(game));api.sharedUpgrades(restored);ass
 assert.equal(api.mini(game,'memory',0),2);assert.equal(api.mini(game,'memory',0),2);assert.equal(api.mini(game,'memory',3),3);assert.equal(game.carrots,7);
 const pool=[{id:'soap',kind:'restore',stat:'cleanliness'},{id:'market_apple',kind:'restore',stat:'food',category:'market'}];
 assert.equal(api.loot(game,pool,()=>0).id,'market_apple');assert.equal(game.inventory.market_apple,1);assert.equal(api.loot(game,pool,()=>.9),null);assert.equal(api.combatReward(20),9);assert.ok(api.combatReward(100)>api.combatReward(20));
-console.log('Économie : migration des évolutions partagées, 2/3 carottes à chaque nouvelle réussite, récompenses combat et butin ingrédients OK.');
+// Les correspondances réelles du catalogue sont répétables et ne créent pas d'objets inconnus.
+const catalog=JSON.parse(fs.readFileSync('lapinous-shop.json','utf8'));
+const bosses=JSON.parse(fs.readFileSync('lapinous-content.json','utf8')).bosses;
+for(const [key,id] of [['carotte','market_carrot'],['courgette','market_courgette']]){
+  const saved={inventory:{[id]:4}};
+  for(let n=0;n<3;n++)assert.equal(api.loot(saved,catalog.items,()=>0,bosses[key]).id,id);
+  assert.equal(saved.inventory[id],7,'Repeated victories must award ingredients again');
+  assert.equal(api.loot(saved,catalog.items,()=>.35,bosses[key]),null);
+  assert.equal(saved.inventory[id],7,'Failed roll must leave stock untouched');
+}
+assert.equal(api.loot({},pool,()=>0,{lootIngredient:'unknown'}).id,'market_apple');
+assert.equal(api.loot({},[],()=>0,bosses.carotte),null);
+console.log('Économie : évolutions partagées, récompenses combat et butins correspondants répétables OK.');

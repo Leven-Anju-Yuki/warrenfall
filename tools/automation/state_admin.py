@@ -14,15 +14,40 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     load_dotenv(ROOT / '.env')
     p = argparse.ArgumentParser()
-    p.add_argument('command', choices=['initialize', 'handoff'])
+    p.add_argument('command', choices=['initialize', 'handoff', 'recover-windows'])
     p.add_argument('--from-export', type=Path)
     p.add_argument('--simulations-approved', action='store_true')
+    p.add_argument('--expected-owner')
+    p.add_argument('--expected-sha')
+    p.add_argument('--windows-owner-stopped', action='store_true')
     a = p.parse_args()
     if not a.simulations_approved:
         p.error('Validation humaine des simulations requise avant publication privée ou relais.')
     cfg = json.loads((Path(__file__).parent / 'config.json').read_text())
     store = GitHubStore(os.getenv('WARRENFALL_STATE_REPO'), os.getenv('WARRENFALL_STATE_TOKEN'), cfg['state_branch'], cfg['state_file'])
-    if a.command == 'initialize':
+    if a.command == 'recover-windows':
+        # Migration unique des anciens verrous dépourvus de reçu local.
+        # Ni TTL, ni suppression des opérations, attestations ou échéances.
+        if (os.name != 'nt' or not a.windows_owner_stopped or not a.expected_sha
+                or not (a.expected_owner or '').startswith('windows:')):
+            p.error('Windows arrêté vérifié, propriétaire et SHA exacts requis pour cette reprise.')
+        from lock_recovery import local_relay_guard
+        import datetime as dt
+        with local_relay_guard(ROOT):
+            state, revision = store.read()
+            if revision != a.expected_sha or (state.get('lock') or {}).get('owner') != a.expected_owner:
+                raise StateError('État ou propriétaire changé depuis le diagnostic : reprise annulée.')
+            folder=ROOT / '.cloudinary-local' / 'recovery'
+            folder.mkdir(exist_ok=True)
+            stamp=dt.datetime.now(dt.timezone.utc)
+            (folder / (stamp.strftime('%Y%m%dT%H%M%SZ') + '-before.json')).write_text(
+                json.dumps(state,ensure_ascii=False),encoding='utf-8')
+            state.setdefault('lock_recoveries', []).append({'previous': state['lock'],
+                'at':stamp.isoformat(),'revision':revision,'reason':'Ancien relais Windows arrêté, reprise humaine vérifiée'})
+            state['lock']=None
+            store.write(state,revision)
+        print('Ancien verrou Windows libéré par CAS ; historique et données métier intégralement conservés.')
+    elif a.command == 'initialize':
         if not a.from_export:
             p.error('--from-export requis')
         state = json.loads(a.from_export.read_text(encoding='utf-8'))

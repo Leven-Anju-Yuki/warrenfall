@@ -37,7 +37,7 @@ context.game.pendingEgg={speciesKey:'azur',trait:'aucun'};const pending=JSON.str
 context.game=JSON.parse(saved);const beforeBattle=JSON.stringify(context.game);
 window.LapinousTeamRules={victory:()=>({carrots:6,loot:true,bossAchievement:true})};window.LapinousRemedies={cleanCost:(p,n)=>n};window.LapinousShop={getCatalog:()=>shop};
 Object.assign(context,{tacticalFight:{key:'carotte',boss:content.bosses.carotte,team:[{key:'azur',sp:content.species.azur,pr:context.game.progress.azur}]},autoFightTimer:0,clearTimeout(){},playSfx(){},updateStatusBars(){},gainFriendship:n=>{context.game.progress[context.game.species].friendshipTotal+=n;return n;},gameArea:{innerHTML:''},combatEscape:x=>String(x??'')});
-const lootStart=source.indexOf('        function awardBattleLoot()');vm.runInContext(source.slice(lootStart,source.indexOf('\n',lootStart)),context);
+const lootStart=source.indexOf('        function awardBattleLoot(boss)');assert.ok(lootStart>=0);vm.runInContext(source.slice(lootStart,source.indexOf('\n',lootStart)),context);
 vm.runInContext(source.slice(source.indexOf('        function finishTacticalFight(win)'),source.indexOf('        // ---- Boutique à œufs',source.indexOf('        function finishTacticalFight(win)'))),context);
 context.rabbitDisplayName=r=>r.key;
 context.game.drawState.version=99;const malformed=JSON.stringify(context.game);

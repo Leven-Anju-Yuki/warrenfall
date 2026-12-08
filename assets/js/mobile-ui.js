@@ -2,6 +2,31 @@
 (() => {
   const area = document.getElementById('gameArea');
   const phone = () => matchMedia('(pointer:coarse)').matches && Math.min(innerWidth, innerHeight) <= 900;
+  // Le nom reste au-dessus du tiroir ; le décor n'est plus remplacé par une modale.
+  const brand=document.querySelector('#gameRoot .brand');
+  const dock=document.createElement('div');dock.id='playerEggDock';
+  const drawer=document.createElement('section');drawer.id='playerEggDrawer';drawer.hidden=true;
+  drawer.setAttribute('aria-label','Les œufs du terrier');
+  drawer.innerHTML='<header><strong>Les œufs du terrier</strong><button type="button" aria-label="Fermer le tiroir des œufs">×</button></header><div class="player-egg-content"></div>';
+  brand.before(dock);dock.append(brand,drawer);
+  const toggle=document.createElement('button');toggle.type='button';toggle.id='playerEggToggle';toggle.textContent='🥚';
+  toggle.setAttribute('aria-label','Ouvrir le tiroir des œufs');toggle.setAttribute('aria-controls',drawer.id);toggle.setAttribute('aria-expanded','false');
+  brand.append(toggle);
+  const playerName=document.getElementById('brandTitle');
+  playerName.setAttribute('role','button');playerName.tabIndex=0;playerName.setAttribute('aria-controls',drawer.id);
+  function showDrawer(open){
+    drawer.hidden=!open;
+    for(const node of [toggle,playerName])node.setAttribute('aria-expanded',String(open));
+    toggle.setAttribute('aria-label',open?'Fermer le tiroir des œufs':'Ouvrir le tiroir des œufs');
+  }
+  function toggleDrawer(){
+    if(!drawer.hidden){showDrawer(false);return;}
+    if(!document.body.classList.contains('default'))document.getElementById('salonBtn').click();
+    requestAnimationFrame(()=>{adapt();showDrawer(true);});
+  }
+  toggle.onclick=toggleDrawer;playerName.addEventListener('click',toggleDrawer);
+  playerName.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();toggleDrawer();}});
+  drawer.querySelector('header button').onclick=()=>{showDrawer(false);toggle.focus();};
   const eggs = document.createElement('dialog');
   eggs.id = 'phoneEggDialog';
   eggs.setAttribute('aria-labelledby','phoneEggTitle');
@@ -11,6 +36,7 @@
   // L'éclosion reste dans le même dialogue, donc dans la même couche native.
   window.LapinousEggView = {
     mount(node) {
+      const restoreDrawer=!drawer.hidden;showDrawer(false);
       const content = eggs.querySelector('.phone-egg-content');
       const close = eggs.querySelector('header button');
       const title = eggs.querySelector('h2');
@@ -31,7 +57,7 @@
         title.textContent = previousTitle;
         eggs.classList.remove('egg-opening');
         eggs.removeEventListener('cancel', preventCancel);
-        close.focus();
+        eggs.close();showDrawer(restoreDrawer);toggle.focus();
       };
     }
   };
@@ -60,11 +86,12 @@
         const trigger = document.createElement('button');
         trigger.id = 'phoneEggButton'; trigger.type = 'button';trigger.className='room-tab';
         trigger.innerHTML='<span class="tab-emoji">🥚</span><span>Œufs</span>';
-        trigger.onclick = () => {document.getElementById('salonBtn').click();requestAnimationFrame(()=>eggs.showModal());};
+        trigger.onclick = () => {document.getElementById('salonBtn').click();requestAnimationFrame(()=>{adapt();showDrawer(true);});};
         document.getElementById('salonBtn').after(trigger);
       }
-      eggs.querySelector('.phone-egg-content').replaceChildren(panel);
+      drawer.querySelector('.player-egg-content').replaceChildren(panel);
     }
+    if(!document.body.classList.contains('default'))showDrawer(false);
     area.querySelectorAll('.memory-grid').forEach(grid => {
       if (!grid.dataset.desktopColumns) grid.dataset.desktopColumns = grid.style.getPropertyValue('--memory-columns');
       const columns = phone() ? Math.min(6,Number(grid.dataset.desktopColumns) || 4) : Number(grid.dataset.desktopColumns);

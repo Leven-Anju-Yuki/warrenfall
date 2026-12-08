@@ -1,0 +1,38 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const source=fs.readFileSync('assets/js/script.js','utf8');
+const content=JSON.parse(fs.readFileSync('lapinous-content.json','utf8'));
+let starts=0,returns=0,busy=false;
+const area={innerHTML:'',querySelector(selector){return this.innerHTML.includes('fight-conversation')?{focus(){}}:null;}};
+const game={speciesNames:{azur:'<img onerror="bad">'},inventory:{market_carrot:5},carrots:40};
+const before=JSON.stringify(game);
+const context=vm.createContext({window:{LapinousExploration:{busy:()=>busy},prepareFight(){returns++;}},game,gameArea:area,getSpecies:()=>content.species,getOpponents:()=>({...content.bosses,...content.opponents}),selectedFightTeam:['azur'],tacticalFight:null,autoFightTimer:null,clearTimeout(){},showToast(){},beginTacticalFight(){starts++;}});
+const escapeStart=source.indexOf('        function combatEscape(');
+vm.runInContext(source.slice(escapeStart,source.indexOf('\n',escapeStart)),context);
+vm.runInContext(source.slice(source.indexOf('        function rabbitDisplayName('),source.indexOf('        function techniqueFor(')),context);
+vm.runInContext(source.slice(source.indexOf('        function combatSpriteStyle('),source.indexOf('        function rabbitFightPreviewHtml(')),context);
+vm.runInContext(source.slice(source.indexOf('        let fightConversation ='),source.indexOf('        function queueAutoFight()')),context);
+vm.runInContext(source.slice(source.indexOf('        window.startTacticalFight ='),source.indexOf('        function beginTacticalFight(')),context);
+for(const key of Object.keys({...content.bosses,...content.opponents})){
+  assert.ok(vm.runInContext(`opponentConversations[${JSON.stringify(key)}]`,context),'Every opponent needs its own exchange');
+  const start=starts;
+  context.window.startTacticalFight(key);
+  assert.equal(starts,start,'No battle or automatic attack before the dialogue');
+  assert.ok(area.innerHTML.includes('fight-conversation-content'));
+  assert.ok(!area.innerHTML.includes('fightConversationTitle')&&!area.innerHTML.includes('Réplique 1 / 3'),'No crossed-out title or counter');
+  assert.ok(area.innerHTML.includes(content.species.azur.coteImg),'Dialogue uses three-quarter rabbit sprite');
+  assert.ok(area.innerHTML.includes(({...content.bosses,...content.opponents})[key].coteImg),'Dialogue uses three-quarter opponent sprite');
+  assert.ok(area.innerHTML.includes('conversation-rabbit')&&area.innerHTML.includes('conversation-opponent'));
+  context.window.advanceFightConversation();
+  assert.ok(area.innerHTML.includes('&lt;img onerror='),'Player names must be escaped');
+  context.window.advanceFightConversation();
+  assert.equal(starts,start);
+  context.window.advanceFightConversation();
+  context.window.advanceFightConversation();
+  assert.equal(starts,start+1,'Last confirmation starts only one battle');
+}
+context.window.startTacticalFight('carotte');context.window.cancelFightConversation();context.window.advanceFightConversation();assert.equal(returns,1);
+busy=true;const oldHtml=area.innerHTML;context.window.startTacticalFight('carotte');assert.equal(area.innerHTML,oldHtml);
+assert.equal(JSON.stringify(game),before,'Reading/cancelling must not consume needs, draw loot or change saves');
+console.log('Combat dialogue: all opponents, manual progression, one start, cancellation, busy companion, escaped names and unchanged save OK');

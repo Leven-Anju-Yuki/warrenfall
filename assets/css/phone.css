@@ -235,3 +235,25 @@ body.game-running #eventBanner{width:min(390px,calc(100vw - 24px));max-width:cal
 #toastContainer .notification-game-icon,#eventBanner .notification-game-icon{width:32px;height:32px;min-width:32px;max-width:32px;object-fit:contain;border-radius:8px;flex:0 0 32px;align-self:center}
 
 .save-recovery-warning{width:min(620px,calc(100vw - 24px));box-sizing:border-box;padding:14px;border:2px solid #a15e3a;border-radius:14px;background:#fff4d8;color:#493423;font-size:16px;line-height:1.4}.save-recovery-warning button{min-height:44px;padding:8px;margin:4px;background:#fffdf5;color:#493423;border:1px solid #9e7b50;border-radius:8px}
+/* Les œufs se déplient sous le nom, sans voile ni dialogue de navigation. */
+#playerEggDock{position:fixed;left:18px;bottom:90px;z-index:900;width:min(380px,calc(100vw - 36px));display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
+body.game-running #playerEggDock>.brand{position:static!important;inset:auto!important;margin:0!important;transform:none!important;pointer-events:auto;max-width:100%;box-sizing:border-box}
+#playerEggDock #brandTitle{cursor:pointer}
+#playerEggToggle{flex:none;width:32px;height:32px;padding:0;border:1px solid #c9a773;border-radius:50%;background:#fff8e8;cursor:pointer}
+#playerEggDrawer{width:100%;box-sizing:border-box;pointer-events:auto;border:1px solid #cfb184;border-radius:0 16px 16px 16px;background:#fff8e8f5;box-shadow:0 8px 18px #41251133;color:#574132;overflow:hidden;animation:egg-drawer-open .18s ease-out}
+#playerEggDrawer[hidden]{display:none!important}
+#playerEggDrawer>header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;border-bottom:1px solid #dfcfb4;font-size:14px}
+#playerEggDrawer>header button{width:32px;height:32px;border:0;border-radius:50%;background:#efe2ca;color:#574132;font-size:22px;cursor:pointer}
+#playerEggDrawer .player-egg-content{max-height:min(350px,calc(100dvh - 220px));overflow:auto;padding:10px}
+#playerEggDrawer .egg-shop{position:static!important;inset:auto!important;transform:none!important;translate:none!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;box-sizing:border-box}
+#playerEggDrawer .action-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#playerEggDrawer .action-btn{flex:1;min-width:100px!important;min-height:44px!important;height:auto!important;padding:8px!important;font-size:12px!important}
+#playerEggDrawer .action-btn span{font-size:12px!important}
+#playerEggDrawer .egg-rate-guide{font-size:12px}
+#playerEggDrawer .egg-rates-display{font-size:11px}
+#playerEggDrawer .upgrade-locked-note{display:none}
+html.phone-ui #playerEggDock{top:54px;bottom:auto;left:105px;width:min(340px,calc(100vw - 120px))}
+html.phone-ui #playerEggDrawer .player-egg-content{max-height:calc(100dvh - 190px)}
+html.phone-ui body:has(.puzzle-workshop,.memory-panel,.fight-stage,.boss-grid) #playerEggDock{display:none!important}
+@keyframes egg-drawer-open{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#playerEggDrawer{animation:none}}

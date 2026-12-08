@@ -123,7 +123,7 @@
     const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
     const button=(label,fn)=>{const b=el('button',label);b.type='button';b.onclick=fn;return b;};
     const dialog=el('dialog',undefined,'exploration-dialog');host.append(dialog);dialog.showModal();
-    const name=id=>game.speciesNames?.[id]||species[id]?.name||id;
+    const name=id=>{const value=game.speciesNames?.[id]||species[id]?.name||id;return window.LapinousNames?.display(value)??value;};
     let selected=game.species,zoneId=config.zones[0].id,hours=1;
     const title=el('header');title.append(el('h2','Les escapades du terrier'),button('×',()=>dialog.close()));
     const layout=el('div',undefined,'exploration-layout'),guide=el('aside',undefined,'exploration-guide'),image=el('img');image.src=config.companion.image;image.alt=config.companion.name;guide.append(image,el('p','Je connais les sentiers ! Choisis un compagnon et une destination.'));

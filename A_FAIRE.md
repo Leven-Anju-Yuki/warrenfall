@@ -1,5 +1,115 @@
 # Warrenfall - suivi des travaux et validations
 
+## Notifications importantes sur téléphone — 8 décembre 2026, préparation locale
+
+- Ajouter les réglages volontaires par appareil via la cloche près des ressources : début de période et retour d'exploration. Les autosauvegardes, clics et achats ordinaires ne produisent aucune alerte.
+- Préparer uniquement les échéances et textes nécessaires, sans envoyer une sauvegarde entière ni les butins. Grouper les retours simultanés, retirer les voyages récupérés, ignorer les rappels trop anciens et ne pas resynchroniser un planning identique.
+- Le transport distant reste non connecté : aucune permission système demandée ni alerte téléphone envoyée. L'interface indique En préparation ; un timer de page ouverte n'est pas présenté comme un service jeu fermé.
+- Prochaine étape guidée : création du compte OneSignal et de l'application Web Push, puis intégration du service worker, du serveur de programmation, de la désinscription et recette sur téléphone jeu fermé. Ne pas publier de clé privée dans le jeu. Aucun abonnement payant activé, aucune sauvegarde modifiée.
+- Tests : catégories autorisées, absence d'autosaves, regroupement, rappels périmés/récupérés, consentement, absence de transport, planning identique et désactivation.
+
+## Choix des plats et sons des actions — 8 décembre 2026, local
+
+- Séparer la sélection d'une recette de la consommation : cliquer sur un plat le sélectionne et affiche ses ingrédients, même s'il est déjà en stock. Garder la sélection lors du rechargement du garde-manger, ajouter une action Servir distincte et un repère visuel.
+- Ajouter des bruitages synthétisés de pas, découpe, cuisson et forge, synchronisés avec les animations de la marchande, du Chef, de l'apothicaire et de l'artisan. Respecter les réglages muet/effets ; arrêter les sons avec l'action, à la fermeture ou en arrière-plan.
+- Vérifications : sélection de plats possédés ou absents, absence de consommation au clic, reprise de sélection, arrêt des sons, mute/arrière-plan, trajets et compatibilité des sauvegardes. Aucun média externe ajouté, aucun prix ni fichier joueur modifié. Non publié.
+
+## Proportions de l'atelier — 8 décembre 2026, local
+
+- Agrandir légèrement l'artisan et la mage des fragments, y compris sur téléphone et écran bas, en gardant leurs pieds sur le sol et de la place devant les commandes.
+- Réduire l'extracteur d'environ 30 %, sans déplacer son centre ni son point d'appui sur la table. Cache de présentation renouvelé ; aucun changement de fragments, prix ou sauvegarde. Non publié.
+
+## Disposition des achats sur la table — 8 décembre 2026, local
+
+- Disposer les achats deux par rangée, en utilisant davantage la profondeur du plateau. Agrandir les images, réduire légèrement le rang du fond pour la perspective et garder les quantités visibles.
+- Conserver le défilement pour les paniers longs et le bord avant du plateau ; adaptation tactile. Aucun changement de panier, prix ou sauvegarde. Non publié.
+
+## Marchande immobile au Marché : conflit CSS — 8 décembre 2026, local
+
+- Cause : les styles du Marché imposaient `transform:none!important` au conteneur, annulant l'animation malgré un trajet correctement calculé. Animer désormais la propriété indépendante `translate` et conserver le miroir sur l'image.
+- Réinitialiser la translation à la réouverture et au changement de rayon. Prix, panier, soldes et sauvegardes inchangés.
+- Étendre la régression au rendu CSS réel : `tools/test-cashier-css-browser.mjs`, en plus du gestionnaire d'ajout au panier testé par `tools/test-cashier-route.mjs`. Non publié.
+
+## Placement du dialogue selon l'annotation — 8 décembre 2026, local
+
+- Supprimer le grand panneau translucide, le titre « Face à… », la décoration centrale et le compteur de répliques.
+- Ancrer les personnages de trois quarts dans les coins inférieurs gauche/droit, au-dessus de la navigation. Garder uniquement la boîte de dialogue et ses actions en bas au centre ; masquer le bloc du joueur pendant cet échange pour ne pas superposer les personnages.
+- Adapter les dimensions aux petits écrans ; conserver progression manuelle, annulation et démarrage unique du combat. Tests de dialogue/combat et liens de ressources validés. Non publié.
+
+## Tiroir des œufs sous le nom — 7 décembre 2026, local
+
+- Ranger les actions des œufs dans un tiroir dépliable sous le nom du lapin/joueur. Le nom ou le bouton œuf ouvrent le tiroir ; l'accès Œufs de la navigation le retrouve aussi. Aucun voile ni modale pour consulter les achats et taux.
+- Garder le dialogue natif uniquement pour l'éclosion : masquer le tiroir pendant l'ouverture, puis revenir à son état précédent. Achat, tirages et sauvegardes inchangés.
+- Adaptation du contrôle navigateur : position sous le nom, ouverture sans modale, éclosion accessible, retour au tiroir et débits exacts. Non publié.
+
+## Mises à jour locales automatiques — 7 décembre 2026, local
+
+- Sur localhost, 127.0.0.1 et boucle locale IPv6 : appliquer une mise à jour disponible sans ouvrir l'écran d'Az, après confirmation automatique de sauvegarde. Vérifier les nouvelles versions toutes les cinq secondes lorsque l'onglet est visible.
+- En cas d'échec de sauvegarde, ne pas recharger ; conserver un avertissement et réessayer. Le site publié conserve la validation manuelle. Aucun effacement de cache, stockage ou sauvegarde joueur.
+- Surveiller aussi les dates/ETag des fichiers HTML, scripts, styles et catalogues publics via HEAD sans cache : recharger après sauvegarde lorsque le serveur local signale un changement. Sans ces en-têtes, la détection des fichiers n'est pas disponible ; les mises à jour du service worker restent automatiques. Ne lire ni sauvegarde, ni secret, ni média pour cette surveillance.
+
+## Compteurs visibles dans la page et le magasin — 7 décembre 2026, local
+
+- Sortir les compteurs carottes/œufs du panneau Œufs pour les afficher sous le bandeau d'amitié de la page principale. Affichage mis à jour lors des changements de pièce, gains et sauvegardes, sans modifier la partie.
+- Placer le solde de carottes dans l'en-tête du magasin, visible pendant le défilement et l'achat. Formater les grands nombres pour faciliter la lecture. Aucun changement de monnaie ni de prix ; non publié.
+
+## Achats visibles sur la table — 7 décembre 2026, local
+
+- Retirer le contexte de superposition du panneau uniquement dans le magasin à décor peint et placer la table des achats au-dessus de la marchande. Les images et quantités restent visibles sur le comptoir sur PC et téléphone.
+- Mise à jour du cache CSS/application ; aucune modification des achats, prix ou sauvegardes. Non publié.
+
+## Marche de la marchande — 7 décembre 2026, local
+
+- Corriger le trajet vers les articles : il était limité au Marché. Les deux rayons Articles et Marché font maintenant marcher la marchande vers le produit, puis revenir au comptoir à l'ouverture du panier.
+- Annuler une collecte à la fermeture ou au changement de partie ; empêcher les ajouts concurrents pendant le trajet. Réinitialiser le déplacement à la réouverture et au changement de rayon. Aucune modification des prix ni des sauvegardes.
+- Vérification du vrai gestionnaire d'ajout au panier : deux rayons, trajets successifs, dépôt, fermeture, double clic et soldes intacts. Non publié.
+
+## Achats de carottes en argent réel — 7 décembre 2026, préparation locale
+
+- Moteur serveur isolé dans `services/carrot_payments.py` : commandes et confirmations persistantes SQLite, packs et prix côté serveur, montants figés, contrôle du paiement et crédits uniques même avec notifications concurrentes. Tests sans réseau dans `tools/test_carrot_payments.py`.
+- À terminer : choix du prestataire, compte marchand, tarifs, authentification récupérable, portefeuille avec dépenses/remboursements, adaptateur prestataire et webhooks vérifiés, hébergement persistant puis recette complète en mode test.
+- Aucun paiement réel activé, aucun crédit ajouté au jeu local, aucune sauvegarde joueur modifiée et aucun déploiement. L'onglet Carottes reste indisponible tant que la chaîne complète n'est pas prête.
+
+## Casse des noms — 7 décembre 2026, local
+
+- Harmoniser les noms des personnages avec une majuscule à chaque mot : Nopal, Lord Noctis, Lord Carotus, Radis Fripon. Le reste de chaque mot est en minuscules.
+- Catalogue et affichage des anciens noms harmonisés, sans changer les identifiants ni réécrire les sauvegardes. Même format en collection, salon, combats, dialogues et voyages. Non publié.
+
+## Nouveau visuel d'Azazel — 7 décembre 2026, local
+
+- Installer les vues de face et de trois quarts assorties dans `assets/img/az/`, avec yeux ambrés, ramifications dorées et Halo des Origines. Identité du lapin conservée ; nouveaux fichiers reliés à BASE_SPECIES.az sans écraser les anciennes images.
+- Renouveler la version du catalogue chargé et le cache de l'application. Aucun changement de sauvegarde, caractéristique ou pouvoir. Publication non effectuée.
+
+## Dialogues avant combat — 7 décembre 2026, local
+
+- Onze boss et trois petits adversaires : échange propre à chacun avec le premier lapin sélectionné, portraits, nom du compagnon et lecture manuelle. Le dernier bouton lance le combat ; retour à l'équipe possible sans coût.
+- Le mode automatique attend la confirmation finale. Les sauvegardes, récompenses et caractéristiques restent inchangées. Aucun indice sur Azazel ajouté à ce stade ; cette suite reste à écrire.
+- Test du vrai parcours de dialogue : couverture des quatorze adversaires, lancement unique, annulation, compagnon en exploration et échappement du nom du joueur. Publication non effectuée.
+
+## Butins de légumes des boss — 7 décembre 2026, local
+
+- Carotus peut donner les carottes existantes du catalogue ; Zukk peut donner les courgettes existantes. Chance conservée : 35 %, un ingrédient par butin réussi, à chaque nouvelle victoire sans limite quotidienne.
+- Les autres boss conservent le tirage actuel ; aucun nouvel aliment ajouté. Les deux modes de combat transmettent le boss au tirage existant, sans changer les sauvegardes ni la protection de validation du résultat.
+- Vérification : tests d’économie avec le vrai catalogue, victoires répétées, tirage manqué et correspondance absente. Non publié.
+
+## Lore des compagnons et de la Ligue — 7 décembre 2026, local
+
+- Réécrire les histoires des 39 lapins du catalogue et d'Azazel en conservant leurs origines, métiers, apparences et identifiants. Relier leurs souvenirs, aspirations et responsabilités ; préciser que les deux portraits Santa Rabbit concernent le même gardien. À la demande du joueur, toutes les citations d'origine ont été rétablies ; les citations ajoutées aux petits adversaires ont été retirées.
+- Donner aux 11 chefs de la Ligue une histoire et des revendications distinctes : liberté, terres, eau, refuges, témoins, semences et réparation. La Grande Récolte a frappé un peuple déjà conscient ; l'énergie ancienne permet son mouvement et sa parole, elle ne crée pas une anomalie à supprimer. Droits légitimes indépendants des victoires et des méthodes contestables de certains dirigeants.
+- Écrire aussi les histoires des trois petits adversaires : patrouilles protégeant leur territoire et leurs trajets, pas créatures faites pour servir de repas ou de cibles sans raisons. Noms et statistiques inchangés.
+- Chronique commune dans le README. Paragraphes lisibles et texte échappé dans l'encyclopédie ; histoire de l'adversaire accessible avant le combat. Aucun ajout de quête, aucune promesse de choix diplomatique déjà implémenté.
+- Comparaison automatique avec une copie de travail du catalogue avant réécriture : seules les données narratives changent. Ne toucher ni aux stocks ni aux sauvegardes des joueurs. Publication non effectuée.
+
+## Icônes de compétences — local
+
+- Afficher ⚔️ pour les attaques physiques, 🪄 pour les techniques magiques, 🛡️ pour les protections et 💚 pour les soins/récupérations de PV, dans les commandes de combat, les aperçus et les fiches du lapin. Même repère dans le journal d'action et libellé au survol.
+- Distinction visuelle uniquement : priorité au `kind` de protection/soin ; `damageType` explicite du catalogue si présent, sinon repérage des thèmes magiques dans le nom et attaque physique par défaut. Aucun calcul de dégâts ni progression modifié. Vérification du vrai rendu de combat avec les trois icônes ; non publié.
+
+## Prix de l'apothicairerie — 7 décembre 2026, local
+
+- Revoir les prix selon les effets : boosts d'entraînement, bonus d'amitié et effets durables augmentés, élixir donnant un niveau porté de 1 500 à 2 400 carottes. Corriger le panier nourriture complète, anormalement moins cher que les restaurations partielles : 15 → 60. Tableau dans `docs/MAGASIN.md`.
+- Garder les soins simples, lingettes, ingrédients, recettes et extracteur à leurs prix actuels. Changer uniquement dix champs `price` dans `lapinous-shop.json`, sans modifier effets, durées, stocks ou sauvegardes. Cache du code incrémenté pour la future publication. Pas de publication automatique.
+
 ## Fichiers de sauvegarde et ressources importées — lot 189 local
 
 - [x] Ajouter aux nouveaux fichiers téléchargés, manuels et Petits nids sur disque une enveloppe portable UTF-8/base64 avec empreinte SHA-256 vérifiée avant import. Contenu retouché ou endommagé refusé avant remplacement de la partie ; original conservé. Aucun secret embarqué, aucun chiffrement annoncé et aucune attestation d'origine. Les anciens JSON restent acceptés. [trello:6afeb617c8d440056a9634e2:code:file-integrity-189]

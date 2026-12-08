@@ -66,7 +66,7 @@ Fichiers : `assets/js/exploration.js`, `assets/js/achievements.js`, `assets/js/s
 
 [Carte Trello](https://trello.com/c/FXV8KCGl)
 
-**Constat :** Limite locale confirmée : un import ou un Petit nid restaure aussi l’historique des récompenses. Le tirage d’œuf en attente est déjà sauvegardé, ce qui protège un simple rechargement ; restaurer une copie antérieure est un cas distinct.
+**Constat :** Limite locale confirmée : un import ou une sauvegarde du terrier restaure aussi l’historique des récompenses. Le tirage d’œuf en attente est déjà sauvegardé, ce qui protège un simple rechargement ; restaurer une copie antérieure est un cas distinct.
 
 **Remède attendu :** Définir ce qui reste autorisé en solo. Pour une progression vérifiée, journal d’opérations côté serveur, identifiants uniques et politique explicite de restauration. Conserver les copies de secours et éviter toute réinitialisation punitive.
 
@@ -186,7 +186,7 @@ Fichiers : `assets/js/save-validation.js`, `assets/js/save-safety.js`, `assets/j
 
 ### Lot 189 local — intégrité des fichiers, sans authentification d'origine
 
-Les nouveaux fichiers d'export et Petits nids sur disque contiennent une enveloppe `warrenfall-save` version 1 : contenu UTF-8 encodé en base64 et empreinte SHA-256. La vérification précède le remplacement de la partie. L'encodage évite l'édition directe des quantités dans le texte ; l'empreinte détecte une retouche ou corruption tant qu'elle n'est pas recalculée. Ce n'est ni du chiffrement ni une signature de serveur. Les anciens JSON bruts restent importables : les refuser ou fixer un plafond de ressources casserait des parties légitimes. Le stockage navigateur reste dans son format antérieur, version 2, et aucun fichier existant n'est converti sans une nouvelle sauvegarde demandée par le jeu.
+Les nouveaux fichiers d'export et Sauvegardes du terrier sur disque contiennent une enveloppe `warrenfall-save` version 1 : contenu UTF-8 encodé en base64 et empreinte SHA-256. La vérification précède le remplacement de la partie. L'encodage évite l'édition directe des quantités dans le texte ; l'empreinte détecte une retouche ou corruption tant qu'elle n'est pas recalculée. Ce n'est ni du chiffrement ni une signature de serveur. Les anciens JSON bruts restent importables : les refuser ou fixer un plafond de ressources casserait des parties légitimes. Le stockage navigateur reste dans son format antérieur, version 2, et aucun fichier existant n'est converti sans une nouvelle sauvegarde demandée par le jeu.
 
 Les règles de récompenses sont vérifiées indépendamment de l'enveloppe : un doublon ne peut pas imposer son propre montant. Si son montant ne correspond pas à la rareté actuelle, il reste en attente avec diagnostic ; aucun ancien solde n'est réduit. Débordements numériques refusés, attribution unique et annulation sur échec d'écriture testées. Les quantités positives plausibles d'un ancien fichier, les métadonnées de récompenses falsifiées mais cohérentes et un fichier dont l'empreinte a été recalculée ne sont pas authentifiés. Aucun contrôle local ne résout cela sans une autorité extérieure.
 
