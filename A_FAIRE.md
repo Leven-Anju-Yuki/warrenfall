@@ -1,5 +1,30 @@
 # Warrenfall - suivi des travaux et validations
 
+## Combats et relations — 8 décembre 2026, local
+
+- Sélection des adversaires : cartes plus larges, grille équilibrée et défilement, deux colonnes sur téléphone.
+- Les liens d'équipe gardent leur effet de puissance existant (±10 % maximum) et influencent la fuite. Base 75 %, renfort vivant −25 points, ennemi hostile −15 points ; chances bornées entre 15 et 90 %. Chaque tentative consomme les besoins ; un échec laisse le combat ouvert avec une riposte, sans récompense.
+- Un appel sous 35 % de PV reste unique et bloquable ; réussite 60 %, +20 points si alliés déclarés, +20 si lapin détesté présent (maximum 90 %). Les amis sont prioritaires, la puissance combinée reste plafonnée à celle des lapins debout.
+- Hostilités initiales de combat dans boss-abilities.js, personnalisables avec hatedRabbits ; aucune modification des relations ou de la progression sauvegardées. Tests déterministes des tirages, coûts, plafonds et échecs de sauvegarde. Validation visuelle et publication restantes.
+
+## Portrait d'Az absent — 8 décembre 2026, local + transfert Cloudinary
+
+- Les deux portraits divins étaient présents sur le site mais absents du manifeste Cloudinary. Transférer et vérifier uniquement ces deux PNG, les raccorder au résolveur partagé et remplacer l'ancien portrait initial dans la page.
+- Migrer à l'affichage les anciens chemins intégrés d'Az éventuellement conservés dans le Dashboard ; préserver les vrais portraits personnels, noms et données enregistrées. Aucun effacement de stockage.
+- Copies permanentes vérifiées SHA-256, originaux locaux conservés. Tests de compatibilité des portraits et du transfert ciblé, conservation des URL des autres images. Publication du code restante.
+
+## Chargement bloqué à 95 % — 8 décembre 2026, local
+
+- Cause de blocage identifiée dans le préchargement : toute image absente, même une pose d'un autre atelier, retenait indéfiniment l'écran de démarrage. Contrôle réel des 93 images du catalogue : toutes accessibles au moment de l'audit ; la ressource exacte de la capture n'est pas encore confirmée.
+- Après une nouvelle tentative automatique, les visuels secondaires non disponibles sont signalés dans le diagnostic sans bloquer la partie. Pour les images de l'écran courant, afficher le nom, permettre une nouvelle tentative, la reprise au retour du réseau ou l'entrée volontaire malgré les visuels manquants.
+- Ne contourner aucune erreur de chargement des scripts ou de lecture de sauvegarde : ce changement ne concerne que les images. Aucun stockage joueur effacé. Tests : ressource facultative absente, image visible absente, retour réseau, réessai, poursuite volontaire, nettoyage des écouteurs et partie inchangée. Non publié.
+
+## Animation des dialogues avant combat — 8 décembre 2026, local
+
+- Animer légèrement les portraits : respiration ancrée aux pieds, trois petits gestes du personnage qui parle, réaction plus calme de celui qui écoute, puis retour au repos. Apparition des portraits uniquement au début de l'échange et transition courte de chaque réplique.
+- Garder les personnages de trois quarts à leur place, le miroir de combat indépendant et les textes accessibles immédiatement. Pas de minuterie, de lecture automatique, de bruitage forcé ni de modification des sauvegardes ou récompenses.
+- Respecter la préférence de réduction des animations de l'appareil. Tests du parcours réel sur les quatorze adversaires : alternance, confirmation finale unique, annulation et partie inchangée. Validation visuelle sur téléphone physique restante ; non publié.
+
 ## Notifications importantes sur téléphone — 8 décembre 2026, préparation locale
 
 - Ajouter les réglages volontaires par appareil via la cloche près des ressources : début de période et retour d'exploration. Les autosauvegardes, clics et achats ordinaires ne produisent aucune alerte.

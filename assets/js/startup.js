@@ -79,6 +79,16 @@
         ['Zone_cuisine/faim','Zone_Chambre/sommeil','Zone_SdB/toilette_oreilles','Zone_jardin/entrainement'].forEach(path=>{extras.add('./assets/img/'+path+'.png');extras.add('./assets/img/'+path+'.gif');});
         const manifest=window.LapinousImageManifest;
         const knownExtras=[...extras].filter(source=>!manifest||manifest[source.replace(/^\.\//,'')]||/^https?:/.test(source));
+        // Seuls les visuels de l'écran courant justifient une attente explicite.
+        // Une pose d'atelier ou une image d'une autre pièce ne doit pas bloquer le jeu.
+        const essential=new Set([...images.map(img=>img.currentSrc||img.src),...backgrounds].map(source=>window.LapinousImages?.url(source)||source));
+        const diagnostics={failed:[],optionalFailed:[],continuedWithout:[]};
+        window.LapinousStartupDiagnostics=diagnostics;
+        function resourceName(source){
+            const local=Object.entries(manifest||{}).find(([,url])=>url===source)?.[0]||source;
+            try{return decodeURIComponent(local.split(/[?#]/)[0].split('/').pop())||'Image sans nom';}
+            catch{return 'Image non disponible';}
+        }
         let resources=[...new Set([...images.map(img=>img.currentSrc||img.src),...backgrounds,...knownExtras,...sources,...decorations].map(source=>window.LapinousImages?.url(source)||source))];
         async function batch(list){
             const outcomes=Array(list.length);let cursor=0;
@@ -92,15 +102,34 @@
             pending=pending.filter((_,index)=>!outcomes[index]);
             if(pending.length){
                 if(automaticRetry++<1){completed-=pending.length;status.textContent='Connexion lente : nouvelle tentative de chargement…';continue;}
-                window.LapinousStartupDiagnostics={failed:[...pending]};
-                status.textContent=`${pending.length} ressource(s) indisponible(s). Le jeu attend leur chargement.`;
-                await new Promise(resolve=>{const retry=document.createElement('button');retry.type='button';retry.textContent='Réessayer le chargement';retry.onclick=()=>{retry.remove();resolve();};status.after(retry);window.addEventListener('online',()=>{retry.remove();resolve();},{once:true});});
+                diagnostics.optionalFailed.push(...pending.filter(source=>!essential.has(source)));
+                pending=pending.filter(source=>essential.has(source));
+                diagnostics.failed=[...pending];
+                if(!pending.length)break;
+                status.textContent=`${pending.length} image(s) de cette pièce indisponible(s). Ta partie est conservée.`;
+                const retryRequested=await new Promise(resolve=>{
+                    const controls=document.createElement('div');controls.className='startup-recovery';
+                    const list=document.createElement('ul');
+                    for(const source of pending){const item=document.createElement('li');item.textContent=resourceName(source);list.append(item);}
+                    const retry=document.createElement('button');retry.type='button';retry.textContent='Réessayer le chargement';
+                    const proceed=document.createElement('button');proceed.type='button';proceed.className='startup-continue';proceed.textContent='Entrer malgré les images manquantes';
+                    let settled=false;
+                    const finish=value=>{if(settled)return;settled=true;controls.remove();window.removeEventListener?.('online',online);resolve(value);};
+                    const online=()=>finish(true);
+                    retry.onclick=online;proceed.onclick=()=>finish(false);
+                    controls.append(list,retry,proceed);status.after(controls);
+                    window.addEventListener('online',online,{once:true});
+                });
+                if(!retryRequested){diagnostics.continuedWithout=[...pending];break;}
                 completed-=pending.length;
             }
         }
+        if(!pending.length)diagnostics.failed=[];
         if(document.fonts?.ready)await document.fonts.ready;
         update(100);
-        status.textContent = 'Toutes les ressources nécessaires sont prêtes !';
+        status.textContent = diagnostics.optionalFailed.length||diagnostics.continuedWithout.length
+            ? 'Le terrier est prêt ; certains visuels restent indisponibles.'
+            : 'Toutes les ressources nécessaires sont prêtes !';
         await pause(350);
         screen.setAttribute('aria-busy', 'false');
         screen.hidden = true;

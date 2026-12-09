@@ -24,9 +24,14 @@ for(const key of Object.keys({...content.bosses,...content.opponents})){
   assert.ok(area.innerHTML.includes(content.species.azur.coteImg),'Dialogue uses three-quarter rabbit sprite');
   assert.ok(area.innerHTML.includes(({...content.bosses,...content.opponents})[key].coteImg),'Dialogue uses three-quarter opponent sprite');
   assert.ok(area.innerHTML.includes('conversation-rabbit')&&area.innerHTML.includes('conversation-opponent'));
+  assert.ok(area.innerHTML.includes('data-step="0" data-speaker="opponent"'));
+  assert.ok(area.innerHTML.includes('conversation-rabbit listening')&&area.innerHTML.includes('conversation-opponent speaking'));
   context.window.advanceFightConversation();
+  assert.ok(area.innerHTML.includes('data-step="1" data-speaker="rabbit"'));
+  assert.ok(area.innerHTML.includes('conversation-rabbit speaking')&&area.innerHTML.includes('conversation-opponent listening'));
   assert.ok(area.innerHTML.includes('&lt;img onerror='),'Player names must be escaped');
   context.window.advanceFightConversation();
+  assert.ok(area.innerHTML.includes('data-step="2" data-speaker="opponent"'));
   assert.equal(starts,start);
   context.window.advanceFightConversation();
   context.window.advanceFightConversation();

@@ -153,10 +153,11 @@ async function verify(url) {
   const r = await remoteFetch(url, { method: 'HEAD', signal: AbortSignal.timeout(30000) }); return r.ok;
 }
 /** Transfère sans transformation ni écrasement ; reprend uniquement les versions manquantes. */
-async function sync(inv, env, pilot, iconsOnly = false) {
+async function sync(inv, env, pilot, iconsOnly = false, azOnly = false) {
   const manifestFile = path.join(stateDir, 'manifest.json');
   let manifest = { assets: {} }; try { manifest = JSON.parse(await fs.readFile(manifestFile, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
-  const chosen = iconsOnly ? inv.selected.filter(x => x.path.startsWith('assets/img/icons/'))
+  const scope = iconsOnly ? 'assets/img/icons/' : azOnly ? 'assets/img/az/' : '';
+  const chosen = scope ? inv.selected.filter(x => x.path.startsWith(scope))
     : pilot ? ['png', 'gif', 'svg'].map(ext => inv.selected.find(x => x.path.endsWith('.' + ext))).filter(Boolean) : inv.selected;
   if (!pilot && ['png', 'gif', 'svg'].some(ext => !Object.values(manifest.assets).some(x => x.path.endsWith('.' + ext) && x.status === 'verified')))
     throw new Error('Exécuter le pilote PNG/GIF/SVG avant le transfert complet.');
@@ -225,11 +226,11 @@ async function sync(inv, env, pilot, iconsOnly = false) {
   }
   await save(ledgerFile, ledger);
   // Une passe ciblée conserve toutes les autres images déjà publiées.
-  const selectedMap = Object.fromEntries((iconsOnly ? chosen : inv.selected).filter(x => manifest.assets[x.path]?.hash === x.hash && manifest.assets[x.path]?.status === 'verified').map(x => [x.path, manifest.assets[x.path].url]));
-  const publicMap = iconsOnly ? {...readImageMap(), ...selectedMap} : selectedMap;
+  const selectedMap = Object.fromEntries((scope ? chosen : inv.selected).filter(x => manifest.assets[x.path]?.hash === x.hash && manifest.assets[x.path]?.status === 'verified').map(x => [x.path, manifest.assets[x.path].url]));
+  const publicMap = scope ? {...readImageMap(), ...selectedMap} : selectedMap;
   await save(manifestFile, manifest);
   writeImageMap(publicMap);
-  await save(path.join(stateDir, iconsOnly ? 'last-icons-run.json' : 'last-run.json'), { date: stamp(), transferred, reused, failures: 0, selected: chosen.length, excluded: inv.excluded.length, bytes: chosen.reduce((n,x)=>n+(x.bytes||0),0), ...(iconsOnly ? {scope:'assets/img/icons/'} : {}) });
+  await save(path.join(stateDir, scope ? azOnly ? 'last-az-run.json' : 'last-icons-run.json' : 'last-run.json'), { date: stamp(), transferred, reused, failures: 0, selected: chosen.length, excluded: inv.excluded.length, bytes: chosen.reduce((n,x)=>n+(x.bytes||0),0), ...(scope ? {scope} : {}) });
   console.log(JSON.stringify({ transferred, reused, failures: 0 }));
   console.log(`URLs publiques vérifiées : ${Object.keys(publicMap).length}. Intégration navigateur requise avant activation.`);
 }
@@ -239,12 +240,17 @@ async function main() {
   if (mode === 'quota') { const q = await quota(await credentials(), 0); console.log(JSON.stringify(q, null, 2)); return; }
   const complete = await inventory();
   const iconsOnly = process.argv.includes('--icons-only');
-  const selected = iconsOnly ? complete.selected.filter(x => x.path.startsWith('assets/img/icons/')) : complete.selected;
-  const inv = iconsOnly ? {...complete,selected,totalBytes:selected.reduce((n,x)=>n+(x.bytes||0),0),missing:complete.missing.filter(x=>x.path.startsWith('assets/img/icons/'))} : complete;
+  const azOnly = process.argv.includes('--az-only');
+  if(iconsOnly&&azOnly)throw new Error('Choisir un seul périmètre de transfert.');
+  const scope=iconsOnly?'assets/img/icons/':azOnly?'assets/img/az/':'';
+  const selected = scope ? complete.selected.filter(x => x.path.startsWith(scope)) : complete.selected;
+  const inv = scope ? {...complete,selected,totalBytes:selected.reduce((n,x)=>n+(x.bytes||0),0),missing:complete.missing.filter(x=>x.path.startsWith(scope))} : complete;
   if (iconsOnly && (!selected.length || selected.some(x=>!/^assets\/img\/icons\/(?:[\w-]+\/)*[\w-]+\.(?:png|svg)$/i.test(x.path))))
     throw new Error('Passe icônes refusée : périmètre vide ou chemin hors du dossier autorisé.');
+  if(azOnly&&(selected.length!==2||selected.some(x=>!['assets/img/az/az_divin_face.png','assets/img/az/az_divin_trois_quarts.png'].includes(x.path))))
+    throw new Error('Passe Az refusée : seuls les deux nouveaux portraits sont autorisés.');
   console.log(JSON.stringify({ selected: inv.selected.length, excluded: inv.excluded.length, missing: inv.missing.length, bytes: inv.totalBytes,
-    ...(iconsOnly ? {scope:'assets/img/icons/',files:selected.map(x=>x.path),deletions:false,overwrite:false} : {}) }));
-  if (mode !== 'dry-run') await sync(inv, await credentials(), mode === 'pilot', iconsOnly);
+    ...(scope ? {scope,files:selected.map(x=>x.path),deletions:false,overwrite:false} : {}) }));
+  if (mode !== 'dry-run') await sync(inv, await credentials(), mode === 'pilot', iconsOnly, azOnly);
 }
 main().catch(e => { console.error(networkError(e) + " — " + String(e.message).replace(/https?:\/\/\S+/g, "[URL masquée]").slice(0,400)); process.exitCode = 1; });

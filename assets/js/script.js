@@ -3384,7 +3384,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 })
                 .join("");
             gameArea.innerHTML = `
-            <div class="action-row" style="flex-direction:column;align-items:center;">
+            <div class="action-row opponent-selection" style="flex-direction:column;align-items:center;">
                 <div class="agility-hint">Puissance de ton équipe (${teamKeys.length} lapin${teamKeys.length > 1 ? "s" : ""}) : <strong>${power}</strong> — choisis un adversaire 🥕</div>
                 <div class="boss-grid">${rows}</div>
                 <button class="ghost-btn" onclick="leaveAdventure()" style="margin-top:10px;">← Retour au jardin</button>
@@ -3682,7 +3682,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const rabbitTurn = c.step % 2 === 1;
             const name = rabbitTurn ? c.rabbitName : c.boss.name;
             const last = c.step === c.lines.length - 1;
-            gameArea.innerHTML = `<section class="fight-conversation" aria-label="Dialogue avant le combat"><div class="fight-conversation-portraits"><img class="conversation-rabbit ${rabbitTurn?'speaking':''}" style="${combatSpriteStyle(c.rabbit, "rabbit")}" src="${combatEscape(c.rabbit.coteImg||c.rabbit.faceImg||'./assets/img/lapins_jouables/sans_evenements/mystery.svg')}" alt="${combatEscape(c.rabbitName)}"><img class="conversation-opponent ${rabbitTurn?'':'speaking'}" style="${combatSpriteStyle(c.boss, "boss")}" src="${combatEscape(c.boss.coteImg||c.boss.faceImg||'./assets/img/boss/mystery_boss.svg')}" alt="${combatEscape(c.boss.name)}"></div><div class="fight-conversation-content"><div class="fight-conversation-bubble" aria-live="polite" aria-atomic="true"><strong>${combatEscape(name)}</strong><p>${combatEscape(c.lines[c.step])}</p></div><div class="fight-conversation-actions"><button class="action-btn adventure" onclick="advanceFightConversation()">${last?'⚔️ Commencer le combat':'Continuer →'}</button><button class="ghost-btn" onclick="cancelFightConversation()">← Revenir à l’équipe</button></div></div></section>`;
+            gameArea.innerHTML = `<section class="fight-conversation" data-step="${c.step}" data-speaker="${rabbitTurn?'rabbit':'opponent'}" aria-label="Dialogue avant le combat"><div class="fight-conversation-portraits"><img class="conversation-rabbit ${rabbitTurn?'speaking':'listening'}" style="${combatSpriteStyle(c.rabbit, "rabbit")}" src="${combatEscape(c.rabbit.coteImg||c.rabbit.faceImg||'./assets/img/lapins_jouables/sans_evenements/mystery.svg')}" alt="${combatEscape(c.rabbitName)}"><img class="conversation-opponent ${rabbitTurn?'listening':'speaking'}" style="${combatSpriteStyle(c.boss, "boss")}" src="${combatEscape(c.boss.coteImg||c.boss.faceImg||'./assets/img/boss/mystery_boss.svg')}" alt="${combatEscape(c.boss.name)}"></div><div class="fight-conversation-content"><div class="fight-conversation-bubble" aria-live="polite" aria-atomic="true"><strong>${combatEscape(name)}</strong><p>${combatEscape(c.lines[c.step])}</p></div><div class="fight-conversation-actions"><button class="action-btn adventure" onclick="advanceFightConversation()">${last?'⚔️ Commencer le combat':'Continuer →'}</button><button class="ghost-btn" onclick="cancelFightConversation()">← Revenir à l’équipe</button></div></div></section>`;
             gameArea.querySelector('.fight-conversation-actions .action-btn')?.focus();
         }
         window.advanceFightConversation = function () {
@@ -4051,8 +4051,22 @@ document.addEventListener("DOMContentLoaded", () => {
         window.fleeTacticalFight = function(){
             const f=tacticalFight;if(!f||f.finished||f.locked)return;
             clearTimeout(autoFightTimer);
-            if(!window.confirm('Fuir avec toute l’équipe ? Chaque lapin perd 8 nourriture, 12 énergie et jusqu’à 5 propreté. Aucune récompense de combat.')){queueAutoFight();return;}
-            try{window.LapinousBossAbilities.flee(f,autoSave,(p,n)=>window.LapinousRemedies.cleanCost(p,n));}
+            if(!window.confirm(`Tenter de fuir : ${Math.round(window.LapinousBossAbilities.escapeChance(f)*100)} % de réussite. Chaque tentative coûte 8 nourriture, 12 énergie et jusqu’à 5 propreté par lapin. Un échec entraîne une riposte. Aucune récompense.`)){queueAutoFight();return;}
+            try{
+                const escaped=window.LapinousBossAbilities.flee(f,autoSave,(p,n)=>window.LapinousRemedies.cleanCost(p,n));
+                if(!escaped){
+                    const target=f.team[f.active],stats=bossCombatStats(f.boss);
+                    const damage=window.LapinousBossAbilities.bossDamage(f,target,Math.round(stats.attackBase),mealBonus(target.key,'resistance'));
+                    target.hp=Math.max(0,target.hp-damage);
+                    const extra=target.hp>0?window.LapinousBossAbilities.allyDamage(f,target,mealBonus(target.key,'resistance')):0;
+                    target.hp=Math.max(0,target.hp-extra);f.turn++;
+                    updateStatusBars();
+                    if(!f.team.some(r=>r.hp>0)){finishTacticalFight(false);return;}
+                    f.active=nextLivingIndex(f,f.active);
+                    renderTacticalFight(`Fuite empêchée ! Besoins consommés. Riposte : ${damage+extra} dégâts. Le combat continue.`);
+                    return;
+                }
+            }
             catch(error){showToast(error.message,'warn');return;}
             tacticalFight=null;updateStatusBars();openAdventure();
             showToast('Équipe à l’abri · −8 nourriture, −12 énergie et jusqu’à −5 propreté par lapin. Aucune récompense.','warn',8000);
@@ -4150,6 +4164,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if(call){
                 if(call.blocked)msg+=` 🔇 ${rabbitDisplayName(f.team.find(x=>x.key===call.key))} empêche l’appel de renfort !`;
                 else if(call.ally){playSfx('monsterCombat');msg+=` 📣 ${f.boss.name} appelle ${call.ally.boss.name} ! Puissance du renfort : ${call.ally.power}.`;}
+                else if(call.missed)msg+=' L’appel reste sans réponse.';
                 else msg+=' Aucun renfort ne peut rejoindre ce combat sans dépasser la puissance de ton équipe.';
             }
             f.bossCharge = Math.min(100, f.bossCharge + config.chargePerTurn);
@@ -4174,7 +4189,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if(tacticalFight!==f||f.finished||!gameArea.querySelector(".tactical"))return;
             r.hp = Math.max(0, r.hp - bd);
             if(r.hp>0&&f.ally?.hp>0){const extra=window.LapinousBossAbilities.allyDamage(f,r,mealBonus(r.key,'resistance'));r.hp=Math.max(0,r.hp-extra);bossMessage+=` ${f.ally.boss.name} soutient son allié : ${extra} dégâts.`;}
-            const abilityCast=(bossCritical||call)?window.LapinousBossAbilities.cast(f,r,bd,x=>mealBonus(x.key,'resistance')):null;
+            const abilityCast=(bossCritical||call?.ally)?window.LapinousBossAbilities.cast(f,r,bd,x=>mealBonus(x.key,'resistance')):null;
             if(abilityCast){
                 animateBossAbility(f,abilityCast);
                 bossMessage+=' '+abilityCast.description;

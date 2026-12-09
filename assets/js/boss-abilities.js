@@ -22,6 +22,18 @@
   const effects=r=>(r.bossEffects ||= {});
   const enemy=f=>(f.bossEffects ||= {});
   const alive=f=>f.team.filter(r=>r.hp>0);
+  // Hostilités de combat initiales ; hatedRabbits dans le contenu peut les remplacer.
+  const enemyRabbits={carotte:['corsaire'],oignon:['umbra'],choux:['flamme'],piment:['jackFrost'],banane:['corsaire'],courgette:['koda'],tomate:['frankensteinRabbit'],ail:['vampireRabbit'],mais:['corsaire'],aubergine:['umbra'],patate:['flamme']};
+  // Relations explicites du catalogue, sans modifier les profils sauvegardés.
+  const linked=(a,b,keyA,keyB)=>(a?.friends||[]).includes(keyB)||(b?.friends||[]).includes(keyA);
+  function hostility(f){
+    return alive(f).some(r=>(f.boss.hatedRabbits||enemyRabbits[f.key]||[]).includes(r.key)||(f.boss.rivals||[]).includes(r.key)||(r.sp?.rivals||[]).includes(f.key)||(f.boss.dislikes||[]).some(name=>name===r.sp?.name));
+  }
+  function escapeChance(f){
+    const team=alive(f),bond=team.reduce((sum,r)=>sum+(Number(r.affinity)||0),0)/Math.max(1,team.length);
+    const surrounded=f.ally?.hp>0?.25:0;
+    return Math.max(.15,Math.min(.9,.75+bond/100-surrounded-(hostility(f)?.15:0)));
+  }
   // Renfort temporaire : jamais ajouté au catalogue ou à la sauvegarde.
   // La puissance combinée reste dans le budget des lapins encore debout.
   function callAlly(f,candidates,stats,random=Math.random){
@@ -34,7 +46,11 @@
     if(budget<1)return {unavailable:true};
     const options=Object.entries(candidates).filter(([key,b])=>key!==f.key&&b.kind!=='vegetable'&&stats(b).power>0);
     if(!options.length)return {unavailable:true};
-    const [key,boss]=options[Math.min(options.length-1,Math.floor(Math.max(0,Math.min(.999999,random()))*options.length))];
+    const friends=options.filter(([key,b])=>linked(f.boss,b,f.key,key));
+    const pool=friends.length?friends:options;
+    const chance=Math.min(.9,.6+(friends.length?.2:0)+(hostility(f)?.2:0));
+    if(random()>=chance)return {missed:true,chance};
+    const [key,boss]=pool[Math.min(pool.length-1,Math.floor(Math.max(0,Math.min(.999999,random()))*pool.length))];
     const base=stats(boss),power=Math.min(budget,base.power);
     const maxHp=Math.max(1,Math.round(base.maxHp*(power/base.power)*.35));
     f.ally={key,boss,power,maxHp,hp:maxHp};
@@ -51,14 +67,16 @@
     const ally=f.ally;if(!ally||ally.hp<=0)return 0;
     return protect(target,Math.max(1,Math.round(ally.power*.55)),resistance);
   }
-  function flee(f,save,cleanCost=(p,n)=>n){
+  function flee(f,save,cleanCost=(p,n)=>n,random=Math.random){
     if(!f||f.finished||f.locked)throw Error('Attends la fin de l’action pour fuir.');
     const before=f.team.map(r=>({r,food:r.pr.food,energy:r.pr.energy,cleanliness:r.pr.cleanliness,remedyEffects:r.pr.remedyEffects===undefined?undefined:JSON.parse(JSON.stringify(r.pr.remedyEffects))}));
     try{
       for(const r of f.team){r.pr.food=Math.max(0,r.pr.food-8);r.pr.energy=Math.max(0,r.pr.energy-12);r.pr.cleanliness=Math.max(0,r.pr.cleanliness-cleanCost(r.pr,5));}
       if(save()!==true)throw Error('Fuite non enregistrée : tes besoins sont conservés, tu peux réessayer.');
     }catch(error){for(const b of before){Object.assign(b.r.pr,{food:b.food,energy:b.energy,cleanliness:b.cleanliness});if(b.remedyEffects===undefined)delete b.r.pr.remedyEffects;else b.r.pr.remedyEffects=b.remedyEffects;}throw error;}
-    f.finished=true;return true;
+    const escaped=random()<escapeChance(f);
+    if(escaped)f.finished=true;
+    return escaped;
   }
   function tag(r,key,value){effects(r)[key]={...value};}
   function consume(store,key){if(store[key]&&--store[key].remaining<=0)delete store[key];}
@@ -140,5 +158,5 @@
     const amount=shield?.remaining>0?clamp(shield.amount):0;
     return {reduction:f.bossHp<=0?0:1-(1-legacy)*(1-amount),hits:f.bossHp<=0?0:Math.max(legacy>0?1:0,amount>0?shield.remaining:0)};
   }
-  window.LapinousBossAbilities={get,playerDamage,bossDamage,cast,afterBoss,rabbitLabels,bossLabels,intent,shieldInfo,callAlly,rebalanceAlly,allyDamage,flee};
+  window.LapinousBossAbilities={get,playerDamage,bossDamage,cast,afterBoss,rabbitLabels,bossLabels,intent,shieldInfo,callAlly,rebalanceAlly,allyDamage,flee,escapeChance,hostility};
 })();

@@ -7,17 +7,23 @@ const source=await fs.readFile('tools/cloudinary-sync.mjs','utf8');
 const start=source.indexOf('async function sync('),end=source.indexOf('/** Exécute un mode explicite',start);
 const icon=prefix+'flags/fr.svg',other='assets/img/not-this-task.png';
 const manifest={assets:Object.fromEntries(['png','gif','svg'].map(ext=>[ext,{path:'pilot.'+ext,status:'verified'}]))};
-const saved=[];let publicMap,uploads=0;
+const saved=[];let publicMap,uploads=0,quotaBytes=7;
+let allowedIds=new Set(['lapinous/icons/fr']);
 const context={path,root:'.',stateDir:'.',Buffer,Blob,FormData,console:{log(){}},
  fs:{readFile:async file=>file.endsWith('manifest.json')?JSON.stringify(manifest):file.endsWith('versions-connues.json')?'{"assets":{}}':Buffer.from('fixture')},
- quota:async(_,bytes)=>assert.equal(bytes,7),verify:async()=>true,stamp:()=>new Date().toISOString(),
+ quota:async(_,bytes)=>assert.equal(bytes,quotaBytes),verify:async()=>true,stamp:()=>new Date().toISOString(),
  uploadReceipt:()=>null,save:async(file,value)=>saved.push([file,structuredClone(value)]),
- readImageMap:()=>({[other]:'https://existing.invalid/unchanged'}),writeImageMap:map=>{publicMap=map;},
- api:async(_,route,options)=>{uploads++;assert.equal(options.body.get('public_id'),'lapinous/icons/fr');return {secure_url:'https://example.invalid/fr'};}};
+ readImageMap:()=>publicMap||({[other]:'https://existing.invalid/unchanged'}),writeImageMap:map=>{publicMap=map;},
+ api:async(_,route,options)=>{uploads++;assert.ok(allowedIds.has(options.body.get('public_id')));return {secure_url:'https://example.invalid/'+options.body.get('public_id')};}};
 vm.createContext(context);vm.runInContext(source.slice(start,end)+'this.run=sync;',context);
 await context.run({selected:[{path:icon,public_id:'lapinous/icons/fr',hash:'a',bytes:7},{path:other,hash:'b',bytes:999}],excluded:[],totalBytes:1006},{},false,true);
-assert.equal(uploads,1);assert.equal(publicMap[other],'https://existing.invalid/unchanged');assert.equal(publicMap[icon],'https://example.invalid/fr');
+assert.equal(uploads,1);assert.equal(publicMap[other],'https://existing.invalid/unchanged');assert.equal(publicMap[icon],'https://example.invalid/lapinous/icons/fr');
 assert.ok(saved.some(([name])=>name.endsWith('last-icons-run.json')));assert.ok(!saved.some(([name])=>name.endsWith('last-run.json')));
+const azPaths=['assets/img/az/az_divin_face.png','assets/img/az/az_divin_trois_quarts.png'];
+allowedIds=new Set(['lapinous/az/face','lapinous/az/cote']);quotaBytes=14;
+await context.run({selected:[...azPaths.map((file,i)=>({path:file,public_id:[...allowedIds][i],hash:'az'+i,bytes:7})),{path:other,bytes:999}],excluded:[]},{},false,false,true);
+assert.equal(uploads,3);assert.ok(azPaths.every(file=>publicMap[file]));assert.equal(publicMap[other],'https://existing.invalid/unchanged');assert.ok(publicMap[icon]);
+assert.ok(saved.some(([name])=>name.endsWith('last-az-run.json')));
 // Test sur fichiers fictifs : seules les icônes confirmées sont copiées, jamais retirées.
 const temp=await fs.mkdtemp(path.join(os.tmpdir(),'warrenfall-icons-'));
 try{

@@ -1,0 +1,57 @@
+/* La sélection utilise la place libre du décor, sans modifier l'arène de combat.
+   Ces règles passent après les anciennes règles générales des actions mobiles. */
+body.game-running.battle-scene #gameArea:has(.opponent-selection) {
+    display:block!important;
+    padding:110px 24px 90px!important;
+    overflow:auto!important;
+}
+body.game-running.battle-scene #gameArea > .opponent-selection {
+    position:relative!important;
+    inset:auto!important;
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+    max-width:none!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:20px!important;
+    box-sizing:border-box;
+    overflow:visible!important;
+    gap:20px;
+}
+body.game-running .opponent-selection > .boss-grid {
+    display:grid!important;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important;
+    width:100%!important;
+    max-width:none!important;
+    gap:18px!important;
+    align-items:stretch;
+}
+body.game-running .opponent-selection .boss-card {
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    min-height:250px!important;
+    padding:16px!important;
+    box-sizing:border-box;
+    font-size:16px!important;
+    line-height:1.45;
+}
+body.game-running .opponent-selection .boss-card img {
+    width:100px!important;height:110px!important;object-fit:contain!important;
+}
+body.game-running .opponent-selection .boss-name {font-size:17px!important;white-space:normal!important;}
+body.game-running .opponent-selection .boss-card small,
+body.game-running .opponent-selection :is(.boss-power,.boss-diff) {font-size:14px!important;white-space:normal!important;}
+/* Deux cartes lisibles en portrait ; davantage en paysage si la place le permet. */
+@media(max-width:600px) {
+    body.game-running.battle-scene #gameArea:has(.opponent-selection){padding:100px 8px 80px!important;}
+    body.game-running.battle-scene #gameArea > .opponent-selection{padding:10px!important;}
+    body.game-running .opponent-selection > .boss-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}
+    body.game-running .opponent-selection .boss-card{padding:10px!important;min-height:230px!important;}
+    body.game-running .opponent-selection .boss-name{font-size:15px!important;}
+    body.game-running .opponent-selection .boss-card img{width:80px!important;height:90px!important;}
+}
+@media(max-width:320px) {
+    body.game-running .opponent-selection > .boss-grid{grid-template-columns:minmax(0,1fr)!important;}
+}

@@ -119,8 +119,12 @@ function getSpecies() {
     const custom = loadCustomSpecies();
     for (const [key, entry] of Object.entries(custom)) base[key] = { ...base[key], ...entry };
     // Compatibilité avec les chemins enregistrés avant le rangement des médias.
-    for (const entry of Object.values(base)) {
+    for (const [speciesKey, entry] of Object.entries(base)) {
         for (const field of ['faceImg', 'coteImg']) {
+            // Anciens portraits intégrés d'Az conservés par le Dashboard : migrer
+            // l'affichage seulement, sans écraser un vrai portrait personnalisé.
+            if(speciesKey==='az'&&typeof entry[field]==='string'&&/assets\/img\/az\/(?:az_assis_de_face|az_face|az_cote|az_assis_de_cote|Azazel)\.png(?:[?#].*)?$/.test(entry[field]))
+                entry[field]=BASE_SPECIES.az[field];
             // Migrer les anciens chemins sauvegardés sans modifier les données du joueur.
             if(typeof entry[field]==='string')entry[field]=entry[field].replace('assets/img/lapins_jouables/sans_evenements/species/','assets/img/lapins_jouables/sans_evenements/').replace('assets/img/species/','assets/img/lapins_jouables/sans_evenements/').replace('assets/img/lapin_evenement/','assets/img/lapins_jouables/lapin_evenement/');
             const path = entry[field];
