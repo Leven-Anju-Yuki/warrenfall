@@ -3360,6 +3360,7 @@ document.addEventListener("DOMContentLoaded", () => {
             body.classList.add("battle-scene");
             const bosses = getOpponents();
             const owned = game.ownedSpecies || [game.species];
+            selectedFightTeam=window.LapinousTeamRules.salonTeam(game,owned.filter(key=>!window.LapinousExploration.busy(game,key)));
             const comparisonTeam = selectedFightTeam.filter((key) => owned.includes(key));
             const teamKeys = comparisonTeam.length ? comparisonTeam : owned.slice(0, 3);
             const power = teamKeys.reduce((total, key) => total + rabbitCombatStats(key, teamKeys).power, 0);
@@ -3389,6 +3390,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="boss-grid">${rows}</div>
                 <button class="ghost-btn" onclick="leaveAdventure()" style="margin-top:10px;">← Retour au jardin</button>
             </div>`;
+            // Pose d'accueil immobile, distincte de l'animation du jardin.
+            rabbitImage.src = './assets/img/Zone_jardin/entrainement.png';
             gameArea.appendChild(rabbitImage);
         };
 
@@ -3965,7 +3968,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (boss.kind !== "vegetable" && !game.discoveredBosses.includes(key)) game.discoveredBosses.push(key);
             const owned = window.LapinousTeamRules.eventFirst((game.ownedSpecies || [game.species]).map(k=>[k,getSpecies()[k]]).filter(x=>x[1]&&!window.LapinousExploration.busy(game,x[0])),currentActiveEvents()).map(x=>x[0]);
             if (!selectedFightTeam.length)
-                selectedFightTeam = owned.slice(0, Math.min(3, owned.length));
+                selectedFightTeam = window.LapinousTeamRules.salonTeam(game,owned);
             selectedFightTeam = selectedFightTeam.filter((k) => owned.includes(k)).slice(0, 3);
             const teamCards = owned
                 .map((k) => {

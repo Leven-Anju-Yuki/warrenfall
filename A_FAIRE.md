@@ -1,5 +1,16 @@
 # Warrenfall - suivi des travaux et validations
 
+## Répartition des écrans de combat — 9 décembre 2026, local
+
+- Sélection des boss sous les informations du haut, cartes élargies à 270 px minimum sur grand écran, panneau défilant dans l'espace disponible.
+- Préparation : titre réduit, portraits moins hauts, relations sur une rangée large sous l'aperçu ; catalogue à gauche et commandes en bas.
+- Équipe par défaut issue des favoris du salon, filtrée sur les compagnons possédés et disponibles. Choix de combat toujours modifiable ; favoris et progression conservés. Tests des favoris, doublons, absences et absence de mutation réussis. Vérification visuelle et publication restantes.
+
+## Portraits de l'encyclopédie — 9 décembre 2026, local
+
+- Ajouter au chargement initial les portraits effectifs de tous les lapins et boss, résolus par le même système d'images que les cartes. Attendre leur chargement avant l'entrée ; en cas d'échec, afficher le nom et proposer une nouvelle tentative ou une continuation explicite.
+- Test d'un portrait absent alors que l'encyclopédie n'est pas encore dans le DOM : le chargement reste affiché jusqu'à la reprise. Données de partie inchangées. Tests startup et liens réussis ; validation visuelle et publication restantes.
+
 ## Combats et relations — 8 décembre 2026, local
 
 - Sélection des adversaires : cartes plus larges, grille équilibrée et défilement, deux colonnes sur téléphone.

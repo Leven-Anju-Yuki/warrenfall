@@ -6,22 +6,40 @@ body.game-running.battle-scene #gameArea:has(.opponent-selection) {
     overflow:auto!important;
 }
 body.game-running.battle-scene #gameArea > .opponent-selection {
-    position:relative!important;
-    inset:auto!important;
+    position:fixed!important;
+    inset:150px 24px 90px!important;
     display:flex!important;
     flex-direction:column!important;
-    width:100%!important;
+    width:auto!important;
     max-width:none!important;
     max-height:none!important;
     margin:0!important;
     padding:20px!important;
     box-sizing:border-box;
-    overflow:visible!important;
+    overflow:auto!important;
     gap:20px;
+    background:transparent!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+    border:0!important;
+    box-shadow:none!important;
+    border-radius:0!important;
+    justify-content:flex-start!important;
 }
+body.game-running.battle-scene .scene-card:has(.opponent-selection){background:transparent!important;backdrop-filter:none!important;box-shadow:none!important;}
+body.game-running .opponent-selection>.agility-hint{background:#fff8e9f2;border-radius:16px;padding:10px 18px;font-size:16px;}
+/* Le lapin reste devant le décor, dans le coin droit réservé à son accueil. */
+html body.game-running.battle-scene #gameArea:has(.opponent-selection)>#rabbitImage{
+    display:block!important;position:fixed!important;left:auto!important;top:auto!important;
+    right:32px!important;bottom:110px!important;translate:0!important;transform:scaleX(-1)!important;
+    width:clamp(125px,14vw,220px)!important;height:clamp(145px,27dvh,255px)!important;
+    animation:none!important;
+    object-fit:contain!important;z-index:5;pointer-events:none;
+}
+body.game-running .opponent-selection>.boss-grid{padding-bottom:100px;box-sizing:border-box;}
 body.game-running .opponent-selection > .boss-grid {
     display:grid!important;
-    grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))!important;
     width:100%!important;
     max-width:none!important;
     gap:18px!important;
@@ -46,11 +64,42 @@ body.game-running .opponent-selection :is(.boss-power,.boss-diff) {font-size:14p
 /* Deux cartes lisibles en portrait ; davantage en paysage si la place le permet. */
 @media(max-width:600px) {
     body.game-running.battle-scene #gameArea:has(.opponent-selection){padding:100px 8px 80px!important;}
-    body.game-running.battle-scene #gameArea > .opponent-selection{padding:10px!important;}
+    body.game-running.battle-scene #gameArea > .opponent-selection{inset:100px 8px 80px!important;padding:10px!important;}
     body.game-running .opponent-selection > .boss-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}
     body.game-running .opponent-selection .boss-card{padding:10px!important;min-height:230px!important;}
     body.game-running .opponent-selection .boss-name{font-size:15px!important;}
     body.game-running .opponent-selection .boss-card img{width:80px!important;height:90px!important;}
+}
+
+/* Les relations disposent d'une rangée entière ; le catalogue défile à gauche.
+   L'aperçu ne s'étire plus pour remplir artificiellement tout l'écran. */
+html body.game-running.battle-scene .fight-stage.fight-preparation {
+    position:fixed!important;inset:150px 20px 85px!important;
+    grid-template-columns:clamp(210px,20vw,290px) minmax(0,1fr)!important;
+    grid-template-rows:auto auto minmax(0,1fr) auto auto!important;
+    overflow:auto!important;
+}
+html body.game-running.battle-scene .fight-preparation>.console-title{font-size:clamp(16px,1.3vw,22px)!important;padding:9px 14px!important;}
+html body.game-running.battle-scene .fight-preparation>.fight-team-select{grid-column:1!important;grid-row:1/6!important;min-height:0!important;}
+html body.game-running.battle-scene .fight-preparation>.battlefield-preview{grid-column:2!important;grid-row:3!important;min-height:0!important;height:auto!important;align-content:start!important;grid-template-columns:minmax(0,3fr) 24px minmax(150px,1fr)!important;}
+html body.game-running.battle-scene .fight-preparation>.fight-affinities{grid-column:2!important;grid-row:4!important;font-size:15px!important;line-height:1.55;padding:14px 18px!important;max-height:160px;overflow:auto;}
+html body.game-running.battle-scene .fight-preparation>.fight-affinities strong{font-size:18px;}
+html body.game-running.battle-scene .fight-preparation>.fight-affinities small{font-size:14px;}
+html body.game-running.battle-scene .fight-preparation>.action-row{grid-column:2!important;grid-row:5!important;position:static!important;}
+html body.game-running.battle-scene .fight-preparation .team-preview-rabbit>img,
+html body.game-running.battle-scene .fight-preparation .preview-boss>img{height:clamp(95px,17dvh,165px)!important;min-height:95px!important;}
+/* Deux techniques par rangée, y compris l'ultime ; aucune liste ne disparaît. */
+html body.game-running.battle-scene .fight-preparation .fight-preview-stats ul{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;
+    max-height:220px;overflow:auto;align-content:start;
+}
+html body.game-running.battle-scene .fight-preparation .fight-preview-stats li{
+    min-width:0;padding:7px!important;margin:0;background:#f4ead84d;border-radius:8px;
+}
+@media(max-width:800px),(max-height:500px){
+    html body.game-running.battle-scene .fight-stage.fight-preparation{inset:65px 8px 65px!important;grid-template-columns:minmax(120px,24%) minmax(0,1fr)!important;}
+    html body.game-running.battle-scene .fight-preparation>.battlefield-preview{grid-template-columns:minmax(0,3fr) 18px minmax(95px,1fr)!important;}
+    html body.game-running.battle-scene .fight-preparation>.fight-affinities{font-size:14px!important;max-height:140px;padding:10px!important;}
 }
 @media(max-width:320px) {
     body.game-running .opponent-selection > .boss-grid{grid-template-columns:minmax(0,1fr)!important;}

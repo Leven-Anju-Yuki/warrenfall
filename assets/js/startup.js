@@ -73,6 +73,15 @@
         });
         const catalogue=window.LapinousShop?.getCatalog?.();
         const extras=new Set(['./assets/img/page.jpg']);
+        // L'encyclopédie réutilise ces portraits : ils doivent être prêts dès
+        // l'entrée dans le jeu, même si leurs cartes ne sont pas encore ouvertes.
+        const portraits=new Set();
+        for(const catalogue of [typeof getSpecies==='function'?getSpecies():{},typeof getBosses==='function'?getBosses():{}]){
+            for(const entry of Object.values(catalogue)){
+                const portrait=entry.faceImg||entry.coteImg;
+                if(portrait){portraits.add(window.LapinousImages?.url(portrait)||portrait);extras.add(portrait);}
+            }
+        }
         function assets(value){if(typeof value==='string'&&/\.(png|gif|webp|jpe?g|svg)$/i.test(value))extras.add(value);else if(value&&typeof value==='object')Object.values(value).forEach(assets);}
         // Prepare all companion movements and care animations before exposing the game.
         if(catalogue){assets(catalogue.companions);assets(catalogue.cashier);assets(catalogue.apothecary);assets(catalogue.backgrounds);assets(catalogue.items.filter(item=>!item.disabled));assets(catalogue.gameBoxes);}
@@ -81,7 +90,7 @@
         const knownExtras=[...extras].filter(source=>!manifest||manifest[source.replace(/^\.\//,'')]||/^https?:/.test(source));
         // Seuls les visuels de l'écran courant justifient une attente explicite.
         // Une pose d'atelier ou une image d'une autre pièce ne doit pas bloquer le jeu.
-        const essential=new Set([...images.map(img=>img.currentSrc||img.src),...backgrounds].map(source=>window.LapinousImages?.url(source)||source));
+        const essential=new Set([...images.map(img=>img.currentSrc||img.src),...backgrounds,...portraits].map(source=>window.LapinousImages?.url(source)||source));
         const diagnostics={failed:[],optionalFailed:[],continuedWithout:[]};
         window.LapinousStartupDiagnostics=diagnostics;
         function resourceName(source){
@@ -89,7 +98,7 @@
             try{return decodeURIComponent(local.split(/[?#]/)[0].split('/').pop())||'Image sans nom';}
             catch{return 'Image non disponible';}
         }
-        let resources=[...new Set([...images.map(img=>img.currentSrc||img.src),...backgrounds,...knownExtras,...sources,...decorations].map(source=>window.LapinousImages?.url(source)||source))];
+        let resources=[...new Set([...images.map(img=>img.currentSrc||img.src),...backgrounds,...portraits,...knownExtras,...sources,...decorations].map(source=>window.LapinousImages?.url(source)||source))];
         async function batch(list){
             const outcomes=Array(list.length);let cursor=0;
             await Promise.all(Array.from({length:Math.min(4,list.length)},async()=>{while(cursor<list.length){const index=cursor++;outcomes[index]=await load(list[index]);}}));

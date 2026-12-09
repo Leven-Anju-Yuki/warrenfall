@@ -24,5 +24,12 @@
   const victory = enemy => enemy.kind==='vegetable'
     ? {carrots:enemy.rewardCarrots===5?5:4,friendship:3,loot:false,bossAchievement:false}
     : {carrots:window.LapinousEconomy.combatReward(enemy.difficulty),friendship:3,loot:true,bossAchievement:true};
-  window.LapinousTeamRules={eventActive,eventFirst,affinity,victory};
+  // Ne modifie pas les favoris : un compagnon absent reste choisi au salon.
+  function salonTeam(game,available){
+    const owned=game.ownedSpecies||[game.species];
+    const eligible=[...new Set(available)].filter(key=>owned.includes(key));
+    const favorites=[...new Set(game.salonFavorites||[])].filter(key=>eligible.includes(key)).slice(0,3);
+    return favorites.length?favorites:eligible.slice(0,3);
+  }
+  window.LapinousTeamRules={eventActive,eventFirst,affinity,victory,salonTeam};
 })();
