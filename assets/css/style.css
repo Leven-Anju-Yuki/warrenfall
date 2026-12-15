@@ -684,6 +684,12 @@ body.battle-scene .boss-diff {
     max-width: 1200px;
 }
 
+/* Repère clavier commun, également visible sur les commandes à icône. */
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible {
+    outline:3px solid #735084;
+    outline-offset:3px;
+}
+
 .opponent-selection { width:100%; max-height:calc(100dvh - 180px); overflow:auto; padding:24px 12px; box-sizing:border-box; }
 .opponent-selection .boss-card { padding:16px 12px; min-width:0; line-height:1.4; }
 .opponent-selection .boss-card img { width:88px; height:88px; }
@@ -5316,6 +5322,13 @@ body.game-running.default .salon-active-rabbit-spot {
     margin: 8px auto;
     text-align: center
 }
+
+.agility-exit{position:absolute;inset:8px;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;box-sizing:border-box;overflow:auto;background:#fff8e9f5;border:2px solid #aa895c;border-radius:20px;text-align:center;color:#513b2b}
+.agility-exit>span{font-size:38px;line-height:1}.agility-exit strong{font-size:18px}.agility-exit p{margin:0;max-width:620px;line-height:1.4}
+.agility-exit>div,.agility-result>div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.agility-exit button,.agility-result button{min-height:44px;padding:10px 16px;border:1px solid #aa895c;border-radius:14px;background:#fffaf0;color:#513b2b;font:inherit;cursor:pointer}
+.agility-exit button:first-child{background:#617b47;color:#fff}.agility-result{width:min(650px,95%);margin:auto;padding:24px;box-sizing:border-box;text-align:center;background:#fff8e9;border:2px solid #b3976c;border-radius:24px;color:#513b2b}.agility-result>span{font-size:42px}.agility-result h2{font-size:25px}
+@media(max-height:500px){.agility-exit{inset:3px;gap:4px;padding:6px;justify-content:flex-start}.agility-exit>span{font-size:25px}.agility-exit p{font-size:12px}.agility-exit strong{font-size:15px}.agility-result{padding:14px}}
 
 .agility-runner-head {
     display: flex;

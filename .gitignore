@@ -19,6 +19,11 @@ docs/*
 !docs/LANGUES.md
 !docs/ANTI_TRICHE.md
 !docs/AUDIT_TRELLO_A_FAIRE_2026-11-02.md
+!docs/AUDIT_TRELLO_2026-12-15.md
+!docs/validation/
+docs/validation/*
+!docs/validation/combat-balance.md
+!docs/validation/combat-balance.json
 
 # Etats privés hybrides et preuves de sauvegarde (jamais dans le dépôt du jeu)
 hybrid-export*.json

@@ -1,0 +1,11 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const window={};vm.runInNewContext(fs.readFileSync('assets/js/combat-estimate.js','utf8'),{window});const {estimate}=window.LapinousCombatEstimate;
+const rabbit={power:20,maxHp:100,skills:[{kind:'damage',mult:1.35}],critical:{chargePerTurn:20,multiplier:1.75}},boss={maxHp:300,attackBase:20,attackSpread:5,critical:{chargePerTurn:20,multiplier:1.75}};
+const base=estimate([rabbit],boss),data=JSON.stringify([rabbit,boss]);
+assert.ok(estimate([{...rabbit,maxHp:300}],boss).margin>base.margin);
+assert.ok(estimate([rabbit],{...boss,maxHp:900}).margin<base.margin);
+assert.ok(estimate([{...rabbit,skills:[...rabbit.skills,{kind:'heal',mult:.45},{kind:'guard',mult:.85}]}],boss).margin>base.margin);
+assert.ok(estimate([rabbit],{...boss,ability:true,canCall:true}).margin<base.margin);
+assert.ok(estimate([rabbit,{...rabbit}],boss).margin>base.margin);
+assert.equal(estimate([],boss).tone,'unknown');assert.equal(JSON.stringify([rabbit,boss]),data);
+assert.ok(!base.label.includes('Faisable'));console.log('Combat estimate: health, unlocked skills, healing, shields, enemy pressure, team size and immutable input OK');

@@ -1,0 +1,13 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const source=fs.readFileSync('assets/js/script.js','utf8'),start=source.indexOf('        window.showLapinousRecords ='),end=source.indexOf('        function renderRecordsButton()',start);
+let focused=null,removed=false;const controls=Array.from({length:3},()=>({isConnected:true,focus(){focused=this;},getClientRects:()=>[{}]}));
+const opener={isConnected:true,focus(){focused=this;}};focused=opener;
+const overlay={className:'',append(){},querySelector:q=>q==='.records-close'?controls[0]:{append(){}},querySelectorAll:()=>controls,addEventListener(type,fn){this[type]=fn;},remove(){removed=true;}};
+const document={get activeElement(){return focused;},body:{appendChild(){}},querySelector:()=>null,createElement:tag=>tag==='div'&& !overlay.className?overlay:{append(){}}};
+const window={LapinousVisibility:{allowed:()=>true},LapinousAchievements:{highlights:()=>({distance:0,cleanWins:0,memory:null})}};
+const context=vm.createContext({window,document,ensureNewSystems(){},attachAchievementPanel(){},game:{ownedSpecies:['a'],progress:{a:{currentLevel:1}},records:{},carrots:42}});
+vm.runInContext(source.slice(start,end),context);window.showLapinousRecords();assert.equal(focused,controls[0]);
+let prevented=false;overlay.keydown({key:'Tab',shiftKey:true,preventDefault(){prevented=true;}});assert.equal(focused,controls[2]);assert.equal(prevented,true);
+overlay.keydown({key:'Tab',shiftKey:false,preventDefault(){}});assert.equal(focused,controls[0]);
+overlay.keydown({key:'Escape',preventDefault(){},stopPropagation(){}});assert.ok(removed);assert.equal(focused,opener);
+console.log('Real records dialog: initial focus, forward/backward Tab loop, Escape and opener focus restored OK');

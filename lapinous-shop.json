@@ -1,5 +1,11 @@
 {
   "version": 1,
+  "carrotPacks": [
+    {"id":"carrots-pocket","name":"La petite réserve","carrots":250,"amountMinor":199,"currency":"EUR"},
+    {"id":"carrots-basket","name":"Le panier du terrier","carrots":700,"amountMinor":499,"currency":"EUR"},
+    {"id":"carrots-harvest","name":"La belle récolte","carrots":1500,"amountMinor":999,"currency":"EUR"},
+    {"id":"carrots-cellar","name":"Les réserves de Garenne","carrots":3200,"amountMinor":1999,"currency":"EUR"}
+  ],
   "cashier": {
     "name": "La caissière du terrier",
     "presentation": "assets/img/accompagnateurs/caissier/05_attente_droite.png",

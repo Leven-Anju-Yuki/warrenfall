@@ -1,5 +1,17 @@
 # 🐰 Warrenfall : Les Chroniques de Garenne
 
+## Suivi du 15 décembre 2026 — travail local
+
+L'[audit Trello](docs/AUDIT_TRELLO_2026-12-15.md) recense les cartes encore ouvertes et distingue code, validations humaines et services à raccorder. Aucune carte n'est passée automatiquement en Réalisé.
+
+- `assets/js/combat-estimate.js` fournit une indication prudente de difficulté à partir des PV, techniques débloquées, soins, protections, repas et critiques. Elle ne garantit pas la victoire.
+- `tools/combat-harness.mjs` exécute la vraie action tactique dans un environnement isolé ; `node tools/audit-combat-balance.mjs` reproduit les 5 040 combats aux niveaux 1, 20, 40, 60, 80 et 100. [Rapport détaillé](docs/validation/combat-balance.md), [données mesurées](docs/validation/combat-balance.json). Pas de sauvegarde joueur, paiement ou API dans ce banc.
+- Les records montrent la distance d'agilité, les victoires de boss sans K.O. enregistrées depuis cette version et le record du niveau Memory le plus avancé. Les anciennes performances Memory sont relues sans changer leur stockage ; aucune victoire passée n'est inventée.
+- Le démarrage expose `window.LapinousStartupDiagnostics` : `durationMs`, `loadAttempts` et `timings` par ressource. Ces mesures restent dans le navigateur, sans télémétrie ; comparer téléphone, réseau lent et reprise hors connexion avant toute conclusion sur les performances.
+- Les brouillons Dashboard de lapins, boss et petits adversaires sont réservés aux hôtes locaux. Sur le site public, les catalogues livrés font référence ; ni les brouillons ni les sauvegardes ne sont effacés.
+
+Ces changements ne sont pas encore publiés. Les contrôles Search Console, lecteur d'écran, téléphone physique, paiement réel et notifications jeu fermé ne sont pas annoncés comme validés.
+
 Warrenfall est un jeu de collection et de gestion de lapins virtuels. Le joueur adopte un compagnon, s'occupe de ses besoins, développe son amitié, collectionne de nouveaux lapins grâce aux œufs, joue à des mini-jeux et affronte les boss légumes du jardin.
 
 Le projet fonctionne comme un petit jeu web responsive, avec un univers visuel composé de plusieurs pièces, une encyclopédie, des événements saisonniers et un Dashboard permettant de gérer le contenu sans modifier directement tout le code.
@@ -69,6 +81,8 @@ Documentation actualisée le **25 octobre 2026**. Le suivi repose sur ce README,
 - **Puzzles** : plusieurs images sont proposées avec différents nombres de pièces. Les puzzles et leurs liens avec les lapins sont gérés dans un JSON séparé.
 - **Progression des puzzles** : il faut terminer un niveau pour accéder au suivant, et terminer un puzzle pour débloquer le suivant.
 - **Memory** : 30 niveaux progressifs, de 3 à 36 paires, avec portraits de lapins et de boss, records par lapin et animation des paires trouvées vers un tas sur le côté.
+- **Agilité** : une porte tous les 100 mètres permet de terminer proprement ou de continuer. Le parcours est en pause pendant le choix. L'arrêt volontaire conserve aussi la distance et le record ; trois collisions ne sont pas nécessaires pour quitter. Le résultat doit être enregistré avant de rejouer.
+- **Récolte et double saut** : des carottes apparaissent au sol ou en hauteur (première à 20 m, puis tous les 25 m). Deux appuis permettent deux sauts avant de retoucher le sol. Les carottes effectivement ramassées sont créditées à la fin, en plus des gains habituels ; un enregistrement refusé conserve le résultat pour réessayer sans duplication.
 - **Aventures & combats** : combats contre les boss légumes avec PV, animations d'attaque et jauges de pouvoir critique.
 - **Renfort et fuite** : sous 35 % de PV, un boss peut tenter un seul appel avec son cri. Le renfort est limité à la puissance disponible face aux lapins encore debout ; Azur et Myco empêchent l'appel tant qu'ils restent debout. Le renfort protège le boss et reçoit les attaques en premier. La fuite, entre deux actions et après confirmation, coûte à chaque lapin 8 nourriture, 12 énergie et jusqu'à 5 propreté, sans récompense de victoire.
 - **Bonus des plats** : les 19 recettes donnent un effet de 30 minutes, sans cumul du même type : puissance, résistance, expérience ou chances de soins rares en exploration. Le bonus de voyage est fixé au départ ; durée réelle et nombre de trouvailles restent identiques. Un plat peut servir de préparation même si la nourriture est pleine. Si l'enregistrement échoue, son stock et les besoins sont restaurés.
@@ -1031,4 +1045,10 @@ Voir [l’architecture et les validations](docs/MIGRATION_GITHUB_ACTIONS.md). De
 # Emplacement des autosauvegardes
 
 Les trois Sauvegardes du terrier restent dans le navigateur et sont aussi copiés dans « Lapinous sauvegarde » après sélection et autorisation du dossier via le menu Sauvegardes. Trois fichiers tournants réservés conservent le nom, le jour et l’heure, sans supprimer les fichiers manuels. Sur les navigateurs sans accès aux dossiers, utiliser l’export manuel. Voir [les limites et le fonctionnement des sauvegardes](docs/SAUVEGARDES_JOUEURS.md), notamment la validation serveur nécessaire pour empêcher la triche.
+
+# Mise à jour du 15 décembre 2026
+
+Le jardin propose le double saut, des carottes à ramasser et des portes de sortie pour terminer une course en conservant son record. La boutique de Noël permet d'acheter un sapin, une guirlande et des cadeaux en carottes du jeu, puis de les placer ou de les ranger dans le coin gauche du salon. Les décorations restent dans la sauvegarde. Les lots de carottes en argent réel sont présentés comme indisponibles : aucun paiement n'est activé.
+
+La musique de Noël est plus douce et moins forte, avec un fondu entre deux lectures. Le brossage utilise un extrait du son Hairbrush choisi sur Pixabay ; sa source et son adaptation sont documentées dans `assets/audio/action/README_BROSSAGE.md`. Les sons respectent le mode muet et l'arrêt lorsque le jeu est masqué. Le nom du joueur est replacé dans le coin inférieur et le lapin du jardin utilise une image fixe sur un support.
 

@@ -18,6 +18,9 @@ async function scenario({reload=false,fail=false,optionalFail=false,skip=false,o
   assert.equal(listeners.has('online'),false,'Recovery must remove its online listener');
  }
  await finished;assert.equal(nodes.startupScreen.hidden,true);assert.equal(nodes.startupProgress.value,100);
+ assert.ok(context.window.LapinousStartupDiagnostics.timings.length>0);
+ assert.ok(context.window.LapinousStartupDiagnostics.timings.every(row=>Number.isFinite(row.durationMs)&&row.durationMs>=0));
+ assert.ok(Number.isFinite(context.window.LapinousStartupDiagnostics.durationMs));
  assert.equal(events,1);assert.equal(JSON.stringify(game),before,'Missing pictures never alter a save');
  if(skip)assert.equal(context.window.LapinousStartupDiagnostics.continuedWithout.length,1);
  else assert.equal(context.window.LapinousStartupDiagnostics.failed.length,0);

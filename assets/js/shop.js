@@ -2,6 +2,16 @@
 (() => {
     const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
     let catalog = null;
+    // Présentation uniquement : aucun crédit de carottes depuis le navigateur.
+    function carrotPacksHtml(packs = []) {
+        const price=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
+        const valid=packs.filter(p=>p&&p.currency==='EUR'&&Number.isSafeInteger(p.carrots)&&p.carrots>0&&Number.isSafeInteger(p.amountMinor)&&p.amountMinor>0);
+        const baseline=valid.length?valid[0].carrots/valid[0].amountMinor:0;
+        return '<section class="carrot-offers"><header><span aria-hidden="true">🥕</span><h3>La réserve de carottes</h3><p>Un coup de pouce pour tes aventures. Tu peux toujours gagner des carottes en jouant.</p></header><p class="carrot-offers-status" role="status">Aperçu des lots · Les achats en argent réel ne sont pas encore ouverts. Aucun paiement ne sera demandé.</p><div class="carrot-pack-grid">'+valid.map(p=>{
+            const bonus=Math.max(0,Math.round((p.carrots/p.amountMinor/baseline-1)*100));
+            return '<article class="carrot-pack"><span class="carrot-pack-icon" aria-hidden="true">🥕</span><h4>'+escape(p.name)+'</h4><strong>'+p.carrots.toLocaleString('fr-FR')+' 🥕</strong><span class="carrot-pack-price">'+price.format(p.amountMinor/100)+'</span><small>'+price.format(p.amountMinor/p.carrots)+' pour 100 carottes</small>'+(bonus?'<span class="carrot-pack-bonus">+'+bonus+' % de carottes par euro par rapport au petit lot</span>':'<span class="carrot-pack-bonus">Pour un petit coup de pouce</span>')+'<button type="button" disabled>Prochainement</button></article>';
+        }).join('')+'</div><p>Les carottes servent aux achats du jeu. Ces lots ne contiennent ni lapin ni œuf aléatoire.</p></section>';
+    }
     // Valider le catalogue avant toute opération.
     function validateCatalog(data) {
         if (!data || !Array.isArray(data.items) || !data.cashier) throw new Error('Catalogue incorrect');
@@ -102,7 +112,7 @@
     }).then(data => {
         // Les essais locaux du Dashboard ne remplacent pas le fichier publié.
         if(['localhost','127.0.0.1','::1','[::1]'].includes((globalThis.location?.hostname || '').toLowerCase())){
-            try {const saved=JSON.parse(localStorage.getItem('lapinous_shop_catalog'));if(saved){validateCatalog(saved);saved.items.forEach(item=>{const base=data.items.find(value=>value.id===item.id);if(base?.category==='market')item.category=base.category;if(base?.image)item.image=base.image;});saved.items.push(...data.items.filter(item=>!saved.items.some(existing=>existing.id===item.id)));saved.items=saved.items.filter(item=>item.category!=='prepared');saved.backgrounds={...data.backgrounds,...saved.backgrounds,market:data.backgrounds.market,items:data.backgrounds.items};if(saved.backgrounds.cart?.includes('Comptoir vide'))saved.backgrounds.cart=data.backgrounds.cart;if(['assets/img/fond/salon.png','./assets/img/fond/salon.png'].includes(saved.backgrounds.inventory))saved.backgrounds.inventory=data.backgrounds.inventory;saved.gameBoxes={...data.gameBoxes,...saved.gameBoxes,lapinoudoku:data.gameBoxes.lapinoudoku};if(!Array.isArray(saved.recipes)||saved.recipes.some(recipe=>!('image' in recipe)))saved.recipes=data.recipes;if(typeof saved.recipesEnabled!=='boolean')saved.recipesEnabled=data.recipesEnabled;saved.items.forEach(item=>{if(["market_carrot","market_apple"].includes(item.id)){item.category="market";item.image=data.items.find(base=>base.id===item.id)?.image||item.image||"";}if(item.id==="market_basket")item.category="retired";});saved.companions={...data.companions,...saved.companions};if(saved.companions.fragmentKeeper?.working?.endsWith('-10.png'))saved.companions.fragmentKeeper=data.companions.fragmentKeeper;for(const role of ['artisan','fragmentKeeper'])if(!saved.companions[role]?.idle||saved.companions[role]?.placeholder)saved.companions[role]=data.companions[role];if(saved.companions.chef?.placeholder||saved.companions.chef?.idle?.endsWith("chef.svg"))saved.companions.chef=data.companions.chef;if(saved.companions.fragmentKeeper)saved.companions.fragmentKeeper.name='Le mage des fragments';saved.apothecary={...data.apothecary,...saved.apothecary};if(!saved.cashier.idle||/caissier_(presentation|merci)\.png$/.test(saved.cashier.presentation))saved.cashier=data.cashier;data=saved;}} catch {}
+            try {const saved=JSON.parse(localStorage.getItem('lapinous_shop_catalog'));if(saved){validateCatalog(saved);if(!Array.isArray(saved.carrotPacks))saved.carrotPacks=data.carrotPacks;saved.items.forEach(item=>{const base=data.items.find(value=>value.id===item.id);if(base?.category==='market')item.category=base.category;if(base?.image)item.image=base.image;});saved.items.push(...data.items.filter(item=>!saved.items.some(existing=>existing.id===item.id)));saved.items=saved.items.filter(item=>item.category!=='prepared');saved.backgrounds={...data.backgrounds,...saved.backgrounds,market:data.backgrounds.market,items:data.backgrounds.items};if(saved.backgrounds.cart?.includes('Comptoir vide'))saved.backgrounds.cart=data.backgrounds.cart;if(['assets/img/fond/salon.png','./assets/img/fond/salon.png'].includes(saved.backgrounds.inventory))saved.backgrounds.inventory=data.backgrounds.inventory;saved.gameBoxes={...data.gameBoxes,...saved.gameBoxes,lapinoudoku:data.gameBoxes.lapinoudoku};if(!Array.isArray(saved.recipes)||saved.recipes.some(recipe=>!('image' in recipe)))saved.recipes=data.recipes;if(typeof saved.recipesEnabled!=='boolean')saved.recipesEnabled=data.recipesEnabled;saved.items.forEach(item=>{if(["market_carrot","market_apple"].includes(item.id)){item.category="market";item.image=data.items.find(base=>base.id===item.id)?.image||item.image||"";}if(item.id==="market_basket")item.category="retired";});saved.companions={...data.companions,...saved.companions};if(saved.companions.fragmentKeeper?.working?.endsWith('-10.png'))saved.companions.fragmentKeeper=data.companions.fragmentKeeper;for(const role of ['artisan','fragmentKeeper'])if(!saved.companions[role]?.idle||saved.companions[role]?.placeholder)saved.companions[role]=data.companions[role];if(saved.companions.chef?.placeholder||saved.companions.chef?.idle?.endsWith("chef.svg"))saved.companions.chef=data.companions.chef;if(saved.companions.fragmentKeeper)saved.companions.fragmentKeeper.name='Le mage des fragments';saved.apothecary={...data.apothecary,...saved.apothecary};if(!saved.cashier.idle||/caissier_(presentation|merci)\.png$/.test(saved.cashier.presentation))saved.cashier=data.cashier;data=saved;}} catch {}
         }
         catalog = validateCatalog(data);
     }).catch(error => { console.warn('Magasin indisponible', error); });
@@ -130,6 +140,7 @@
         const button=document.createElement('button');button.id='shopButton';button.className='shop-trigger';button.type='button';button.textContent='🛍️';button.title='Magasin';button.setAttribute('aria-label','Ouvrir le magasin');button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','shopDialog');document.body.appendChild(button);
         const content=dialog.querySelector('#shopBody'),message=dialog.querySelector('#shopMessage'),speech=dialog.querySelector('#shopCashierSpeech'),image=dialog.querySelector('#shopCashierImage');
         // Les rayons partagent la ligne du titre plutôt qu’une rangée supplémentaire.
+        const festiveButton=document.createElement('button');festiveButton.type='button';festiveButton.dataset.openFestive='yes';festiveButton.textContent='🎄 Noël';festiveButton.onclick=()=>{dialog.close();window.LapinousFestive?.open();};dialog.querySelector('.shop-tabs').append(festiveButton);
         dialog.querySelector('.shop-header').insertBefore(dialog.querySelector('.shop-tabs'),dialog.querySelector('.shop-close'));
         let inspectedItem='', inspectedAt=0;
         let tab='items',target='',chosenIndex=0,cart=[],cartGame=api.game(),thankTimer,apothecaryTimer,retrieveAnimation,retrieveVersion=0,retrieving=false;
@@ -330,6 +341,7 @@
         }
         function renderContents() {
             const game=api.game(),keys=owned();
+            festiveButton.hidden=!window.LapinousFestive?.available();
             dialog.classList.toggle('inventory-dialog',tab==='inventory');
             const inventoryBackground=tab==='inventory'?catalog.backgrounds?.inventory:tab==='market'?catalog.backgrounds?.market:null;
             dialog.style.backgroundImage=inventoryBackground?`linear-gradient(#fff8e833,#fff8e833),url("${window.LapinousImages?.url(inventoryBackground)||inventoryBackground}")`:'';
@@ -352,7 +364,7 @@
             dialog.querySelector('#shopWallet').textContent=`\u{1F955} ${game.carrots.toLocaleString('fr-FR')}`;
             dialog.querySelector('[data-shop-tab="cart"]').textContent=`Panier (${cart.length})`;
             dialog.querySelectorAll('[data-shop-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.shopTab===tab);b.setAttribute('aria-pressed',String(b.dataset.shopTab===tab));});
-            const summary=dialog.querySelector('#shopCartSummary');summary.hidden=tab==='cart'||tab==='inventory';
+            const summary=dialog.querySelector('#shopCartSummary');summary.hidden=tab==='cart'||tab==='inventory'||tab==='carrots';
             summary.innerHTML=`<span>🛒 <b>${cart.length}</b> article${cart.length>1?'s':''} · <b>${total()} 🥕</b></span><button type="button" data-shop-tab="cart" ${!cart.length?'disabled':''}>Voir le panier</button>`;
             if(tab==='evolution'){
                 const evolutions=api.evolutions();
@@ -376,7 +388,7 @@
                 content.innerHTML=`<div class="herbalist-workshop"><section class="inventory-cabinet" aria-label="Tes soins disponibles"><div class="inventory-cabinet-heading">Les réserves du terrier</div><div class="inventory-drawers">${items.map(item=>item?`<button type="button" class="inventory-drawer ${(game.inventory?.[item.id]||0)>0?'':'is-unowned'}" data-shop-use="${escape(item.id)}" ${retrieving?'disabled':''} aria-disabled="${(pr[item.stat]>=100&&!item.bonus&&!item.remedyEffect)}" aria-label="${escape(item.name)} : une touche pour la description, deux pour utiliser"><img src="${escape(item.image)}" alt="${escape(item.name)}"><strong>${escape(item.emoji)} ${escape(item.name)}</strong><span class="inventory-quantity">×${game.inventory?.[item.id]||0}</span><span class="inventory-handle" aria-hidden="true"></span><span class="inventory-drawer-details"><b>${escape(item.emoji)} ${escape(item.name)}</b><span>${escape(item.description)}</span><em>${(pr[item.stat]>=100&&!item.bonus&&!item.remedyEffect)?'Barre déjà pleine':`Utiliser sur ${escape(name(active))}`} · Stock : ${game.inventory?.[item.id]||0}</em></span></button>`:'<div class="inventory-drawer inventory-drawer-empty" aria-label="Tiroir vide"><span class="inventory-handle" aria-hidden="true"></span></div>').join('')}</div>${!items.some(Boolean)?'<p class="inventory-empty">Tes tiroirs sont vides pour le moment.</p>':''}<div class="inventory-cabinet-feet" aria-hidden="true"></div></section><aside class="inventory-herbalist"><img id="inventoryHerbalist" src="${escape(herbalistPoses.idle)}" alt="La lapine apothicaire"><p id="inventorySpeech" aria-live="polite">De quoi as-tu besoin, ${escape(name(active))} ?</p></aside></div><div class="shop-needs"><span>🥕 ${Math.round(pr.food)} %</span><span>😴 ${Math.round(pr.energy)} %</span><span>🫧 ${Math.round(pr.cleanliness)} %</span></div>`;
                 return;
             }
-            if(tab==='carrots'){content.innerHTML='<section class="shop-coming"><span>🥕</span><h3>Des carottes pour tes aventures</h3><p>Les achats avec de l’argent réel ne sont pas encore disponibles.</p><p>Gagne tes carottes en jouant et en affrontant les boss.</p></section>';return;}
+            if(tab==='carrots'){content.innerHTML=carrotPacksHtml(catalog.carrotPacks);return;}
             if(tab==='cart') {
                 if(!cart.length){content.innerHTML='<section class="shop-coming"><span>🛒</span><h3>Ton panier est vide</h3><p>Ajoute des articles pour les lapins de ton choix.</p><button type="button" class="shop-cart-button" data-shop-tab="items">Choisir des articles</button></section>';return;}
                 content.innerHTML=`<h3 class="shop-cart-title">Tes achats</h3><p class="shop-cart-note">Les soins seront rangés dans ton inventaire. Les extracteurs agiront sur les compétences choisies.</p><div class="shop-cart-lines">${groupCartLines(cart).map(line=>{
@@ -608,5 +620,5 @@
         const poses=catalog?.companions?.[role];
         return Object.values(poses||{}).find(value=>typeof value==='string'&&value.endsWith('/'+filename))||'./assets/img/accompagnateurs/couturiere/'+filename;
     }
-    window.LapinousShop={getCatalog:()=>catalog,companionImage,init,transact,resetPlan,validateCatalog,checkout,useConsumable,consumeAndSave};
+    window.LapinousShop={getCatalog:()=>catalog,companionImage,init,transact,resetPlan,validateCatalog,checkout,useConsumable,consumeAndSave,carrotPacksHtml};
 })();

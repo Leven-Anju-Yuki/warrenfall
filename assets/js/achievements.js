@@ -114,5 +114,22 @@
             return reward;
         }catch(error){for(const b of before){if(b.exists)game[b.key]=b.value;else delete game[b.key];}throw error;}
     }
-    root.LapinousAchievements = { ensure, record, list, claim, claimAndSave, dayKey, dailyAllowed };
+    function personalRecords(game, result={}){
+        if(Number.isFinite(result.distance)&&result.distance>=0){
+            game.records ||= {};
+            game.records.bestAgilityDistance=Math.max(Number(game.records.bestAgilityDistance)||0,Math.floor(result.distance));
+        }
+        if(result.cleanVictory===true){game.records ||= {};game.records.bossesWithoutKo=(Number(game.records.bossesWithoutKo)||0)+1;}
+    }
+    // Lecture seule : les records Memory historiques sont déjà dans chaque lapin.
+    function highlights(game){
+        let memory=null;
+        for(const p of Object.values(game.progress||{}))for(const [key,moves]of Object.entries(p.minigames?.memory?.bestMoves||{})){
+            const level=Number(key);
+            if(!Number.isInteger(level)||level<0||level>=30||!Number.isSafeInteger(moves)||moves<1)continue;
+            if(!memory||level>memory.level||level===memory.level&&moves<memory.moves)memory={level,moves};
+        }
+        return {distance:Number(game.records?.bestAgilityDistance)||0,cleanWins:Number(game.records?.bossesWithoutKo)||0,memory};
+    }
+    root.LapinousAchievements = { ensure, record, list, claim, claimAndSave, dayKey, dailyAllowed, personalRecords, highlights };
 })(typeof window === 'undefined' ? globalThis : window);

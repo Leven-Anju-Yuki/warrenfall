@@ -1,5 +1,35 @@
 # Warrenfall - suivi des travaux et validations
 
+## Récolte, double saut et visuel de l'agilité — 15 décembre 2026, local
+
+- Carottes visibles à partir de 20 m puis tous les 25 m, hauteurs alternées et bornées à la piste. Seul le contact avec le lapin compte ; chaque carotte est ramassée une fois. Récolte ajoutée aux récompenses habituelles lors de l'enregistrement de fin, y compris arrêt volontaire, porte ou collisions. Contrôle de dépassement des entiers ; aucun crédit partiel en cas d'échec.
+- Deux sauts par passage en l'air, recharge au sol ; clavier maintenu ignoré, mêmes règles au clic/tactile. Compteur de sauts et prochaine porte, récolte affichée dans le bandeau et au résultat. Le résultat en attente empêche de recommencer.
+- Habillage du sentier dédié dans assets/css/agility.css : cadre bois/parchemin, piste terre/herbe, compteurs, ramassage lumineux et commandes adaptées aux petits écrans. Aucune nouvelle image ni modification des médias.
+- Test de la vraie boucle : double saut, refus du troisième, recharge au sol, pause de porte, contact unique, carotte manquée, gain différé, annulation et reprise sur sauvegarde refusée. Compatibilité sauvegardes et PWA vérifiées. Rendu visuel et téléphone réel à valider ; non publié.
+
+## Portes de sortie d'agilité — 15 décembre 2026, local
+
+- Une porte tous les 100 m met le parcours en pause : rentrer au terrier ou continuer vers la suivante. Temps, obstacles et collisions figés durant le choix ; reprise sans rattraper le temps de pause.
+- Arrêt volontaire toujours possible, distance et meilleur record conservés, gains et coûts existants inchangés. Résultat persistant à l'écran avec Rejouer / Retour au jardin, sans obligation de subir trois collisions.
+- Attribution et record annulés en mémoire si l'enregistrement échoue ; résultat gelé conservé pour réessayer une seule fois sans double gain. Test de la vraie boucle et du vrai arrêt : pause, reprise unique, porte, arrêt court, ancien record supérieur, échec de sauvegarde et reprise réussis. Aucun fichier joueur modifié, publication et validation visuelle restantes.
+
+## Avancement Trello — 15 décembre 2026, local
+
+- Tableau complet lu : 86 cartes ouvertes, 9 listes. Inventaire et limites dans docs/AUDIT_TRELLO_2026-12-15.md ; aucune carte déplacée ni sous-tâche cochée automatiquement.
+- Difficulté des combats : estimation selon PV, action unique par tour, techniques débloquées, repas, soins, protections et critiques, avec prudence pour pouvoirs/renforts. Remplace la seule comparaison de puissance et le mot « Faisable ». Tests de non-mutation et de sensibilité réussis.
+- Équilibrage mesuré sans modifier les règles : 252 scénarios, 5 040 vrais combats tactiques hors navigateur, niveaux 1/20/40/60/80/100, équipes mixte et Azazel, 20 graines fixes ; zéro dépassement de 250 tours, zéro scénario Avantage estimé perdant la majorité. Rapports reproductibles dans docs/validation/combat-balance.md/.json. Stratégies humaines et équilibrage final toujours à valider.
+- Records : distance maximale d'agilité, victoires de boss sans K.O. à partir de cette version, meilleur score du niveau Memory le plus avancé déjà enregistré. Pas de récompense supplémentaire ni d'historique inventé. Test du vrai résultat : échec d'enregistrement annulé, reprise unique.
+- Accessibilité : focus visible commun et clavier dans les succès (focus initial, Tab, Maj+Tab, Échap, retour au bouton). SEO : canonical, présentation HTML, alternative Open Graph, noindex Dashboard (pas une authentification).
+- Performance : durée totale et de chaque tentative dans LapinousStartupDiagnostics, sans télémétrie ni requête supplémentaire. Mesure téléphone/réseau lent et contrôle d'indexation après publication restent ouverts.
+- Sécurité : brouillons de statistiques lapins/boss/mobs ignorés sur le site public, conservés sans effacement pour localhost. Noms des affinités échappés à l'affichage. Tests des anciens fichiers, champs inconnus, copies et progression réussis. Une autorité serveur reste nécessaire pour garantir l'origine des gains.
+- Huit cartes Trello documentées avec leurs correspondances de fichiers, historique conservé. Non publié ; validation visuelle humaine restante. Les médias déjà déplacés par le relais et les fichiers d'état locaux ne font pas partie de cette intervention.
+
+## Lots de carottes — 15 décembre 2026, local
+
+- Onglet Carottes : quatre offres configurables dans lapinous-shop.json (250 / 1,99 €, 700 / 4,99 €, 1 500 / 9,99 €, 3 200 / 19,99 €), prix en centimes et comparaison par 100 carottes. Cartes sur quatre ou deux colonnes selon la largeur.
+- Aperçu explicitement indisponible : aucun paiement ni crédit local. Visibilité admin existante conservée tant que le prestataire, l'authentification et le portefeuille serveur ne sont pas raccordés. Aucun secret client.
+- Tests du rendu, des prix, des noms échappés et des boutons inactifs réussis ; huit tests du moteur serveur des paiements réussis (montant figé, confirmation unique, reprise et refus des paiements non conformes). Publication et activation commerciale restantes.
+
 ## Répartition des écrans de combat — 9 décembre 2026, local
 
 - Sélection des boss sous les informations du haut, cartes élargies à 270 px minimum sur grand écran, panneau défilant dans l'espace disponible.

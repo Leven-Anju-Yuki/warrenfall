@@ -5,6 +5,7 @@ const end=source.indexOf('        function suspendPageAudio',start);
 const tracks=[];let events=[];
 const context={window:{},Date,ensureNewSystems(){},currentActiveEvents:()=>events,AUDIO_FILES:{ambience:'base.mp3',noel:'event.mp3',nouvel_an_chinois:[]},game:{audio:{muted:false,ambience:true}},ambienceKey:'',ambienceCleanups:[],ambienceAudios:[],seasonSoundUntil:0,getCachedAudio:src=>({cloneNode(){const audio={src,paused:true,volume:1,play(){this.paused=false;return Promise.resolve();},pause(){this.paused=true;}};tracks.push(audio);return audio;}})};
 Object.assign(context,{document:{hidden:false},audioPageInactive:false,playPageAudio:audio=>audio.play()});
+context.createCrossfadeAmbience=(src,options)=>{assert.equal(options.volume,.12);assert.equal(options.trimEndSeconds,0);const audio=context.getCachedAudio(src).cloneNode();audio.play();return [audio];};
 vm.runInNewContext(source.slice(start,end),context);
 context.updateAmbience();assert.equal(tracks[0].paused,false);
 events=['noel'];context.updateAmbience();assert.equal(tracks[0].paused,true);assert.equal(tracks[1].src,'event.mp3');assert.equal(tracks[1].paused,false);

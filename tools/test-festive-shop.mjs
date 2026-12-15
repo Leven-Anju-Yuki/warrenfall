@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const window={};
+vm.runInNewContext(fs.readFileSync('assets/js/festive-shop.js','utf8'),{window});
+const {transact}=window.LapinousFestive;
+const game={carrots:200,inventory:{old:3},future:{keep:true}};
+let saves=0;
+const save=()=>{saves++;return true;};
+transact(game,'noel-tree','buy',true,save);
+assert.equal(game.carrots,120);
+assert.ok(game.festiveDecor.owned.includes('noel-tree'));
+assert.ok(game.festiveDecor.placed.includes('noel-tree'));
+assert.throws(()=>transact(game,'noel-tree','buy',true,save));
+assert.equal(saves,1);
+transact(game,'noel-tree','remove',false,save);
+assert.equal(game.festiveDecor.placed.length,0);
+transact(game,'noel-tree','place',false,save);
+assert.equal(game.carrots,120);
+assert.equal(transact(game,'noel-tree','place',false,save),false);
+const before=JSON.stringify(game);
+for(const failure of [()=>false,()=>{throw Error('Storage full');}]){
+ assert.throws(()=>transact(game,'noel-garland','buy',true,failure));
+ assert.equal(JSON.stringify(game),before);
+}
+assert.throws(()=>transact(game,'noel-gifts','buy',false,save));
+assert.throws(()=>transact(game,'__proto__','buy',true,save));
+assert.throws(()=>transact(game,'noel-gifts','place',true,save));
+assert.throws(()=>transact({carrots:0},'noel-tree','buy',true,save));
+const legacy={carrots:80};assert.throws(()=>transact(legacy,'noel-tree','buy',true,()=>false));
+assert.equal(JSON.stringify(legacy),'{"carrots":80}');
+assert.equal(JSON.stringify(game),before);
+console.log('Festive shop: single debit, placement off season, insufficient funds, unknown ID, rollback and old save preserved OK');

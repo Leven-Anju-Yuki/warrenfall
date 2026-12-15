@@ -57,9 +57,11 @@ const EGG_RATES_KEY = "lapinous_egg_rates";
 const LOCAL_CATALOG_EDITING = ['localhost','127.0.0.1','::1','[::1]'].includes(location.hostname.toLowerCase());
 
 function loadCustomSpecies() {
+    if(!LOCAL_CATALOG_EDITING)return {};
     try { return JSON.parse(localStorage.getItem(CUSTOM_SPECIES_KEY) || "{}"); } catch (e) { return {}; }
 }
 function loadCustomBosses() {
+    if(!LOCAL_CATALOG_EDITING)return {};
     try { return JSON.parse(localStorage.getItem(CUSTOM_BOSSES_KEY) || "{}"); } catch (e) { return {}; }
 }
 function loadEggRates() {
@@ -140,7 +142,7 @@ function getSpecies() {
 }
 function getBosses() { return { ...BASE_BOSSES, ...JSON_BOSSES, ...loadCustomBosses() }; }
 function getOpponents() {
-    let custom={};try{custom=JSON.parse(localStorage.getItem('lapinous_custom_opponents')||'{}');}catch{}
+    let custom={};try{if(LOCAL_CATALOG_EDITING)custom=JSON.parse(localStorage.getItem('lapinous_custom_opponents')||'{}');}catch{}
     const opponents={...getBosses(),...JSON_OPPONENTS,...custom};
     for(const id of ['debut_radis','debut_navet','debut_petit_pois'])if(opponents[id]){
         opponents[id]={...opponents[id]};

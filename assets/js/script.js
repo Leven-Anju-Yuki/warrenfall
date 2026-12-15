@@ -343,6 +343,7 @@ document.addEventListener("DOMContentLoaded", () => {
             feed: "./assets/audio/action/manger.mp3",
             sleep: "./assets/audio/action/dormir.mp3",
             clean: "./assets/audio/action/doucher.mp3",
+            brush: "./assets/audio/action/brosser.mp3",
             defeat: [
                 "./assets/audio/combat/game-over-sond.mp3",
                 "./assets/audio/combat/game-over-mot.mp3",
@@ -354,14 +355,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 "./assets/audio/evenements/halloween/piano_angoissant.mp3",
                 "./assets/audio/evenements/halloween/rire_de_sorciere.mp3",
             ],
-            noel: "./assets/audio/evenements/noel/jingle-bells.mp3",
+            noel: "./assets/audio/evenements/noel/jingle-bells-doux.mp3",
             paques: "./assets/audio/evenements/paques/ambience.mp3",
             // Nouvel An chinois : Tunetank joue seule en boucle.
             nouvel_an_chinois: ["./assets/audio/evenements/nouvel_an_chinois/ambience.mp3"],
             hohoho: "./assets/audio/evenements/noel/ho-ho-ho-merry-christmas.mp3",
             monsterCombat: "./assets/audio/combat/cris_monstre_deb_combat.mp3",
         };
-        const SFX_VOLUMES = { monsterCombat: 0.25, victory: 0.25 };
+        const SFX_VOLUMES = { monsterCombat: 0.25, victory: 0.25, brush: 0.3 };
         // Les clones audio ne sont pas dans le DOM : garder leur référence pour
         // pouvoir aussi arrêter les effets quand le téléphone masque le jeu.
         const playingPageAudio = new Set();
@@ -410,7 +411,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 // sans attendre qu'il se termine, tout en gardant le fichier déjà préchargé.
                 const a = getCachedAudio(f).cloneNode();
                 a.volume = SFX_VOLUMES[name] ?? 0.55;
-                if (["feed", "sleep", "clean"].includes(name)) {
+                if (["feed", "sleep", "clean", "brush"].includes(name)) {
                     if (activeCareAudio) {
                         activeCareAudio.pause();
                         activeCareAudio.currentTime = 0;
@@ -431,10 +432,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 playPageAudio(a).catch(() => {});
             });
         }
-        function createCrossfadeAmbience(src) {
-            const volume = 0.22;
-            const trimEndSeconds = 5;
-            const fadeSeconds = 1.5;
+        function createCrossfadeAmbience(src, settings = {}) {
+            const volume = settings.volume ?? 0.22;
+            const trimEndSeconds = settings.trimEndSeconds ?? 5;
+            const fadeSeconds = settings.fadeSeconds ?? 1.5;
             const tracks = [getCachedAudio(src).cloneNode(), getCachedAudio(src).cloneNode()];
             let active = tracks[0],
                 fading = false,
@@ -442,6 +443,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 fadeTimer = null;
             tracks.forEach((track) => {
                 track.loop = true;
+                track.preload = 'auto';
                 track.volume = track === active ? volume : 0;
                 track.addEventListener("timeupdate", () => {
                     if (
@@ -524,6 +526,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ambienceKey = key;
             if (!enabled) return;
             ambienceAudios = files.filter(Boolean).flatMap((src) => {
+                if(src===AUDIO_FILES.noel)return createCrossfadeAmbience(src,{volume:.12,trimEndSeconds:0,fadeSeconds:1.2});
                 if (AUDIO_FILES.nouvel_an_chinois.includes(src))
                     return createCrossfadeAmbience(src);
                 const audio = getCachedAudio(src).cloneNode();
@@ -2609,7 +2612,7 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             jardin: {
                 label: "🌿 Jardin",
-                image: () => `./assets/img/Zone_jardin/entrainement.gif`,
+                image: () => `./assets/img/Zone_jardin/entrainement.png`,
                 content: () => {
                     const icon = progress().improvements.jardin
                         ? "./assets/img/Zone_jardin/agilite.png"
@@ -2661,12 +2664,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 const activeSpot = document.getElementById("salonActiveRabbitSpot");
                 (activeSpot || gameArea).appendChild(rabbitImage);
             } else {
-                gameArea.appendChild(rabbitImage);
+                if(zone==='jardin'){
+                    const stand=document.createElement('div');stand.className='garden-training-stand';stand.append(rabbitImage);gameArea.append(stand);
+                }else gameArea.appendChild(rabbitImage);
             }
             sceneLabel.textContent = zones[zone].label;
             document
                 .querySelectorAll(".room-tab")
                 .forEach((btn) => btn.classList.toggle("active", btn.dataset.zone === zone));
+            window.LapinousFestive?.renderScene(zone);
         }
         function refreshCurrentZone() {
             window.LapinousWallet?.render(game);
@@ -2687,9 +2693,25 @@ document.addEventListener("DOMContentLoaded", () => {
             overlay.innerHTML = `<div class="records-card"><button class="records-close" aria-label="Fermer">×</button><h2>🏆 Succès et records</h2><div class="records-grid"><div><strong>${owned}</strong><span>Lapins collectionnés</span></div><div><strong>${game.records.eggsOpened}</strong><span>Œufs ouverts</span></div><div><strong>${game.records.eggsBought}</strong><span>Œufs achetés</span></div><div><strong>${game.records.bossesDefeated}</strong><span>Boss vaincus</span></div><div><strong>${game.records.agilityPlayed}</strong><span>Parties d’agilité</span></div><div><strong>${game.records.puzzlesCompleted}</strong><span>Jeux/puzzles terminés</span></div><div><strong>${maxLevel}</strong><span>Meilleur niveau</span></div><div><strong>${game.carrots}</strong><span>Carottes actuelles</span></div></div></div>`;
             document.body.appendChild(overlay);
             attachAchievementPanel(overlay);
+            const highlights=window.LapinousAchievements.highlights(game);
+            for(const [value,label] of [[`${highlights.distance} m`,'Meilleure distance d’agilité enregistrée'],[highlights.cleanWins,'Victoires de boss sans K.O. enregistrées'],[highlights.memory?`${highlights.memory.moves} coups`:'À découvrir',highlights.memory?`Memory · record du niveau ${highlights.memory.level+1}`:'Record Memory']]){
+                const item=document.createElement('div'),number=document.createElement('strong'),caption=document.createElement('span');
+                number.textContent=value;caption.textContent=label;item.append(number,caption);overlay.querySelector('.records-grid').append(item);
+            }
+            const returnFocus=document.activeElement;
+            const closeRecords=()=>{overlay.remove();if(returnFocus?.isConnected)returnFocus.focus();};
+            overlay.addEventListener('keydown',event=>{
+                if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeRecords();return;}
+                if(event.key!=='Tab')return;
+                const controls=[...overlay.querySelectorAll('button:not(:disabled),a[href],input,select,[tabindex="0"]')].filter(el=>el.getClientRects().length);
+                const first=controls[0],last=controls.at(-1);if(!first)return;
+                if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+                else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+            });
+            overlay.querySelector('.records-close').focus();
             overlay.onclick = (e) => {
                 if (e.target === overlay || e.target.classList.contains("records-close"))
-                    overlay.remove();
+                    closeRecords();
             };
         };
         function renderRecordsButton() {
@@ -2808,7 +2830,9 @@ document.addEventListener("DOMContentLoaded", () => {
         window.cleanRabbit = function (brushingOnly=false) {
             if(explorationUnavailable())return;
             animateZoneRabbit("sdb");
-            playSfx("clean");
+            // Avant la douche, le soin utilise la brosse ; l'ancien raccourci
+            // de brossage conserve également son bruit propre.
+            playSfx(brushingOnly || roomStage("sdb") === 0 ? "brush" : "clean");
             if (progress().cleanliness >= 100) {
                 showToast("Le lapin est déjà tout propre !");
             } else {
@@ -3188,8 +3212,9 @@ document.addEventListener("DOMContentLoaded", () => {
         let agilityRun = null;
 
         window.startAgility = function () {
+            if(agilityRun?.pendingFinish){showToast('Enregistre le résultat en attente avant de rejouer.','warn');return;}
+            if(agilityRun?.running)return;
             if(explorationUnavailable())return;
-            animateZoneRabbit("jardin");
             if (!window.LapinousVisibility.allowed("agility")) return;
             if (progress().food <= 5 || progress().energy <= 5 || progress().cleanliness <= 5) {
                 showToast("Votre lapin n'est pas en état de jouer maintenant !", "warn");
@@ -3202,31 +3227,41 @@ document.addEventListener("DOMContentLoaded", () => {
                 lastAt: performance.now(),
                 y: 0,
                 vy: 0,
+                jumpsUsed: 0,
                 obstacles: [],
+                carrots: [],
+                collected: 0,
+                nextCarrot: 20,
                 spawnIn: 850,
                 distance: 0,
                 hits: 0,
                 maxHits: 3,
+                nextGate: 100,
+                atGate: false,
                 speed: Math.max(0.24, 0.34 - (trait.agilityBonus || 0) / 1000),
                 running: true,
             };
             gameArea.innerHTML = `
               <div class="agility-runner-wrap">
                 <div class="agility-runner-head">
-                  <strong>🐇 Parcours d'agilité</strong>
+                  <strong>🐇 Les sentiers du terrier</strong>
                   <span>Distance : <b id="agilityDistance">0</b> m</span>
                   <span>Erreurs : <b id="agilityHits">0</b>/3</span>
+                  <span>Record : <b>${window.LapinousAchievements.highlights(game).distance}</b> m</span>
+                  <span class="agility-harvest" role="status" aria-live="polite">🥕 Récolte : <b id="agilityCarrots">0</b></span>
                 </div>
                 <div class="agility-runner" id="agilityRunner" tabindex="0" aria-label="Parcours d'agilité">
                   <div class="agility-ground"></div>
-                  <div class="agility-runner-rabbit" id="agilityRabbit"><img src="./assets/img/Zone_jardin/Lapin_blanc_course.gif" alt="Ton lapin court"></div>
-                  <div class="agility-start-hint" id="agilityHint">ESPACE, ↑ ou clique pour sauter</div>
+                  <div class="agility-runner-rabbit" id="agilityRabbit"><img src="./assets/img/Zone_jardin/entrainement.png" alt="Ton lapin sur le parcours"></div>
+                  <div class="agility-start-hint" id="agilityHint">${window.matchMedia?.('(pointer: coarse)').matches?'Touche deux fois pour un double saut':'Espace, ↑ ou clic · Deux appuis pour un double saut'}</div>
+                  <div class="agility-jump-meter" id="agilityJumpMeter" aria-label="Deux sauts disponibles">🐾 🐾</div>
+                  <div class="agility-next-gate" id="agilityNextGate">🚪 Prochaine porte : 100 m</div>
                 </div>
                 <div class="agility-runner-controls">
-                  <button class="action-btn" id="agilityJumpBtn" onclick="agilityJump()">⬆ Sauter</button>
-                  <button class="ghost-btn" onclick="stopAgility(false)">Arrêter</button>
+                  <button class="action-btn" id="agilityJumpBtn" onclick="agilityJump()">⬆ Sauter · deuxième appui en l’air</button>
+                  <button class="ghost-btn" onclick="stopAgility(false)">🚪 Terminer et garder mes gains</button>
                 </div>
-                <small>Le parcours accélère progressivement. Trois collisions mettent fin à la partie.</small>
+                <small>Ramasse les carottes sur le sentier et en sautant. Une porte tous les 100 m pour rentrer ou continuer. Distance, récolte et record sont enregistrés à la fin, même après trois collisions.</small>
               </div>`;
             const runner = document.getElementById("agilityRunner");
             runner.style.backgroundImage=`url("${window.LapinousImages?.url("assets/img/fond/jardin.png")||"./assets/img/fond/jardin.png"}")`;
@@ -3240,6 +3275,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         function agilityKeyHandler(e) {
             if (!agilityRun?.running) return;
+            if (agilityRun.atGate) return;
+            if(e.repeat||e.target?.closest?.('button,input,textarea,select'))return;
             if (e.code === "Space" || e.code === "ArrowUp") {
                 e.preventDefault();
                 agilityJump();
@@ -3247,14 +3284,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         window.agilityJump = function () {
-            if (!agilityRun?.running) return;
-            if (agilityRun.y <= 1) agilityRun.vy = 0.68;
+            if (!agilityRun?.running || agilityRun.atGate) return;
+            if(agilityRun.y<=1&&agilityRun.vy<=0)agilityRun.jumpsUsed=0;
+            if((agilityRun.jumpsUsed||0)>=2)return;
+            agilityRun.jumpsUsed=(agilityRun.jumpsUsed||0)+1;
+            agilityRun.vy=agilityRun.jumpsUsed===1?.68:.60;
+            const meter=document.getElementById('agilityJumpMeter');
+            if(meter){meter.textContent=agilityRun.jumpsUsed===1?'🐾 ◌':'◌ ◌';meter.setAttribute('aria-label',agilityRun.jumpsUsed===1?'Un saut disponible':'Sauts utilisés, attends le sol');}
             const hint = document.getElementById("agilityHint");
             if (hint) hint.remove();
         };
 
         function agilityLoop(now) {
-            if (!agilityRun?.running) return;
+            if (!agilityRun?.running || agilityRun.atGate) return;
             const dt = Math.min(34, now - agilityRun.lastAt);
             agilityRun.lastAt = now;
             agilityRun.distance +=
@@ -3265,6 +3307,9 @@ document.addEventListener("DOMContentLoaded", () => {
             if (agilityRun.y < 0) {
                 agilityRun.y = 0;
                 agilityRun.vy = 0;
+                agilityRun.jumpsUsed=0;
+                const meter=document.getElementById('agilityJumpMeter');
+                if(meter){meter.textContent='🐾 🐾';meter.setAttribute('aria-label','Deux sauts disponibles');}
             }
             const rabbit = document.getElementById("agilityRabbit");
             if (rabbit)
@@ -3300,28 +3345,69 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (o.x < -8) o.el?.remove();
             }
             agilityRun.obstacles = agilityRun.obstacles.filter((o) => o.x >= -8);
+            // Une occasion toutes les 25 m ; les carottes manquées ne sont pas créditées.
+            agilityRun.carrots ||= [];
+            if(agilityRun.distance>=(agilityRun.nextCarrot??20)){
+                const runner=document.getElementById('agilityRunner'),el=document.createElement('span');
+                el.className='agility-pickup';el.textContent='🥕';el.setAttribute('aria-label','Carotte à ramasser');
+                const height=Math.min(Math.max(0,runner.clientHeight-(rabbit?.clientHeight||70)-65),((agilityRun.nextCarrot??20)%3)*45);
+                el.style.bottom=(42+height)+'px';runner.append(el);
+                agilityRun.carrots.push({x:100,collected:false,el});agilityRun.nextCarrot=(agilityRun.nextCarrot??20)+25;
+            }
+            for(const carrot of agilityRun.carrots){
+                carrot.x-=dt*agilityRun.speed*.095;carrot.el.style.left=carrot.x+'%';
+                const actor=rabbit?.getBoundingClientRect(),box=carrot.el.getBoundingClientRect?.();
+                if(!carrot.collected&&actor&&box&&actor.right>box.left&&actor.left<box.right&&actor.bottom>box.top&&actor.top<box.bottom){
+                    carrot.collected=true;carrot.el.remove();agilityRun.collected=(agilityRun.collected||0)+1;
+                    const count=document.getElementById('agilityCarrots');if(count)count.textContent=agilityRun.collected;
+                    playSfx('click');
+                }
+                if(carrot.x<-8)carrot.el.remove();
+            }
+            agilityRun.carrots=agilityRun.carrots.filter(carrot=>!carrot.collected&&carrot.x>=-8);
             const d = document.getElementById("agilityDistance");
             if (d) d.textContent = Math.floor(agilityRun.distance);
+            if(agilityRun.distance>=agilityRun.nextGate){
+                agilityRun.atGate=true;
+                const gate=document.createElement('section');gate.className='agility-exit';gate.id='agilityExit';
+                gate.setAttribute('role','dialog');gate.setAttribute('aria-modal','true');gate.setAttribute('aria-label','Porte de sortie du parcours');
+                gate.innerHTML=`<span aria-hidden="true">🚪</span><strong>La porte du terrier · ${Math.floor(agilityRun.distance)} m</strong><p>🥕 ${agilityRun.collected||0} carotte(s) ramassée(s). Rentre avec ta distance et tes récompenses, ou poursuis jusqu’à la prochaine porte.</p><div><button type="button" onclick="stopAgility(true,'gate')">Rentrer au terrier</button><button type="button" onclick="continueAgility()">Continuer le parcours</button></div>`;
+                document.getElementById('agilityRunner').append(gate);gate.querySelector('button').focus();
+                return; // Aucun temps, obstacle ou dégât pendant le choix.
+            }
             agilityRAF = requestAnimationFrame(agilityLoop);
         }
 
-        window.stopAgility = function (finished = false) {
-            if (!agilityRun?.running) {
-                refreshCurrentZone();
-                return;
-            }
+        window.continueAgility=function(){
+            if(!agilityRun?.running||!agilityRun.atGate)return;
+            agilityRun.nextGate+=100;agilityRun.atGate=false;agilityRun.lastAt=performance.now();
+            const next=document.getElementById('agilityNextGate');if(next)next.textContent='🚪 Prochaine porte : '+agilityRun.nextGate+' m';
+            document.getElementById('agilityExit')?.remove();document.getElementById('agilityRunner')?.focus();
+            agilityRAF=requestAnimationFrame(agilityLoop);
+        };
+        window.leaveAgility=function(){if(!agilityRun)refreshCurrentZone();};
+        window.retryAgilityResult=function(){if(agilityRun?.pendingFinish){const {finished,reason}=agilityRun.pendingFinish;stopAgility(finished,reason);}};
+
+        window.stopAgility = function (finished = false, reason = '') {
+            if(!agilityRun||agilityRun.finishing||(!agilityRun.running&&!agilityRun.pendingFinish))return;
+            const run=agilityRun,before=JSON.stringify(game);run.finishing=true;
             agilityRun.running = false;
             cancelAnimationFrame(agilityRAF);
             window.removeEventListener("keydown", agilityKeyHandler);
+            let friendshipGained=0,meters=Math.floor(run.distance);
+            try{
             ensureNewSystems();
             recordAchievement("agilityPlayed", 1, Math.floor(agilityRun.distance) >= 20 ? 1 : 0);
-            const meters = Math.floor(agilityRun.distance);
+            window.LapinousAchievements.personalRecords(game,{distance:meters});
+            const harvest=run.collected||0;
+            if(!Number.isSafeInteger(harvest)||harvest<0||!Number.isSafeInteger(game.carrots+harvest))throw Error('Récolte hors limites : résultat conservé en attente.');
+            game.carrots+=harvest;
             const reward =
                 Math.max(1, Math.min(10, Math.floor(meters / 18))) +
                 traitGain("friendship", 0) +
                 progress().boosts.friendship;
             const preparedTraining=meters>=20?window.LapinousRemedies.training(progress(),8):{cost:8,experience:1};
-            const friendshipGained=gainFriendship(reward*preparedTraining.experience);
+            friendshipGained=gainFriendship(reward*preparedTraining.experience);
             if(meters>=20)rewardMinigame("agility",Math.floor(meters/100));
             progress().food = Math.max(0, progress().food - 6);
             progress().energy = Math.max(0, progress().energy - preparedTraining.cost);
@@ -3331,13 +3417,19 @@ document.addEventListener("DOMContentLoaded", () => {
             );
             updateStatusBars();
             checkStatus();
-            autoSave();
+            if(autoSave()!==true)throw Error('Le parcours n’a pas pu être enregistré. Ton résultat reste en attente.');
+            }catch(error){
+                game=JSON.parse(before);run.finishing=false;run.pendingFinish={finished,reason};
+                gameArea.innerHTML=`<section class="agility-result"><h2>Résultat conservé · ${meters} m</h2><p>${combatEscape(error.message)}</p><button type="button" onclick="retryAgilityResult()">Réessayer l’enregistrement</button></section>`;
+                return;
+            }
             showToast(
-                `${finished ? "Parcours terminé" : "Entraînement arrêté"} : ${meters} m — +${friendshipGained} 💛 d'amitié réellement gagnée.`,
-                finished ? "warn" : "success",
+                `${reason==='gate'?'Retour au terrier':finished ? "Fin du parcours" : "Entraînement terminé"} : ${meters} m — +${friendshipGained} 💛 d'amitié réellement gagnée.`,
+                finished&&reason!=='gate' ? "warn" : "success",
             );
             agilityRun = null;
-            setTimeout(() => refreshCurrentZone(), 1200);
+            gameArea.innerHTML=`<section class="agility-result"><span aria-hidden="true">${reason==='gate'?'🚪':'🐇'}</span><h2>${reason==='gate'?'Bien rentré au terrier !':'Parcours terminé'}</h2><p><strong>${meters} m</strong> parcourus · ${run.hits} collision(s)</p><p>🥕 <strong>+${run.collected||0} carottes ramassées</strong>, en plus des récompenses habituelles du parcours.</p><p>Record : <strong>${window.LapinousAchievements.highlights(game).distance} m</strong> · +${friendshipGained} 💛 réellement gagnée</p><p>Ta progression est enregistrée.</p><div><button type="button" onclick="startAgility()">Rejouer</button><button type="button" onclick="leaveAgility()">Retour au jardin</button></div></section>`;
+            gameArea.querySelector('.agility-result button')?.focus();
         };
 
         // ---- Aventure / combat contre les boss légumes ----
@@ -3368,19 +3460,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 .sort((a, b) => a[1].difficulty - b[1].difficulty)
                 .map(([key, b]) => {
                     const stats = bossCombatStats(b);
-                    const ratio = stats.power / Math.max(1, power);
-                    const label =
-                        ratio > 1.25
-                            ? "💀 Très dangereux"
-                            : ratio > 0.7
-                              ? "⚠️ Difficile"
-                              : "🙂 Faisable";
+                    const assessment=estimateFight(teamKeys,b,key);
+                    const label=assessment.label;
                     return `<button class="boss-card" onclick="prepareFight('${key}')">
                     <img src="${b.faceImg || b.coteImg}" alt="${combatEscape(b.name)}" onerror="this.onerror=null;this.src='./assets/img/boss/mystery_boss.svg';">
                     <div class="boss-name">${combatEscape(b.name)}</div><small>${b.kind === "vegetable" ? "Petit adversaire : amitié et "+b.rewardCarrots+" carottes, sans butin" : "Boss : défi plus corsé"}</small>
                     <div class="boss-power">⚔️ Puissance ${stats.power}</div>
                     <div class="boss-power">❤️ ${stats.maxHp} PV</div>
-                    <div class="boss-diff">${label}</div>
+                    <div class="boss-diff" title="Estimation selon les PV, techniques débloquées, protections, soins et critiques. Les renforts et tes choix peuvent changer l’issue.">${label}</div>
                 </button>`;
                 })
                 .join("");
@@ -3865,11 +3952,19 @@ document.addEventListener("DOMContentLoaded", () => {
             const share = (teamPower / (teamPower + bossPower)) * 100;
             return `<div class="fight-power-comparison"><div class="fight-power-values"><span>🐰 Équipe <b>${teamPower}</b></span><strong>Puissance totale</strong><span>🥕 ${combatEscape(boss.name)} <b>${bossPower}</b></span></div><div class="fight-power-meter" role="img" aria-label="Puissance de l’équipe ${teamPower}, puissance du boss ${bossPower}"><i style="width:${share}%"></i></div><small>Somme de la puissance des lapins sélectionnés. Les PV, techniques et protections comptent aussi dans le combat.</small></div>`;
         }
+        function estimateFight(keys,boss,key){
+            const team=keys.map(k=>{
+                const r=rabbitCombatStats(k,keys);
+                const skills=Array.from({length:raritySkillCount(r.sp.rarity)},(_,i)=>i).filter(i=>isTechniqueUnlocked(r,i)).map(i=>({...techniqueFor(r,i),level:r.pr.attackLevels[i]||0,bonus:(r.pr.attackLevels[i]||0)*3}));
+                return {...r,skills,critical:criticalConfig(r.sp),mode:powerMode(r.sp),resistance:mealBonus(k,'resistance'),blocksBossCall:r.sp.blocksBossCall};
+            });
+            return window.LapinousCombatEstimate.estimate(team,{...bossCombatStats(boss),critical:criticalConfig(boss),ability:!!window.LapinousBossAbilities.get(boss,key),canCall:boss.kind!=='vegetable'});
+        }
         function fightAffinityHtml() {
             const species = getSpecies();
             const { pairs, bonuses } = window.LapinousTeamRules.affinity(selectedFightTeam, species);
-            const pairText = pairs.map(p => `${p.value > 0 ? '💛' : '⚡'} ${species[p.a].name} et ${species[p.b].name} : ${p.value > 0 ? '+' : ''}${p.value} % chacun`).join(' · ');
-            const totals = selectedFightTeam.map(key => `${species[key]?.name} : ${bonuses[key] > 0 ? '+' : ''}${bonuses[key] || 0} %`).join(' · ');
+            const pairText = pairs.map(p => `${p.value > 0 ? '💛' : '⚡'} ${combatEscape(species[p.a].name)} et ${combatEscape(species[p.b].name)} : ${p.value > 0 ? '+' : ''}${p.value} % chacun`).join(' · ');
+            const totals = selectedFightTeam.map(key => `${combatEscape(species[key]?.name)} : ${bonuses[key] > 0 ? '+' : ''}${bonuses[key] || 0} %`).join(' · ');
             return `<aside class="fight-affinities" aria-live="polite"><strong>Les liens de ton équipe</strong><p>${pairText || 'Pas de lien particulier dans cette équipe.'}</p><small>${totals}. Effet sur la puissance seulement, limité à ±10 % par lapin. Les niveaux et l’amitié restent inchangés.</small></aside>`;
         }
         // Échapper uniquement à la frontière HTML : les noms d'origine restent
@@ -4237,6 +4332,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (rewards.loot) awardBattleLoot(f.boss);
                 if (rewards.bossAchievement) recordAchievement("bossesDefeated");
                 const friendshipRewards=[];
+                if(rewards.bossAchievement&&f.team.every(r=>r.hp>0))window.LapinousAchievements.personalRecords(game,{cleanVictory:true});
                 f.team.forEach((x) => {
                     const old = game.species;
                     game.species = x.key;
@@ -4779,10 +4875,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
                     osc.type = eventName === "halloween" ? "triangle" : "sine";
-                    osc.frequency.value = freq;
+                    osc.frequency.value = eventName==='noel'?freq*.8:freq;
                     gain.gain.setValueAtTime(0.0001, now + offset);
                     gain.gain.exponentialRampToValueAtTime(
-                        i === 0 ? 0.09 : 0.065,
+                        (i === 0 ? 0.09 : 0.065)*(eventName==='noel'?.55:1),
                         now + offset + 0.025,
                     );
                     gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.2);
@@ -5364,6 +5460,10 @@ document.addEventListener("DOMContentLoaded", () => {
             startSound:(kind,valid)=>window.LapinousActionAudio?.start(kind,valid),
             toast: showToast,
         });
+        window.LapinousFestive?.init({game:()=>game,save:autoSave,events:currentActiveEvents,zone:()=>currentZone,
+            allowed:()=>window.LapinousVisibility.allowed('shop'),
+            inCombat:()=>Boolean(tacticalFight)||body.classList.contains('battle-scene'),
+            refresh:()=>{updateStatusBars();refreshCurrentZone();}});
         document.addEventListener(
             "click",
             () => {

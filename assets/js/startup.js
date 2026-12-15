@@ -18,6 +18,9 @@
     const openingCount = sources.length + decorations.length + (reducedMotion ? 0 : 1);
     let total = openingCount;
     let sceneStage = false;
+    const loadingTimings=[];
+    const clock=()=>performance.now?.()??Date.now();
+    const loadingStarted=clock();
     const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
     const update = value => {
         value=Math.max(Number(progress.value)||0,value);
@@ -26,6 +29,7 @@
     };
     function load(source) {
         return new Promise(resolve => {
+            const started=clock();
             const image = new Image();
             let settled = false;
             const finish = ok => {
@@ -33,6 +37,7 @@
                 settled = true;
                 clearTimeout(timer);
                 if (!ok) failures++;
+                loadingTimings.push({source,ok,durationMs:Math.round(clock()-started)});
                 completed++;
                 update(Math.min(95,sceneStage ? 40 + Math.round((completed - openingCount) / Math.max(1, total - openingCount) * 55) : Math.round(completed / total * 40)));
                 resolve(ok);
@@ -91,7 +96,7 @@
         // Seuls les visuels de l'écran courant justifient une attente explicite.
         // Une pose d'atelier ou une image d'une autre pièce ne doit pas bloquer le jeu.
         const essential=new Set([...images.map(img=>img.currentSrc||img.src),...backgrounds,...portraits].map(source=>window.LapinousImages?.url(source)||source));
-        const diagnostics={failed:[],optionalFailed:[],continuedWithout:[]};
+        const diagnostics={failed:[],optionalFailed:[],continuedWithout:[],timings:loadingTimings};
         window.LapinousStartupDiagnostics=diagnostics;
         function resourceName(source){
             const local=Object.entries(manifest||{}).find(([,url])=>url===source)?.[0]||source;
@@ -136,6 +141,8 @@
         if(!pending.length)diagnostics.failed=[];
         if(document.fonts?.ready)await document.fonts.ready;
         update(100);
+        diagnostics.durationMs=Math.round(clock()-loadingStarted);
+        diagnostics.loadAttempts=loadingTimings.length;
         status.textContent = diagnostics.optionalFailed.length||diagnostics.continuedWithout.length
             ? 'Le terrier est prêt ; certains visuels restent indisponibles.'
             : 'Toutes les ressources nécessaires sont prêtes !';
