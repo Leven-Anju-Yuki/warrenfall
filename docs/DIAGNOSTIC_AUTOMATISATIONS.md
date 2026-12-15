@@ -1,5 +1,17 @@
 # Diagnostic des automatisations Warrenfall
 
+## Reprise autorisée du 14 décembre 2026
+
+- L'exécution du 10 décembre `48502097491` attend encore 600 secondes le même verrou Windows historique. L'état relu le 14 décembre confirme ce propriétaire, sans date de bail permettant une reprise automatique sûre.
+- Après autorisation humaine, contrôle des processus et tâches Windows : tâche images prête, ancien bilan indépendant désactivé ; aucune tâche modifiée. Les neuf tests de récupération passent.
+- Reprise avec `state_admin.py recover-windows`, propriétaire et révision exacts, verrou noyau local et écriture CAS. Copie datée privée : `.cloudinary-local/recovery/20261214T143732Z-before.json`. Révision avant : `20f75d02f535e144c116940add7edc46950c1434` ; après : `c752bf99d5e56d38206389d344decd3f3c0b73e3`.
+- Comparaison intégrale après lecture distante : seules la libération du verrou et l'entrée d'audit changent. Quarantaines, attestations, opérations, notifications et points de reprise inchangés.
+- Workflow public actif, indicateurs `WARRENFALL_HYBRID_ENABLED` et `WARRENFALL_HYBRID_APPLY_VALIDATED` à `true`. Rattrapage `workflow_dispatch`, mode `appliquer` : https://github.com/Leven-Anju-Yuki/warrenfall/actions/runs/49311459703 . Tests et job daily terminés avec succès, cycle confirmé avec zéro erreur, verrou final nul. Le secours n'a pas réexpédié les rapports.
+- Vérification directe des messages Discord par lecture des webhooks, pas seulement des reçus internes : bilan à 15:43:59 Paris (`1582045498221789184`, `bilan.md`, 1 101 265 octets), Cloudinary à 15:44:10 (`1582045542337478677`, `images.md`, 553 888 octets), Trello à 15:44:19 (`1582045580425695284`, `trello.md`, 573 848 octets). Résumés lisibles présents, pièces jointes confirmées, aucun renvoi de test.
+- État durable après traitement : révision `9c3ac173de11cbb19386b4f54008e2070f5d450c`, cycle `catchup:49311459703`, les trois canaux `sent`, résumés complets. Cloudinary : 360 ressources contrôlées. Preuves privées : `.cloudinary-local/recovery/catchup-proof.json` et `catchup-daily.log`.
+- La réussite manuelle valide la chaîne réelle, pas la ponctualité du cron : le prochain cycle automatique et le prochain relais Windows doivent encore confirmer leur fonctionnement. Le dernier transfert Windows enregistré reste le 1er décembre ; aucun transfert local fictif n'est annoncé par ce rattrapage distant.
+- Le jeton d'état a accès au contenu privé mais reçoit HTTP 403 pour l'historique Actions privé. Les contrôles et le lancement publics utilisent la connexion Git existante sans exporter ses identifiants.
+
 ## Incident vérifié le 8 décembre 2026
 
 Les journaux complets des runs `46915965189` et `48001972640` montrent le même arrêt :
