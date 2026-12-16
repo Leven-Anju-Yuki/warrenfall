@@ -1,5 +1,22 @@
 /* Le tiroir des œufs est le conteneur du nom : déplacer le conteneur, pas
    seulement .brand, dont les anciennes règles téléphone sont plus spécifiques. */
+/* Les commandes du soin sont centrées sur l'écran, même lorsque le lapin
+   est placé à gauche. Limiter le fond à la largeur des boutons. */
+body.game-running.sdb:not(.battle-scene) #gameArea>.action-row,
+body.game-running.cuisine:not(.battle-scene) #gameArea>.kitchen-scene-actions,
+html.phone-ui body.game-running.sdb:not(.battle-scene) #gameArea>.action-row,
+html.phone-ui body.game-running.cuisine:not(.battle-scene) #gameArea>.kitchen-scene-actions{
+    position:fixed!important;left:50%!important;right:auto!important;bottom:110px!important;
+    width:max-content!important;max-width:calc(100vw - 24px)!important;
+    transform:translateX(-50%)!important;translate:none!important;margin:0!important;
+    display:flex!important;justify-content:center!important;align-items:center!important;
+    flex-wrap:wrap!important;gap:8px!important;padding:8px!important;box-sizing:border-box;
+}
+html.phone-ui body.game-running.cuisine:not(.battle-scene) #gameArea>.kitchen-scene-actions>.action-btn{flex:0 1 auto!important;min-width:100px!important}
+@media(orientation:landscape) and (max-height:550px){
+    html.phone-ui body.game-running.sdb:not(.battle-scene) #gameArea>.action-row,
+    html.phone-ui body.game-running.cuisine:not(.battle-scene) #gameArea>.kitchen-scene-actions{bottom:62px!important}
+}
 html.phone-ui body.game-running #playerEggDock,body.game-running #playerEggDock{
     position:fixed!important;top:auto!important;left:max(12px,env(safe-area-inset-left))!important;
     bottom:calc(84px + env(safe-area-inset-bottom))!important;right:auto!important;

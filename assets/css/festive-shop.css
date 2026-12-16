@@ -5,5 +5,10 @@
 body:not(.game-running) #festiveShopButton{display:none!important}
 #festiveDecorCorner{position:fixed;left:2%;bottom:115px;width:clamp(170px,23vw,370px);height:clamp(180px,40dvh,350px);pointer-events:none;z-index:4}
 #festiveDecorCorner[hidden],#festiveShopButton[hidden]{display:none!important}.festive-placed{position:absolute;object-fit:contain;filter:drop-shadow(0 5px 5px #28190b55)}.festive-placed.tree{left:10%;bottom:0;width:75%;height:100%}.festive-placed.garland{top:0;left:0;width:100%;height:32%}.festive-placed.gifts{left:5%;bottom:0;width:68%;height:35%}
+/* Agrandir depuis le sol conserve le placement des objets et du nom du joueur.
+   La guirlande décore le mur au-dessus du sapin, sans traverser sa cime. */
+#festiveDecorCorner .tree{transform:scale(1.12);transform-origin:center bottom}
+#festiveDecorCorner .gifts{transform:scale(1.15);transform-origin:center bottom}
+#festiveDecorCorner .garland{top:auto;bottom:114%;left:-3%;width:106%;height:27%;object-position:center bottom}
 @media(max-width:600px){.festive-shop{padding:14px}.festive-items{grid-template-columns:1fr}.festive-items article{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px}.festive-items img{grid-row:1/4;height:110px}.festive-shop h2{font-size:19px}}
 @media(orientation:landscape) and (max-height:550px){.festive-shop{max-height:94dvh;padding:12px}.festive-items{gap:9px}.festive-items img{height:100px}.festive-items article{padding:9px}.festive-shop h2{font-size:20px}#festiveDecorCorner{bottom:83px;height:40dvh;width:22vw}#festiveShopButton{left:12px;bottom:120px;font-size:11px;padding:5px 9px}}

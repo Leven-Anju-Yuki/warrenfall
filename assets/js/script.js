@@ -2604,7 +2604,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 image: () => `./assets/img/Zone_SdB/toilette_oreilles.png`,
                 content: () =>
                     progress().improvements.sdb
-                        ? `<div class="action-row"><button class="action-btn upgraded" onclick="cleanRabbit()"><img class="action-icon" src="./assets/img/Zone_SdB/pommeau.png" alt=""><span>Nettoyer</span></button><button class="action-btn" onclick="brushRabbit()"><img class="action-icon" src="./assets/img/Zone_SdB/brosse.png" alt=""><span>Brosser</span></button>${upgradeButtonHtml("sdb", "", "improveCleanRabbit()")}</div>`
+                        ? `<div class="action-row"><button class="action-btn upgraded" onclick="cleanRabbit()"><img class="action-icon" src="./assets/img/Zone_SdB/pommeau.png" alt=""><span>Nettoyer</span></button>${upgradeButtonHtml("sdb", "", "improveCleanRabbit()")}</div>`
                         : `<div class="action-row">
                     <button class="action-btn" onclick="cleanRabbit()"><img class="action-icon" src="./assets/img/Zone_SdB/brosse.png" alt=""><span>Nettoyer</span></button>
                     ${upgradeButtonHtml("sdb", "./assets/img/Zone_SdB/pommeau.png", "improveCleanRabbit()")}
@@ -2836,9 +2836,9 @@ document.addEventListener("DOMContentLoaded", () => {
             if (progress().cleanliness >= 100) {
                 showToast("Le lapin est déjà tout propre !");
             } else {
-                const brushing=(brushingOnly||roomStage("sdb")===0)&&Boolean(progress().remedyEffects?.brush);
+                const brushing=Boolean(progress().remedyEffects?.brush);
                 progress().cleanliness = Math.min(
-                    progress().cleanliness + 5 + progress().boosts.cleanliness + ((brushingOnly||roomStage("sdb")===0)?window.LapinousRemedies.take(progress(),"brush"):0),
+                    progress().cleanliness + 5 + progress().boosts.cleanliness + window.LapinousRemedies.take(progress(),"brush"),
                     100,
                 );
                 careFriendship(brushing?3:0);
