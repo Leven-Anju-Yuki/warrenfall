@@ -10,5 +10,16 @@ body:not(.game-running) #festiveShopButton{display:none!important}
 #festiveDecorCorner .tree{transform:scale(1.12);transform-origin:center bottom}
 #festiveDecorCorner .gifts{transform:scale(1.15);transform-origin:center bottom}
 #festiveDecorCorner .garland{top:auto;bottom:114%;left:-3%;width:106%;height:27%;object-position:center bottom}
+/* Les lapins et les commandes gardent la priorité visuelle sur les décors. */
+body.game-running.default #festiveDecorCorner{z-index:0}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:700px){
+    /* Réserver le coin entre le choix des favoris et le bandeau du joueur. */
+    body.game-running.default #festiveDecorCorner{left:4px;bottom:124px;width:min(18vw,165px);height:max(0px,min(170px,calc(100dvh - 250px)))}
+    #festiveDecorCorner .tree{height:70%}
+    #festiveDecorCorner .garland{top:0;bottom:auto;left:0;width:100%;height:18%}
+    #festiveDecorCorner .gifts{height:28%}
+    /* Le même rayon Noël reste accessible dans le sac du magasin. */
+    body.game-running.default #festiveShopButton{display:none!important}
+}
 @media(max-width:600px){.festive-shop{padding:14px}.festive-items{grid-template-columns:1fr}.festive-items article{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px}.festive-items img{grid-row:1/4;height:110px}.festive-shop h2{font-size:19px}}
 @media(orientation:landscape) and (max-height:550px){.festive-shop{max-height:94dvh;padding:12px}.festive-items{gap:9px}.festive-items img{height:100px}.festive-items article{padding:9px}.festive-shop h2{font-size:20px}#festiveDecorCorner{bottom:83px;height:40dvh;width:22vw}#festiveShopButton{left:12px;bottom:120px;font-size:11px;padding:5px 9px}}
