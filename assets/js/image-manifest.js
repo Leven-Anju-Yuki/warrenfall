@@ -1,8 +1,5 @@
 /* Généré par tools/cloudinary-activate.mjs ; URLs publiques uniquement. */
 window.LapinousImageManifest = {
-  "assets/img/decorations/noel/cadeaux.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1797364000/lapinous/decorations/noel/cadeaux__png_972929085e0993d9.png",
-  "assets/img/decorations/noel/guirlande.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1797364001/lapinous/decorations/noel/guirlande__png_df24ec364e313a96.png",
-  "assets/img/decorations/noel/sapin.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1797364002/lapinous/decorations/noel/sapin__png_2ccb66206a8f529c.png",
   "assets/img/icons/error-403.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1796735575/lapinous/icons/error-403__png_282ea5b470530db8.png",
   "assets/img/icons/error-404.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1796735580/lapinous/icons/error-404__png_284e36434ec8ae33.png",
   "assets/img/icons/error-offline.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1796735583/lapinous/icons/error-offline__png_1ead97a1e0415964.png",
@@ -15,6 +12,9 @@ window.LapinousImageManifest = {
   "assets/img/icons/warrenfall-192.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1796735598/lapinous/icons/warrenfall-192__png_944932f7aeed2ecc.png",
   "assets/img/icons/warrenfall-48.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1796735599/lapinous/icons/warrenfall-48__png_6dd9beb801836400.png",
   "assets/img/icons/warrenfall-512.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1796735600/lapinous/icons/warrenfall-512__png_8bcf44653802c0f1.png",
+  "assets/img/decorations/noel/cadeaux.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1797364000/lapinous/decorations/noel/cadeaux__png_972929085e0993d9.png",
+  "assets/img/decorations/noel/guirlande.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1797364001/lapinous/decorations/noel/guirlande__png_df24ec364e313a96.png",
+  "assets/img/decorations/noel/sapin.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1797364002/lapinous/decorations/noel/sapin__png_2ccb66206a8f529c.png",
   "assets/img/az/az_divin_face.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1796743530/lapinous/az/az_divin_face__png_1d96ce4e5296565e.png",
   "assets/img/az/az_divin_trois_quarts.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1796743532/lapinous/az/az_divin_trois_quarts__png_113926d19ec6caed.png",
   "assets/img/Zone_jardin/entrainement.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1797321186/lapinous/Zone_jardin/entrainement__png_32710a3baceb6229.png",
