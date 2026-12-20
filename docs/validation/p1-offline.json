@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-20T20:58:46.910Z",
+  "engine": "Chrome mobile émulé, service worker réel",
+  "checks": [
+    "service worker installé et contrôleur actif",
+    "rechargement hors connexion, monnaie et inventaire conservés",
+    "frigo et catalogue disponibles hors connexion après première visite",
+    "retour en ligne et sauvegarde confirmée"
+  ],
+  "complete": true
+}

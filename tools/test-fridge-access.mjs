@@ -9,7 +9,7 @@ const catalog=JSON.parse(fs.readFileSync('lapinous-shop.json','utf8'));
 const window={LapinousVisibility:{allowed:()=>allowed},LapinousShop:{getCatalog:()=>catalog},LapinousPantry:{mount(){mounted++;}}};
 const game={species:'azur',inventory:{},currentZone:'default'};
 const context=vm.createContext({window,game,document:{getElementById:()=>exists?dialog:null,createElement:()=>dialog,body:{appendChild(){exists=true;}}},
-  body:{classList:{contains:()=>inKitchen}},kitchenHtml:()=>window.LapinousPantry.html(catalog,game.inventory,'Test',100),progress:()=>({food:100}),eatKitchenItem(){},cookMeal(){}});
+  body:{classList:{contains:()=>inKitchen}},kitchenRecipeGame:null,kitchenRecipeSelection:'',kitchenHtml:()=>window.LapinousPantry.html(catalog,game.inventory,'Test',100),progress:()=>({food:100}),eatKitchenItem(){},cookMeal(){}});
 // Utiliser le vrai rendu : une doublure HTML cachait la régression « meals ».
 vm.runInContext(fs.readFileSync('assets/js/pantry.js','utf8'),context);
 window.LapinousPantry.mount=()=>mounted++;

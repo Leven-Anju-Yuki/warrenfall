@@ -6,11 +6,11 @@ function section(from,to){const a=source.indexOf(from),b=source.indexOf(to,a);if
 export function harness(){
     const catalogue=JSON.parse(fs.readFileSync('lapinous-content.json','utf8'));
     const azSource=fs.readFileSync('assets/js/species-data.js','utf8').split('const BASE_BOSSES')[0];
-    const window={},random=Object.create(Math);let seed=1;
+    const window={},random=Object.create(Math);let seed=1,mealBonuses={};
     random.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
     const area={querySelector:s=>s==='.tactical'?{}:null,querySelectorAll:()=>[]};
     const context=vm.createContext({window,Math:random,gameArea:area,catalogue,console,clearTimeout(){},autoFightTimer:null,
-        ensureAttackTraining:()=>({}),ensureTechniqueProgress(){},mealBonus:()=>0,playSfx(){},updateTacticalVitals(){},animateBossAbility(){},
+        ensureAttackTraining:()=>({}),ensureTechniqueProgress(){},mealBonus:(_key,type)=>mealBonuses[type]||0,playSfx(){},updateTacticalVitals(){},animateBossAbility(){},
         fightPause:async()=>{},renderTacticalFight(){},combatEscape:String});
     vm.runInContext(azSource,context);
     vm.runInContext('const species={...BASE_SPECIES,...catalogue.species}; function getSpecies(){return species;} function getOpponents(){return {...catalogue.bosses,...catalogue.opponents};} let progressMap={}; function progressForSpecies(k){return progressMap[k];} let game={}; let tacticalFight;',context);
@@ -19,9 +19,9 @@ export function harness(){
     vm.runInContext('function finishTacticalFight(win){tacticalFight.finished=true;tacticalFight.won=win;}',context);
     vm.runInContext(section('        function estimateFight(','        function fightAffinityHtml('),context);
     const opponents=vm.runInContext('getOpponents()',context);
-    async function fight(keys,levels,bossKey,trialSeed=1){
-        seed=trialSeed;context.keys=keys;context.levels=levels;context.bossKey=bossKey;
-        vm.runInContext(`progressMap=Object.fromEntries(keys.map((k,i)=>[k,{currentLevel:levels[i],attackLevels:Array(raritySkillCount(species[k].rarity)).fill(0)}]));
+    async function fight(keys,levels,bossKey,trialSeed=1,options={}){
+        seed=trialSeed;mealBonuses=options.meals||{};context.keys=keys;context.levels=levels;context.bossKey=bossKey;context.attackLevel=options.attackLevel||0;
+        vm.runInContext(`progressMap=Object.fromEntries(keys.map((k,i)=>[k,{currentLevel:levels[i],attackLevels:Array(raritySkillCount(species[k].rarity)).fill(attackLevel)}]));
             game={species:keys[0]}; { const boss=getOpponents()[bossKey],stats=bossCombatStats(boss);
             tacticalFight={key:bossKey,boss,bossHp:stats.maxHp,bossMaxHp:stats.maxHp,bossCharge:0,bossGuard:0,turn:1,active:0,speed:1,team:keys.map(k=>rabbitCombatStats(k,keys))}; }`,context);
         const assessment=vm.runInContext('estimateFight(keys,getOpponents()[bossKey],bossKey)',context);
@@ -31,5 +31,5 @@ export function harness(){
         }
         return {...vm.runInContext('({win:!!tacticalFight.won,turns:tacticalFight.turn,timeout:!tacticalFight.finished,ko:tacticalFight.team.filter(r=>r.hp<=0).length})',context),assessment};
     }
-    return {fight,opponents};
+    return {fight,opponents,species:vm.runInContext('getSpecies()',context)};
 }

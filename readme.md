@@ -1,5 +1,11 @@
 # 🐰 Warrenfall : Les Chroniques de Garenne
 
+## Vérification des priorités — 20 décembre 2026
+
+Le GIF de course est de nouveau publié pour l'agilité ; le jardin garde son PNG. La [recette détaillée](docs/validation/PRIORITES_2026-12-20.md) distingue les essais dans un navigateur tactile émulé, le vrai cache PWA hors connexion et les essais sur téléphone physique encore nécessaires. Les parties de recette sont fictives et séparées des sauvegardes existantes.
+
+Le correctif d'import `save-import-233`, dont la publication est autorisée le 21 décembre, enregistre le candidat avant de remplacer la partie active et refuse les conflits avec un autre onglet. Il est accompagné d'une régression reproduisant le quota et d'un parcours complet d'export/import et de nouvelle adoption. Les mesures de combat couvrent désormais 8 540 combats ; l'[audit économique](docs/validation/economy-balance.md) quantifie les gains et les prix sans réduire la progression existante.
+
 ## Suivi du 15 décembre 2026 — travail local
 
 L'[audit Trello](docs/AUDIT_TRELLO_2026-12-15.md) recense les cartes encore ouvertes et distingue code, validations humaines et services à raccorder. Aucune carte n'est passée automatiquement en Réalisé.

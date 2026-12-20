@@ -1,5 +1,22 @@
 # Warrenfall - suivi des travaux et validations
 
+## Priorités immédiate et 1 — 20 décembre 2026
+
+Cette section remplace les anciennes mentions de livraison contradictoires ci-dessous, sans supprimer l'historique.
+
+- [x] GIF de course rétabli dans l'agilité, PNG conservé dans le jardin : publié `6fb51ec`, déploiement 50677651647 réussi, fichier en ligne vérifié identique.
+- [x] Compatibilité des sauvegardes et vrai parcours navigateur : migration, export/import, quota, deux onglets, déconnexion/nouvelle adoption et ancienne partie conservée.
+- [x] Défaut d'import reproduit puis corrigé localement : écriture durable et contrôle de la révision avant remplacement de la partie active. Test `tools/test-load-save-commit.mjs`.
+- [x] Frigo tactile, ouverture des mini-jeux, agilité animée et commandes centrées sur trois formats paysage vérifiés en émulation Chrome.
+- [x] Vrai cache PWA public : rechargement hors connexion, monnaie/inventaire, frigo et retour en ligne vérifiés dans un profil de test séparé.
+- [x] Mesures de combat : 8 540 combats, 602 scénarios, aucun blocage ni scénario annoncé avantageux perdant la majorité dans l'échantillon. Affinités, rivalités, fragments, anti-renforts et repas inclus.
+- [x] Économie mesurée sans modifier les gains acquis : œuf à 45 carottes, 12 petites victoires ou 23 mini-jeux débutants. Modèle explicite de sept journées fictives documenté ; ce n'est pas un test de sept jours par des joueurs.
+- [x] Publication du correctif d'import et de ses preuves autorisée explicitement le 21 décembre 2026 ; livraison `save-import-233`, cache `shell-v120`. La recette navigateur précise si le code testé est local ou public.
+- [ ] Valider sur vrais téléphones Android/iPhone, application installée, rotation, verrouillage, clavier et import/export dans les fichiers.
+- [ ] Recueillir le rythme ressenti sur plusieurs jours avant de modifier les prix des bonus courts ou les statistiques des boss.
+
+Preuves, limites et commandes de reproduction : [recette des priorités](docs/validation/PRIORITES_2026-12-20.md).
+
 ## Récolte, double saut et visuel de l'agilité — 15 décembre 2026, local
 
 - Carottes visibles à partir de 20 m puis tous les 25 m, hauteurs alternées et bornées à la piste. Seul le contact avec le lapin compte ; chaque carotte est ramassée une fois. Récolte ajoutée aux récompenses habituelles lors de l'enregistrement de fin, y compris arrêt volontaire, porte ou collisions. Contrôle de dépassement des entiers ; aucun crédit partiel en cas d'échec.

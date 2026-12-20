@@ -739,9 +739,17 @@ document.addEventListener("DOMContentLoaded", () => {
             window.LapinousReplay?.legacy(candidate,data);
             if(!getSpecies()[candidate.species])throw Error("Le catalogue du lapin de cette sauvegarde n'est pas disponible. Recharge avec Internet : la sauvegarde est conservée.");
             if(data.saveVersion!==window.LapinousSaveSafety.VERSION)window.LapinousSaveSafety.archiveMigration(localStorage,AUTOSAVE_KEY,JSON.stringify(data));
+            // Vérifier la copie durable AVANT d'afficher la partie importée.
+            // La révision attendue est celle de cette fenêtre : un autre onglet
+            // ne doit pas être écrasé par un import lancé sur une ancienne vue.
+            const importedRaw=window.LapinousSaveSafety.write(
+                localStorage,AUTOSAVE_KEY,
+                JSON.stringify({...candidate,saveVersion:window.LapinousSaveSafety.VERSION,savedAt:Date.now()}),
+                lastSavedRaw,
+            );
             const oldGame=game;
             try {
-                lastSavedRaw=localStorage.getItem(AUTOSAVE_KEY);
+                lastSavedRaw=importedRaw;
                 game=candidate;
                 saveLoadBlocked=false;
                 startGameUI();

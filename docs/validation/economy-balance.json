@@ -1,0 +1,373 @@
+{
+  "generated": "2026-12-20T20:54:55.357Z",
+  "method": "Fonctions réelles game-economy/team-rules ; hypothèses d’activité explicites, aucune télémétrie ni durée de jeu humaine déduite.",
+  "eggCost": 45,
+  "mini": {
+    "beginner": 2,
+    "advanced": 3
+  },
+  "starterVictoriesPerEgg": 12,
+  "beginnerMiniGamesPerEgg": 23,
+  "rewards": [
+    {
+      "id": "debut_radis",
+      "name": "Radis Fripon",
+      "carrots": 4,
+      "friendship": 3,
+      "loot": false,
+      "bossAchievement": false
+    },
+    {
+      "id": "debut_navet",
+      "name": "Navet Bougon",
+      "carrots": 4,
+      "friendship": 3,
+      "loot": false,
+      "bossAchievement": false
+    },
+    {
+      "id": "debut_petit_pois",
+      "name": "Petit Pois Malicieux",
+      "carrots": 5,
+      "friendship": 3,
+      "loot": false,
+      "bossAchievement": false
+    },
+    {
+      "id": "carotte",
+      "name": "Lord Carotus",
+      "carrots": 113,
+      "friendship": 3,
+      "loot": true,
+      "bossAchievement": true
+    },
+    {
+      "id": "oignon",
+      "name": "Shinobi Oignon",
+      "carrots": 68,
+      "friendship": 3,
+      "loot": true,
+      "bossAchievement": true
+    },
+    {
+      "id": "choux",
+      "name": "Brutus Chou",
+      "carrots": 90,
+      "friendship": 3,
+      "loot": true,
+      "bossAchievement": true
+    },
+    {
+      "id": "piment",
+      "name": "Pimentor",
+      "carrots": 34,
+      "friendship": 3,
+      "loot": true,
+      "bossAchievement": true
+    },
+    {
+      "id": "banane",
+      "name": "Bananax",
+      "carrots": 18,
+      "friendship": 3,
+      "loot": true,
+      "bossAchievement": true
+    },
+    {
+      "id": "courgette",
+      "name": "Zukk",
+      "carrots": 9,
+      "friendship": 3,
+      "loot": true,
+      "bossAchievement": true
+    },
+    {
+      "id": "tomate",
+      "name": "Tomarak",
+      "carrots": 23,
+      "friendship": 3,
+      "loot": true,
+      "bossAchievement": true
+    },
+    {
+      "id": "ail",
+      "name": "Comte Ailula",
+      "carrots": 27,
+      "friendship": 3,
+      "loot": true,
+      "bossAchievement": true
+    },
+    {
+      "id": "mais",
+      "name": "Maréchal Épi-Dor",
+      "carrots": 32,
+      "friendship": 3,
+      "loot": true,
+      "bossAchievement": true
+    },
+    {
+      "id": "aubergine",
+      "name": "Shogun Aubergine",
+      "carrots": 45,
+      "friendship": 3,
+      "loot": true,
+      "bossAchievement": true
+    },
+    {
+      "id": "patate",
+      "name": "Patator Le Broyeur",
+      "carrots": 38,
+      "friendship": 3,
+      "loot": true,
+      "bossAchievement": true
+    }
+  ],
+  "prices": [
+    {
+      "id": "energy",
+      "name": "Infusion douce",
+      "price": 150,
+      "effect": {
+        "stat": "energy",
+        "amount": 100
+      },
+      "beginnerWins": 38,
+      "miniWins": 75
+    },
+    {
+      "id": "cleanliness",
+      "name": "Bain de pétales",
+      "price": 150,
+      "effect": {
+        "stat": "cleanliness",
+        "amount": 100
+      },
+      "beginnerWins": 38,
+      "miniWins": 75
+    },
+    {
+      "id": "food",
+      "name": "Panier gourmand",
+      "price": 150,
+      "effect": {
+        "stat": "food",
+        "amount": 100
+      },
+      "beginnerWins": 38,
+      "miniWins": 75
+    },
+    {
+      "id": "potion_vitality",
+      "name": "Potion nourrissante",
+      "price": 45,
+      "effect": {
+        "stat": "food",
+        "amount": 50
+      },
+      "beginnerWins": 12,
+      "miniWins": 23
+    },
+    {
+      "id": "elixir_energy",
+      "name": "Élixir d’énergie",
+      "price": 65,
+      "effect": {
+        "stat": "energy",
+        "amount": 65
+      },
+      "beginnerWins": 17,
+      "miniWins": 33
+    },
+    {
+      "id": "potion_sleep",
+      "name": "Potion de repos",
+      "price": 160,
+      "effect": {
+        "type": "sleep",
+        "value": 0.5
+      },
+      "beginnerWins": 40,
+      "miniWins": 80
+    },
+    {
+      "id": "potion_soothing",
+      "name": "Élixir d’endurance",
+      "price": 120,
+      "effect": {
+        "type": "trainingSaving",
+        "value": 0.25
+      },
+      "beginnerWins": 30,
+      "miniWins": 60
+    },
+    {
+      "id": "elixir_protection",
+      "name": "Potion d’apprentissage",
+      "price": 240,
+      "effect": {
+        "type": "trainingExperience",
+        "value": 0.5
+      },
+      "beginnerWins": 60,
+      "miniWins": 120
+    },
+    {
+      "id": "potion_freshness",
+      "name": "Potion de fraîcheur",
+      "price": 50,
+      "effect": {
+        "stat": "cleanliness",
+        "amount": 50
+      },
+      "beginnerWins": 13,
+      "miniWins": 25
+    },
+    {
+      "id": "balm_repair",
+      "name": "Baume de toilette",
+      "price": 180,
+      "effect": {
+        "type": "cleanProtection",
+        "value": 0.5,
+        "durationMs": 600000
+      },
+      "beginnerWins": 45,
+      "miniWins": 90
+    },
+    {
+      "id": "balm_paws",
+      "name": "Baume des pattounes",
+      "price": 260,
+      "effect": {
+        "type": "trainingSavings",
+        "value": 0.2,
+        "uses": 3
+      },
+      "beginnerWins": 65,
+      "miniWins": 130
+    },
+    {
+      "id": "bandages",
+      "name": "Bandes d’entraînement",
+      "price": 180,
+      "effect": {
+        "type": "trainingSaving",
+        "value": 0.5
+      },
+      "beginnerWins": 45,
+      "miniWins": 90
+    },
+    {
+      "id": "compress_plants",
+      "name": "Lingettes douces",
+      "price": 10,
+      "effect": {
+        "stat": "cleanliness",
+        "amount": 15
+      },
+      "beginnerWins": 3,
+      "miniWins": 5
+    },
+    {
+      "id": "oil_fur",
+      "name": "Huile de brossage",
+      "price": 160,
+      "effect": {
+        "type": "brush",
+        "value": 15
+      },
+      "beginnerWins": 40,
+      "miniWins": 80
+    },
+    {
+      "id": "sachet_flowers",
+      "name": "Sachet de complicité",
+      "price": 160,
+      "effect": {
+        "type": "interaction",
+        "value": 5
+      },
+      "beginnerWins": 40,
+      "miniWins": 80
+    },
+    {
+      "id": "compress_cool",
+      "name": "Élixir de progression",
+      "price": 2400,
+      "effect": {
+        "type": "level",
+        "value": 1
+      },
+      "beginnerWins": 600,
+      "miniWins": 1200
+    },
+    {
+      "id": "fragments",
+      "name": "Extracteur de fragments",
+      "price": 330,
+      "effect": {
+        "amount": 100
+      },
+      "beginnerWins": 83,
+      "miniWins": 165
+    }
+  ],
+  "week": [
+    {
+      "day": 1,
+      "completedMiniGames": 20,
+      "smallVictories": 6,
+      "income": 64,
+      "eggsBought": 1,
+      "balance": 19
+    },
+    {
+      "day": 2,
+      "completedMiniGames": 20,
+      "smallVictories": 6,
+      "income": 64,
+      "eggsBought": 1,
+      "balance": 38
+    },
+    {
+      "day": 3,
+      "completedMiniGames": 20,
+      "smallVictories": 6,
+      "income": 64,
+      "eggsBought": 1,
+      "balance": 57
+    },
+    {
+      "day": 4,
+      "completedMiniGames": 20,
+      "smallVictories": 6,
+      "income": 64,
+      "eggsBought": 1,
+      "balance": 76
+    },
+    {
+      "day": 5,
+      "completedMiniGames": 20,
+      "smallVictories": 6,
+      "income": 64,
+      "eggsBought": 1,
+      "balance": 95
+    },
+    {
+      "day": 6,
+      "completedMiniGames": 20,
+      "smallVictories": 6,
+      "income": 64,
+      "eggsBought": 1,
+      "balance": 114
+    },
+    {
+      "day": 7,
+      "completedMiniGames": 20,
+      "smallVictories": 6,
+      "income": 64,
+      "eggsBought": 1,
+      "balance": 133
+    }
+  ]
+}

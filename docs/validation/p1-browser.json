@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-20T20:56:55.810Z",
+  "mode": "production avec script.js local",
+  "engine": "Chrome, émulation tactile ; aucun téléphone physique",
+  "checks": [
+    {
+      "name": "ancienne sauvegarde migrée sans perte",
+      "passed": true
+    },
+    {
+      "name": "commandes centrées et soin unique",
+      "passed": true,
+      "width": 844,
+      "height": 390
+    },
+    {
+      "name": "commandes centrées et soin unique",
+      "passed": true,
+      "width": 915,
+      "height": 412
+    },
+    {
+      "name": "commandes centrées et soin unique",
+      "passed": true,
+      "width": 840,
+      "height": 360
+    },
+    {
+      "name": "frigo tactile, contenu réel et stock conservé",
+      "passed": true
+    },
+    {
+      "name": "ouverture openMemory",
+      "passed": true,
+      "preview": "🧠 Memory\n\nRetrouve les paires pour débloquer le niveau suivant.\n\n🃏 Niveau 1\n3 paires\nÀ découvrir\n🔒 Niveau 2\n4 paires\nTermine le niveau précédent\n🔒 Niveau 3\n6 paires\nTermine le niveau précédent\n🔒 "
+    },
+    {
+      "name": "ouverture openNumberSudoku",
+      "passed": true,
+      "preview": "🔢 Lapidoku\n\nUn chiffre par case, sans répétition dans chaque ligne, colonne et bloc encadré.\n\nNiveau 1\n4×4 · Découverte\n🔒 Niveau 2\n4×4 · Découverte\n🔒 Niveau 3\n4×4 · Découverte\n🔒 Niveau 4\n6×6 · Int"
+    },
+    {
+      "name": "ouverture openPuzzleHub",
+      "passed": true,
+      "preview": "🧩 Puzzles de Recette Mobile\n\nLes puzzles événementiels apparaissent uniquement pendant leur événement.\n\nLes Compagnons de l’Aube\nÀ faire\n🐰 Azur, Caramel, Flamme, Bambou, Koda, Mocha\nLes Esprits de l"
+    },
+    {
+      "name": "ouverture openColoring",
+      "passed": true,
+      "preview": "Les Couleurs du terrier\n← Mini-jeux\n🌱 Découverte\n🐰 Mes lapins\n🖼️ Grandes images\n🎨 Mes coloriages\n\nUn petit lapin de 12 cases de large, avec seulement 3 couleurs.\n\nÀ commencer\nMes premiers petits c"
+    },
+    {
+      "name": "agilité animée, sortie volontaire et reprise après rechargement",
+      "passed": true
+    },
+    {
+      "name": "export réel et relecture du fichier portable",
+      "passed": true
+    },
+    {
+      "name": "import refusé sur quota, partie active et copie disque du navigateur conservées",
+      "passed": true
+    },
+    {
+      "name": "conflit de deux onglets puis reprise après rechargement",
+      "passed": true
+    },
+    {
+      "name": "import réel ancien format et reprise des objets inconnus",
+      "passed": true
+    },
+    {
+      "name": "déconnexion et nouvelle adoption, ancienne partie retrouvable",
+      "passed": true
+    },
+    {
+      "name": "aucune exception JavaScript pendant le parcours",
+      "passed": true
+    }
+  ],
+  "complete": true
+}

@@ -1,0 +1,5662 @@
+{
+  "generated": "2026-12-20T20:59:56.780Z",
+  "method": "Vraie action tactique et stratégie automatique ; niveaux mixtes, dix graines fixes ; pas un essai humain.",
+  "variants": [
+    {
+      "name": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ]
+    },
+    {
+      "name": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ]
+    },
+    {
+      "name": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ]
+    },
+    {
+      "name": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "options": {
+        "attackLevel": 5
+      }
+    },
+    {
+      "name": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "options": {
+        "meals": {
+          "combat": 0.1
+        }
+      }
+    }
+  ],
+  "summary": {
+    "scenarios": 350,
+    "battles": 3500,
+    "timeouts": 0,
+    "advantageButLoss": []
+  },
+  "rows": [
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 20,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3.2,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.06
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 20,
+      "boss": "Shinobi Oignon",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.15
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 20,
+      "boss": "Brutus Chou",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.09
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 20,
+      "boss": "Pimentor",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5.8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.49
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 20,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.15
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 20,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.52
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 20,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.85
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 20,
+      "boss": "Comte Ailula",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.65
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 20,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6.2,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.46
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 20,
+      "boss": "Shogun Aubergine",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.26
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 20,
+      "boss": "Patator Le Broyeur",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5.5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.4
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 20,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 135.22
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 20,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 102.14
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 20,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 82.07
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 40,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.24
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 40,
+      "boss": "Shinobi Oignon",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.56
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 40,
+      "boss": "Brutus Chou",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.35
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 40,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 1.84
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 40,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.76
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 40,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 7.87
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 40,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.18
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 40,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.75
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 40,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.73
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 40,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.07
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 40,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6.8,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.38
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 40,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 253.45
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 40,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 191.45
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 40,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 153.83
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 60,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7.1,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.51
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 60,
+      "boss": "Shinobi Oignon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.22
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 60,
+      "boss": "Brutus Chou",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.81
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 60,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.37
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 60,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2.6,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 7.34
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 60,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 17.31
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 60,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 6.21
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 60,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.39
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 60,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 4.23
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 60,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.35
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 60,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.03
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 60,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 371.68
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 60,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 280.77
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 60,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 225.59
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 80,
+      "boss": "Lord Carotus",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.86
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 80,
+      "boss": "Shinobi Oignon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 1.94
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 80,
+      "boss": "Brutus Chou",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.24
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 80,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.92
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 80,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 14.52
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 80,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 22.82
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 80,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 12.29
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 80,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 10.65
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 80,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.58
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 80,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 4.12
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 80,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.32
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 80,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 489.91
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 80,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 370.08
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 80,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 297.35
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 100,
+      "boss": "Lord Carotus",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.25
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 100,
+      "boss": "Shinobi Oignon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 100,
+      "boss": "Brutus Chou",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 1.84
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 100,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 11.02
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 100,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 18.03
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 100,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 56.65
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 100,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 15.25
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 100,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 13.22
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 100,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 10.39
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 100,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.12
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 100,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 6.61
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 100,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 608.14
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 100,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 459.39
+    },
+    {
+      "variant": "amis",
+      "team": [
+        "azur",
+        "bambou",
+        "myco"
+      ],
+      "level": 100,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 369.1
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 20,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3.2,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.06
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 20,
+      "boss": "Shinobi Oignon",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.14
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 20,
+      "boss": "Brutus Chou",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.09
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 20,
+      "boss": "Pimentor",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5.8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.43
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 20,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.12
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 20,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.46
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 20,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8.1,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.83
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 20,
+      "boss": "Comte Ailula",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.64
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 20,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6.2,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.45
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 20,
+      "boss": "Shogun Aubergine",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.26
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 20,
+      "boss": "Patator Le Broyeur",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5.5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.36
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 20,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 131.78
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 20,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 99.54
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 20,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 79.98
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 40,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.22
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 40,
+      "boss": "Shinobi Oignon",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.54
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 40,
+      "boss": "Brutus Chou",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.34
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 40,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5.8,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.79
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 40,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.66
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 40,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 7.67
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 40,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.1
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 40,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.15
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 40,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.69
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 40,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.89
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 40,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.34
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 40,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 247.01
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 40,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 186.59
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 40,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 149.92
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 60,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7.1,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.5
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 60,
+      "boss": "Shinobi Oignon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.19
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 60,
+      "boss": "Brutus Chou",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.69
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 60,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.28
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 60,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 7.16
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 60,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 16.87
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 60,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 6.06
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 60,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.25
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 60,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.09
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 60,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 1.83
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 60,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.95
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 60,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 362.25
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 60,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 273.64
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 60,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 219.86
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 80,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.84
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 80,
+      "boss": "Shinobi Oignon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 1.89
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 80,
+      "boss": "Brutus Chou",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7.7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.21
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 80,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.77
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 80,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 14.15
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 80,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 22.24
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 80,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 11.98
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 80,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 6.92
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 80,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.44
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 80,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 4.02
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 80,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.19
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 80,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 477.49
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 80,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 360.69
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 80,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 289.81
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 100,
+      "boss": "Lord Carotus",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.22
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 100,
+      "boss": "Shinobi Oignon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.93
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 100,
+      "boss": "Brutus Chou",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.8
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 100,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2.6,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 10.74
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 100,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 17.57
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 100,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 55.22
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 100,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 14.87
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 100,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 12.88
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 100,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 10.12
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 100,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 4.99
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 100,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 6.44
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 100,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 592.73
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 100,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 447.74
+    },
+    {
+      "variant": "rivaux",
+      "team": [
+        "azur",
+        "flamme",
+        "caramel"
+      ],
+      "level": 100,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 359.75
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3.2,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.06
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Shinobi Oignon",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.14
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Brutus Chou",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.08
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Pimentor",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5.8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.44
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.12
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.47
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8.7,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.83
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Comte Ailula",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.64
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6.2,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.45
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Shogun Aubergine",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.26
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Patator Le Broyeur",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5.5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.36
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 132.52
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 100.11
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 80.43
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.22
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Shinobi Oignon",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.54
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Brutus Chou",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.31
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.5
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.67
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 7.69
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.11
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.15
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.69
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.89
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.35
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 247.76
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 187.16
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 150.38
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7.1,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.45
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Shinobi Oignon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.2
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Brutus Chou",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.69
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.29
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 7.17
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 16.91
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 6.07
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.26
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.1
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 1.83
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4.1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.96
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 363
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 274.21
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 220.32
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.84
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Shinobi Oignon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 1.89
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Brutus Chou",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.21
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.78
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 14.18
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 22.28
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 11.99
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 6.93
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.45
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.02
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.2
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 478.24
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 361.26
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 290.26
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Lord Carotus",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.22
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Shinobi Oignon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.93
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Brutus Chou",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 1.8
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2.6,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 10.75
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 17.59
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 55.29
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 14.88
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 12.9
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 10.14
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 6.45
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 593.48
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 448.31
+    },
+    {
+      "variant": "anti-renfort",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 360.2
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3.2,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.07
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Shinobi Oignon",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.16
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Brutus Chou",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.1
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Pimentor",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5.8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.53
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.31
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.47
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.95
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Comte Ailula",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.72
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6.2,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.5
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Shogun Aubergine",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.28
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Patator Le Broyeur",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5.5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.43
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 132.52
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 100.11
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 80.43
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.23
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Shinobi Oignon",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.54
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Brutus Chou",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.34
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.8
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.67
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 7.69
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.11
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.69
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.69
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6.6,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.04
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.35
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 247.76
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 187.16
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 150.38
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7.1,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.5
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Shinobi Oignon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.2
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Brutus Chou",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.69
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.29
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 7.17
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 16.91
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 6.07
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.26
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 4.13
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4.8,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.29
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.96
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 363
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 274.21
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 220.32
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Lord Carotus",
+      "wins": 5,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.84
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Shinobi Oignon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 1.89
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Brutus Chou",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.21
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.78
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 14.18
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 22.28
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 11.99
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 6.93
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.45
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 4.03
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.2
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 478.24
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 361.26
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 290.26
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Lord Carotus",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.22
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Shinobi Oignon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.93
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Brutus Chou",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 1.8
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 10.75
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 17.59
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 55.29
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 14.88
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 12.9
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 10.14
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 6.45
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 593.48
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 448.31
+    },
+    {
+      "variant": "fragments",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 360.2
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3.2,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.06
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Shinobi Oignon",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.15
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Brutus Chou",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.09
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Pimentor",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5.8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.48
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6.7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.12
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.47
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.83
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Comte Ailula",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.64
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6.2,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.45
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Shogun Aubergine",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.28
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Patator Le Broyeur",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5.5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.39
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 132.52
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 100.11
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 20,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 80.43
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.23
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Shinobi Oignon",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.54
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Brutus Chou",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.34
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.8
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 4.9
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 7.69
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.11
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.69
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.69
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6.8,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.04
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.35
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 247.76
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 187.16
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 40,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 150.38
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Lord Carotus",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7.1,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.5
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Shinobi Oignon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.2
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Brutus Chou",
+      "wins": 0,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.79
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 3.29
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 10.76
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 16.91
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 6.07
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.26
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3.6,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 4.13
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.29
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.96
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 363
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 274.21
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 60,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 220.32
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Lord Carotus",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 8,
+      "assessment": "💀 Risque élevé",
+      "margin": 0.84
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Shinobi Oignon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 5,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.36
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Brutus Chou",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 7,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.21
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.78
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 14.18
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 22.28
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 11.99
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 10.4
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.45
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 4.03
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5.2
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 478.24
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 361.26
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 80,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 290.26
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Lord Carotus",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6,
+      "assessment": "⚠️ Combat disputé",
+      "margin": 1.46
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Shinobi Oignon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 4,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 2.93
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Brutus Chou",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 6,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 1.8
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Pimentor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 10.75
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Bananax",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 17.59
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Zukk",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 55.29
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Tomarak",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 14.88
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Comte Ailula",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 12.9
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Maréchal Épi-Dor",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 10.14
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Shogun Aubergine",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 3,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 5
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Patator Le Broyeur",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 2.9,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 9.68
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Radis Fripon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 593.48
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Navet Bougon",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 448.31
+    },
+    {
+      "variant": "repas",
+      "team": [
+        "azur",
+        "myco",
+        "flamme"
+      ],
+      "level": 100,
+      "boss": "Petit Pois Malicieux",
+      "wins": 10,
+      "trials": 10,
+      "timeouts": 0,
+      "meanTurns": 1,
+      "assessment": "🙂 Avantage estimé",
+      "margin": 360.2
+    }
+  ]
+}

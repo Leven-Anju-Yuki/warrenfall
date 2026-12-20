@@ -24,6 +24,12 @@ docs/*
 docs/validation/*
 !docs/validation/combat-balance.md
 !docs/validation/combat-balance.json
+!docs/validation/combat-variants.json
+!docs/validation/economy-balance.md
+!docs/validation/economy-balance.json
+!docs/validation/p1-browser.json
+!docs/validation/p1-offline.json
+!docs/validation/PRIORITES_2026-12-20.md
 
 # Etats privés hybrides et preuves de sauvegarde (jamais dans le dépôt du jeu)
 hybrid-export*.json
