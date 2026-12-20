@@ -3252,7 +3252,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
                 <div class="agility-runner" id="agilityRunner" tabindex="0" aria-label="Parcours d'agilité">
                   <div class="agility-ground"></div>
-                  <div class="agility-runner-rabbit" id="agilityRabbit"><img src="./assets/img/Zone_jardin/entrainement.png" alt="Ton lapin sur le parcours"></div>
+                  <div class="agility-runner-rabbit" id="agilityRabbit"><img src="./assets/img/Zone_jardin/Lapin_blanc_course.gif" alt="Ton lapin court"></div>
                   <div class="agility-start-hint" id="agilityHint">${window.matchMedia?.('(pointer: coarse)').matches?'Touche deux fois pour un double saut':'Espace, ↑ ou clic · Deux appuis pour un double saut'}</div>
                   <div class="agility-jump-meter" id="agilityJumpMeter" aria-label="Deux sauts disponibles">🐾 🐾</div>
                   <div class="agility-next-gate" id="agilityNextGate">🚪 Prochaine porte : 100 m</div>
