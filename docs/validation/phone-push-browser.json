@@ -1,0 +1,43 @@
+{
+  "mode": "isolated browser, no real provider or push",
+  "results": [
+    {
+      "viewport": {
+        "width": 915,
+        "height": 412
+      },
+      "unconfiguredOriginBlocked": true,
+      "saveUnchanged": true
+    },
+    {
+      "viewport": {
+        "width": 915,
+        "height": 412
+      },
+      "provider": "simulated",
+      "voluntaryOptIn": true,
+      "optOutConfirmed": true,
+      "pwaScopePreserved": true,
+      "saveUnchanged": true
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "unconfiguredOriginBlocked": true,
+      "saveUnchanged": true
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "provider": "simulated",
+      "voluntaryOptIn": true,
+      "optOutConfirmed": true,
+      "pwaScopePreserved": true,
+      "saveUnchanged": true
+    }
+  ]
+}

@@ -25,4 +25,22 @@ await api.sync();await api.sync();assert.equal(deliveries.length,1,'Identical au
 game.exploration.trips.azur.claimed=true;await api.sync();assert.equal(deliveries.length,2);assert.equal(deliveries[1].find(job=>job.type==='exploration_return').members.length,1);
 await dialog.querySelector('[data-notification-disable]').onclick();assert.equal(disabled,1);assert.equal(api.preferences().enabled,false);
 await api.sync();assert.equal(deliveries.length,2);
+// Reproduce a return claimed while the first HTTP replacement is still pending.
+let release;const concurrent=[];
+api.configureTransport({ready:true,enable:async()=>true,disable:async()=>{},replaceSchedule:async jobs=>{concurrent.push(JSON.parse(JSON.stringify(jobs)));if(concurrent.length===1)await new Promise(resolve=>{release=resolve;});}});
+const pending=dialog.querySelector('[data-notification-enable]').onclick();
+await new Promise(resolve=>setImmediate(resolve));
+game.exploration.trips.myco.claimed=true;const resync=api.sync();release();await pending;await resync;
+assert.equal(concurrent.length,2,'Changes in flight must be coalesced and submitted');
+assert.ok(!concurrent[1].some(job=>job.type==='exploration_return'));
+let attempts=0;
+api.configureTransport({ready:true,enable:async()=>true,disable:async()=>{},replaceSchedule:async()=>{attempts++;throw Error('HTTP 503');}});
+await api.sync();
+assert.match(dialog.querySelector('[data-notification-status]').textContent,/échoué/,'Failed scheduling must not be shown as success');
+await api.sync();assert.ok(attempts>=2,'Failure must be retried, never marked delivered');
+await dialog.querySelector('[data-notification-disable]').onclick();
+api.configureTransport({ready:true,scheduleReady:false,enable:async()=>true,disable:async()=>{},replaceSchedule:async()=>{throw Error('must not schedule');}});
+await dialog.querySelector('[data-notification-enable]').onclick();
+assert.match(dialog.querySelector('[data-notification-status]').textContent,/encore en préparation/);
+assert.deepEqual([...values.keys()],['warrenfall_notification_preferences_v1'],'Notification settings must stay outside player saves');
 console.log('Important notifications: strict categories, no autosave alerts, grouped returns, stale/claimed filtering, opt-in, transport gate, deduplication and disable OK');

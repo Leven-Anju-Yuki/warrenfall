@@ -4,7 +4,7 @@
 (() => {
   const KEY='warrenfall_notification_preferences_v1';
   const defaults={enabled:false,events:true,explorations:true};
-  let api,transport,busy=false,lastPlan='',sending=false;
+  let api,transport,busy=false,lastPlan='',sending=null,dirty=false,syncError='',refresh=()=>{};
   const clean=value=>String(value??'').trim().slice(0,70);
   function preferences(){try{const stored=JSON.parse(localStorage.getItem(KEY)||'{}');return Object.fromEntries(Object.entries(defaults).map(([key,value])=>[key,typeof stored?.[key]==='boolean'?stored[key]:value]));}catch{return {...defaults};}}
   function write(value){localStorage.setItem(KEY,JSON.stringify({enabled:value.enabled===true,events:value.events===true,explorations:value.explorations===true}));}
@@ -31,16 +31,23 @@
     return jobs.sort((a,b)=>a.dueAt-b.dueAt||a.id.localeCompare(b.id));
   }
   function connected(){return transport?.ready===true;}
-  async function sync(){
-    const options=preferences();
-    if(!options.enabled||!connected()||!api||sending)return;
-    let jobs;try{jobs=plan(api.game(),api.species(),api.periods(),options);}catch{return;}
-    const signature=JSON.stringify(jobs);
-    if(signature===lastPlan)return;
-    sending=true;
-    try{await transport.replaceSchedule(jobs);lastPlan=signature;}
-    catch{/* Réessayer à la prochaine sauvegarde ; aucun effet sur le jeu. */}
-    finally{sending=false;}
+  function sync(){
+    dirty=true;
+    if(sending)return sending;
+    // Une modification pendant une requête impose un nouveau calcul après celle-ci.
+    // Les erreurs restent visibles ; elles ne remontent jamais dans la sauvegarde.
+    sending=(async()=>{
+      while(dirty){
+        dirty=false;const options=preferences();
+        if(!options.enabled||!connected()||transport.scheduleReady===false||!api)break;
+        try{
+          const jobs=plan(api.game(),api.species(),api.periods(),options),signature=JSON.stringify(jobs);
+          if(signature!==lastPlan){await transport.replaceSchedule(jobs);lastPlan=signature;}
+          syncError='';
+        }catch{syncError='La planification des notifications a échoué. Une nouvelle tentative sera faite avec Internet.';break;}
+      }
+    })().finally(()=>{sending=null;refresh();});
+    return sending;
   }
   function init(access){
     api=access;
@@ -50,7 +57,8 @@
     dialog.innerHTML='<header><h2 id="notificationSettingsTitle">Les nouvelles du terrier</h2><button type="button" data-notification-close aria-label="Fermer">×</button></header><p>Seulement les nouvelles importantes, avec ton accord.</p><label><input type="checkbox" data-notification-events> Début des périodes et événements</label><label><input type="checkbox" data-notification-explorations> Retour des compagnons et de leurs trouvailles</label><p class="notification-exclusions">Aucune notification pour les autosauvegardes, les clics ou les achats ordinaires.</p><p data-notification-status role="status"></p><footer><button type="button" data-notification-enable>Activer sur ce téléphone</button><button type="button" data-notification-disable>Désactiver</button></footer>';
     document.body.append(dialog);
     const events=dialog.querySelector('[data-notification-events]'),explorations=dialog.querySelector('[data-notification-explorations]'),status=dialog.querySelector('[data-notification-status]'),enable=dialog.querySelector('[data-notification-enable]'),disable=dialog.querySelector('[data-notification-disable]');
-    function render(){const p=preferences();events.checked=p.events;explorations.checked=p.explorations;enable.disabled=busy||!connected();disable.disabled=busy||!p.enabled;status.textContent=!connected()?'En préparation : les notifications quand le jeu est fermé ne sont pas encore connectées.':p.enabled?'Notifications importantes activées sur cet appareil.':'Les notifications sont désactivées. Tu choisis si tu veux les recevoir.';}
+    function render(){const p=preferences();events.checked=p.events;explorations.checked=p.explorations;enable.disabled=busy||!connected();disable.disabled=busy||!p.enabled;status.textContent=!connected()?'En préparation : les notifications quand le jeu est fermé ne sont pas encore connectées.':syncError|| (p.enabled?(transport.scheduleReady===false?'Cet appareil est abonné aux annonces du jeu. Les alertes automatiques de périodes et de retours sont encore en préparation.':'Notifications importantes activées sur cet appareil.'):'Les notifications sont désactivées. Tu choisis si tu veux les recevoir.');}
+    refresh=render;
     button.onclick=()=>{render();dialog.showModal();};
     dialog.querySelector('[data-notification-close]').onclick=()=>dialog.close();
     async function change(){try{const p=preferences();write({...p,events:events.checked,explorations:explorations.checked});lastPlan='';await sync();}catch{status.textContent='Ces réglages n’ont pas pu être enregistrés sur cet appareil.';}}
@@ -66,11 +74,12 @@
     };
     disable.onclick=async()=>{
       if(busy)return;busy=true;render();
-      try{await transport?.disable();write({...preferences(),enabled:false});lastPlan='';}
+      try{await sending;await transport?.disable();write({...preferences(),enabled:false});lastPlan='';syncError='';}
       catch{status.textContent='La désactivation n’a pas pu être confirmée. Réessaie avec Internet.';busy=false;disable.disabled=false;return;}
       busy=false;render();
     };
     sync();
   }
-  window.LapinousNotifications={init,plan,sync,preferences,configureTransport(value){if(value?.ready!==true||!['enable','disable','replaceSchedule'].every(key=>typeof value[key]==='function'))throw Error('Service de notifications incomplet');transport=value;lastPlan='';sync();}};
+  window.addEventListener?.('online',()=>{sync();});
+  window.LapinousNotifications={init,plan,sync,preferences,configureTransport(value){if(value?.ready!==true||!['enable','disable','replaceSchedule'].every(key=>typeof value[key]==='function'))throw Error('Service de notifications incomplet');transport=value;lastPlan='';refresh();sync();}};
 })();
