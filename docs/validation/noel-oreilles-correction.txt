@@ -1,0 +1,9 @@
+Correction ciblée de l'illustration de Noël, outil intégré image_gen.
+Actif : assets/img/evenements/noel/accueil-cadeaux-v2.webp (1280 × 720).
+Le PNG original et la première illustration sont conservés.
+Chaque lapin garde exactement deux oreilles tombantes ; les cadeaux,
+les personnages et le décor de Noël sont conservés.
+Une nouvelle adresse de fichier évite le cache de la première image.
+
+Prompt utilisé :
+Edit target: the attached Warrenfall Christmas gift-exchange illustration. Precise anatomy correction ONLY. Each of the THREE rabbits must have EXACTLY TWO lop ears TOTAL, one anatomically attached to each side of its head. Remove every duplicate ear, ear-shaped extra lobe or flap; clean single silhouettes, no second pair behind or alongside the real ears. Azazel on left: retain two long dark drooping ears, white blaze, amber eyes, golden branching fur and halo. Azur center: retain exactly two white floppy ears, blue eyes and scarf. Myco right: retain exactly two brown floppy ears emerging beneath mushroom hat. Show the heads in clear three-quarter view with natural anatomically correct ear attachment; far-side ear may be partly occluded, never duplicated. Preserve the three identities, faces, cute expressions, gifts held in paws, poses, warm detailed burrow, Christmas decorations, camera framing, lighting and painterly game style. No extra limbs, no text, no UI. Wide 16:9.

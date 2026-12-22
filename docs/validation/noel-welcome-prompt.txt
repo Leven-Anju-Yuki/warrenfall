@@ -1,6 +1,6 @@
 Image d'accueil de Noël générée avec l'outil intégré image_gen, sans CLI ni clé API.
 Référence : capture réelle du salon de Warrenfall (partie de démonstration isolée).
-Actif final : assets/img/evenements/noel/accueil-cadeaux.webp, 1280 × 720, environ 200 Ko.
+Actif final : assets/img/evenements/noel/accueil-cadeaux-v2.webp, 1280 × 720, environ 200 Ko.
 Le PNG original généré est conservé dans le dossier generated_images de Codex.
 
 Prompt utilisé :

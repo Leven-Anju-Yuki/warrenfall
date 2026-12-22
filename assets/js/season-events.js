@@ -40,7 +40,7 @@
     // Charger l'illustration uniquement lorsque cette fête est effectivement ouverte.
     const image=art.querySelector('img');
     if(image.dataset.failed==='true'){art.hidden=true;dialog.classList.remove('has-season-art');}
-    if(christmas&&!image.getAttribute('src'))image.src='./assets/img/evenements/noel/accueil-cadeaux.webp';
+    if(christmas&&!image.getAttribute('src'))image.src='./assets/img/evenements/noel/accueil-cadeaux-v2.webp';
     dialog.querySelector('h2').textContent=tr(christmas?'welcomeNoel':'welcome');
     dialog.querySelector('.season-welcome-description').textContent=tr(christmas?'descriptionNoel':'description');
     const list=dialog.querySelector('.season-welcome-dates');list.replaceChildren();

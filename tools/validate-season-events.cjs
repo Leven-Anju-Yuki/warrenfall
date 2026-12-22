@@ -10,7 +10,7 @@ const fixture='<!doctype html><meta charset="utf-8"><meta name="viewport" conten
   await context.route(origin+'/**',async route=>{
    const url=new URL(route.request().url()),relative=url.pathname.slice(1);
    if(relative==='')return route.fulfill({contentType:'text/html',body:fixture});
-   const allowed=/^assets\/(?:js\/(?:season-calendar|season-events)\.js|css\/season-events\.css|i18n\/seasons-(?:fr|en|es|de|ja)\.json|img\/evenements\/noel\/accueil-cadeaux\.webp)$/;
+   const allowed=/^assets\/(?:js\/(?:season-calendar|season-events)\.js|css\/season-events\.css|i18n\/seasons-(?:fr|en|es|de|ja)\.json|img\/evenements\/noel\/accueil-cadeaux-v2\.webp)$/;
    if(!allowed.test(relative))return route.abort();
    await route.fulfill({path:path.resolve(relative)});
   });
