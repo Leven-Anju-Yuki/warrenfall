@@ -4,7 +4,7 @@
 
 Le commit `6fb51ec` conserve le PNG fixe dans le jardin et restaure le GIF pendant l'agilité. Le déploiement [50677651647](https://github.com/Leven-Anju-Yuki/warrenfall/actions/runs/50677651647) a réussi. Le GIF servi sur le site contient les mêmes 484 382 octets que le fichier local validé (huit images), vérification SHA-256 concordante. L'original de la sauvegarde permanente n'a pas été déplacé ni modifié.
 
-## Défaut d'import corrigé localement
+## Défaut d'import corrigé et livré
 
 Le vrai `applyLoadedGame` pouvait remplacer la partie en mémoire puis ignorer le refus d'`autoSave`. Il reprenait aussi la révision actuelle du stockage, au lieu de vérifier celle connue de la fenêtre : un import pouvait ainsi écraser une écriture plus récente d'un autre onglet.
 
@@ -14,7 +14,9 @@ Régression reproductible : `node tools/test-load-save-commit.mjs`. Le test éch
 
 ## Recette navigateur
 
-`p1-browser.json` décrit un parcours exécuté avec le site public et le `script.js` local corrigé. Les profils sont éphémères, les parties entièrement fictives et les fichiers joueurs existants ne sont jamais ouverts.
+Le correctif a été publié dans `a47a865` ; le [déploiement 50692990725](https://github.com/Leven-Anju-Yuki/warrenfall/actions/runs/50692990725) a réussi. Le code `save-import-233` a été vérifié sur l'URL publique.
+
+Après la qualification initiale avec le script local, `p1-browser.json` décrit désormais la **recette du 22 décembre sur le site public sans remplacement de code** : seize contrôles réussis. Les profils sont éphémères, les parties entièrement fictives et les fichiers joueurs existants ne sont jamais ouverts.
 
 - Ancienne sauvegarde chargée : monnaie, œufs, objets inconnus, niveaux et champs futurs conservés.
 - Cuisine et bain : un bouton de soin, centre à moins d'un pixel, tailles tactiles 844 × 390, 915 × 412 et 840 × 360.

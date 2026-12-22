@@ -6,6 +6,8 @@ Le GIF de course est de nouveau publié pour l'agilité ; le jardin garde son PN
 
 Le correctif d'import `save-import-233`, dont la publication est autorisée le 21 décembre, enregistre le candidat avant de remplacer la partie active et refuse les conflits avec un autre onglet. Il est accompagné d'une régression reproduisant le quota et d'un parcours complet d'export/import et de nouvelle adoption. Les mesures de combat couvrent désormais 8 540 combats ; l'[audit économique](docs/validation/economy-balance.md) quantifie les gains et les prix sans réduire la progression existante.
 
+Publication confirmée dans `a47a865` : déploiement GitHub Pages réussi et seize contrôles du parcours navigateur passés sur le site public le 22 décembre, avec des parties fictives. Les preuves sont conservées dans `docs/validation/p1-browser.json`.
+
 ## Suivi du 15 décembre 2026 — travail local
 
 L'[audit Trello](docs/AUDIT_TRELLO_2026-12-15.md) recense les cartes encore ouvertes et distingue code, validations humaines et services à raccorder. Aucune carte n'est passée automatiquement en Réalisé.
