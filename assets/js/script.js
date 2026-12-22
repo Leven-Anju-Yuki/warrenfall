@@ -4919,7 +4919,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 lastSeasonSound = "";
                 return;
             }
-            const fresh = active.filter(event => !(event==='noel'&&window.WarrenfallSeasonEvents) && !eventBannerSeen.has(`${new Date().getFullYear()}:${event}`));
+            const fresh = active.filter(event => !window.WarrenfallSeasonEvents && !eventBannerSeen.has(`${new Date().getFullYear()}:${event}`));
             if (!fresh.length) return;
             if (!body.classList.contains('game-running') || !document.getElementById('startupScreen')?.hidden || body.classList.contains('battle-scene') || document.querySelector('.modal.show,dialog[open]')) {
                 closeEventBanner();

@@ -15,5 +15,11 @@
   "continue": "Seguir jugando",
   "details": "Fechas y duración del evento",
   "beta": "Ampliación de la beta: la Navidad de 2026 sigue activa hasta el 31 de enero de 2027.",
-  "remainingOne": "Queda {n} día"
+  "remainingOne": "Queda {n} día",
+  "welcomeHalloween": "¡Halloween llega a la madriguera!",
+  "descriptionHalloween": "Las linternas se encienden y una suave niebla envuelve la madriguera. Descubre los conejos de temporada durante el evento.",
+  "welcomePaques": "¡La Pascua florece en la madriguera!",
+  "descriptionPaques": "Los compañeros decoran sus huevos y celebran la primavera. Descubre los conejos de temporada durante el evento.",
+  "welcomeLunar": "¡Los faroles iluminan la madriguera!",
+  "descriptionLunar": "Los compañeros se reúnen bajo los faroles para celebrar el Año Nuevo lunar. Descubre los conejos de temporada durante el evento."
 }

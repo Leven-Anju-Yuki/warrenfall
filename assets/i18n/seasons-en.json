@@ -15,5 +15,11 @@
   "continue": "Keep playing",
   "details": "Event dates and duration",
   "beta": "Beta extension: Christmas 2026 stays active through 31 January 2027.",
-  "remainingOne": "{n} day left"
+  "remainingOne": "{n} day left",
+  "welcomeHalloween": "Halloween visits the burrow!",
+  "descriptionHalloween": "Lanterns glow as a gentle mist surrounds the burrow. Discover the seasonal rabbits while the event lasts.",
+  "welcomePaques": "Easter blooms in the burrow!",
+  "descriptionPaques": "Companions decorate their eggs and celebrate the return of spring. Discover the seasonal rabbits while the event lasts.",
+  "welcomeLunar": "Lanterns light up the burrow!",
+  "descriptionLunar": "Companions gather beneath the lanterns to celebrate Lunar New Year. Discover the seasonal rabbits while the event lasts."
 }

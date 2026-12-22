@@ -2,6 +2,13 @@
    L'unique préférence écrite est la liste des accueils déjà affichés. */
 (() => {
   const KEY='warrenfall_season_welcome_v1',icons={noel:'🎄',halloween:'🎃',paques:'🐣',nouvel_an_chinois:'🏮'};
+  // Chaque fête possède son accueil ; aucune date ni récompense n'est copiée ici.
+  const themes={
+    noel:{art:'noel/accueil-cadeaux-v3.webp',title:'welcomeNoel',description:'descriptionNoel'},
+    halloween:{art:'halloween/accueil.webp',title:'welcomeHalloween',description:'descriptionHalloween'},
+    paques:{art:'paques/accueil.webp',title:'welcomePaques',description:'descriptionPaques'},
+    nouvel_an_chinois:{art:'nouvel-an-chinois/accueil.webp',title:'welcomeLunar',description:'descriptionLunar'}
+  };
   const dictionaries=new Map();let access,button,dialog,copy,locale='fr',sequence=0;
   const seen=new Set();
   try{const values=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(values))for(const value of values)if(typeof value==='string')seen.add(value);}catch{}
@@ -34,15 +41,16 @@
     }catch{dictionaries.delete(requested);}
   }
   function render(events){
-    const christmas=events.some(period=>period.event==='noel');
-    dialog.classList.toggle('has-season-art',christmas);
-    const art=dialog.querySelector('.season-welcome-art');art.hidden=!christmas;
+    const theme=themes[events[0]?.event];
+    dialog.classList.toggle('has-season-art',!!theme);
+    const art=dialog.querySelector('.season-welcome-art');art.hidden=!theme;
     // Charger l'illustration uniquement lorsque cette fête est effectivement ouverte.
     const image=art.querySelector('img');
+    const source=theme?'./assets/img/evenements/'+theme.art:'';
+    if(source&&image.getAttribute('src')!==source){delete image.dataset.failed;image.src=source;}
     if(image.dataset.failed==='true'){art.hidden=true;dialog.classList.remove('has-season-art');}
-    if(christmas&&!image.getAttribute('src'))image.src='./assets/img/evenements/noel/accueil-cadeaux-v2.webp';
-    dialog.querySelector('h2').textContent=tr(christmas?'welcomeNoel':'welcome');
-    dialog.querySelector('.season-welcome-description').textContent=tr(christmas?'descriptionNoel':'description');
+    dialog.querySelector('h2').textContent=tr(theme?.title||'welcome');
+    dialog.querySelector('.season-welcome-description').textContent=tr(theme?.description||'description');
     const list=dialog.querySelector('.season-welcome-dates');list.replaceChildren();
     for(const period of events){
       const card=document.createElement('section'),name=document.createElement('h3'),dates=document.createElement('p'),remaining=document.createElement('strong');

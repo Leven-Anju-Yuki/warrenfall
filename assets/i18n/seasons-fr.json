@@ -15,5 +15,11 @@
   "continue": "Continuer à jouer",
   "details": "Dates et durée de l’événement",
   "beta": "Exception bêta : Noël 2026 reste actif jusqu’au 31 janvier 2027.",
-  "remainingOne": "Encore {n} jour"
+  "remainingOne": "Encore {n} jour",
+  "welcomeHalloween": "Halloween frappe au terrier !",
+  "descriptionHalloween": "Les lanternes s’allument et une douce brume enveloppe le terrier. Découvre les lapins de saison pendant cette période.",
+  "welcomePaques": "Pâques fleurit au terrier !",
+  "descriptionPaques": "Les compagnons décorent leurs œufs et célèbrent le retour du printemps. Découvre les lapins de saison pendant cette période.",
+  "welcomeLunar": "Les lanternes éclairent le terrier !",
+  "descriptionLunar": "Les compagnons se réunissent sous les lanternes pour célébrer le Nouvel An chinois. Découvre les lapins de saison pendant cette période."
 }

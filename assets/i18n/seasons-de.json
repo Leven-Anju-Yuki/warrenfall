@@ -15,5 +15,11 @@
   "continue": "Weiterspielen",
   "details": "Zeitraum und Dauer des Events",
   "beta": "Beta-Verlängerung: Weihnachten 2026 bleibt bis einschließlich 31. Januar 2027 aktiv.",
-  "remainingOne": "Noch {n} Tag"
+  "remainingOne": "Noch {n} Tag",
+  "welcomeHalloween": "Halloween besucht den Bau!",
+  "descriptionHalloween": "Laternen leuchten und sanfter Nebel umhüllt den Bau. Entdecke die saisonalen Kaninchen während des Festes.",
+  "welcomePaques": "Ostern blüht im Bau auf!",
+  "descriptionPaques": "Die Gefährten bemalen Eier und feiern den Frühling. Entdecke die saisonalen Kaninchen während des Festes.",
+  "welcomeLunar": "Laternen erhellen den Bau!",
+  "descriptionLunar": "Die Gefährten versammeln sich unter Laternen zum chinesischen Neujahrsfest. Entdecke die saisonalen Kaninchen während des Festes."
 }

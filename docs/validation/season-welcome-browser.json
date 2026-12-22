@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22T20:04:56.389Z",
+  "date": "2026-12-22T20:18:12.788Z",
   "mode": "real seasonal UI, simulated dates, isolated profiles, no player data",
   "results": [
     {
@@ -13,6 +13,7 @@
       "languageSwitch": true,
       "inclusiveEnd": true,
       "automaticExpiry": true,
+      "fourSeasonIllustrations": true,
       "saveUnchanged": true
     },
     {
@@ -26,6 +27,7 @@
       "languageSwitch": true,
       "inclusiveEnd": true,
       "automaticExpiry": true,
+      "fourSeasonIllustrations": true,
       "saveUnchanged": true
     },
     {
@@ -39,6 +41,7 @@
       "languageSwitch": true,
       "inclusiveEnd": true,
       "automaticExpiry": true,
+      "fourSeasonIllustrations": true,
       "saveUnchanged": true
     }
   ]

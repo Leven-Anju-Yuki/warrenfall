@@ -13,6 +13,13 @@ for(const language of ['fr','en','es','de','ja']){
  const copy=JSON.parse(fs.readFileSync('assets/i18n/seasons-'+language+'.json','utf8'));
  for(const [key,slots]of Object.entries({dates:['start','end'],remaining:['n'],until:['date']}))for(const slot of slots)assert.ok(copy[key].includes('{'+slot+'}'));
  assert.ok(copy.welcomeNoel&&copy.close&&copy.continue&&copy.beta);
+ for(const theme of ['Halloween','Paques','Lunar'])assert.ok(copy['welcome'+theme]&&copy['description'+theme]);
+}
+// Les fenêtres utilisent les ancres fournies par le jeu, sans dates dans les images.
+for(const [event,date]of [['halloween',new Date(2028,9,31)],['paques',new Date(2028,3,20)],['nouvel_an_chinois',new Date(2028,1,6)]]){
+ const other={active:()=>[event],windows:()=>({[event]:12}),easter:year=>new Date(year,3,20),lunar:year=>new Date(year,1,6)};
+ const [period]=window.WarrenfallSeasonEvents.periods(date,other);
+ assert.equal(period.event,event);assert.equal(period.year,2028);assert.equal(period.remaining,12);
 }
 assert.equal(stored.get('lapinous_autosave'),'{"carrots":500,"legacy":true}');
 assert.equal(stored.size,1);
