@@ -34,16 +34,18 @@ Référence : https://documentation.onesignal.com/docs/en/onesignal-service-work
    Aucune demande de permission au chargement. La confirmation attend un
    identifiant d'abonnement OneSignal et l'état optedIn. Le SDK ne reçoit pas
    les carottes, objets, identités de partie, exports ou données d'exploration.
-2. Publier le worker et le connecteur après validation des tests et autorisation
-   de publication. Vérifier le HTTP 200 et le type JavaScript du worker publié.
+2. Worker et connecteur d'abonnement publiés au commit a3c6dc3. Déploiement
+   GitHub Pages réussi et HTTP 200 vérifiés pour les six ressources concernées.
+   La recette publique avec une partie synthétique conserve monnaie et inventaire.
 3. La propriétaire active les notifications sur son téléphone de test. Vérifier
    une réception réelle jeu fermé avant de déclarer le service fonctionnel.
 4. Relier la planification des retours d'exploration à un service distant durable.
    GitHub Pages héberge les fichiers statiques ; il ne remplace pas ce service.
    Un calendrier local au navigateur n'est pas une garantie jeu fermé.
-   Le transport déclare donc `scheduleReady: false` : les réglages de catégories
-   sont conservés pour la suite, mais aucun programme de retours n'est envoyé.
-   Le dialogue précise que seules les annonces du jeu sont disponibles.
+   Le service durable et le client existent maintenant en local ; voir
+   `docs/SERVICE_NOTIFICATIONS.md`. `schedulerUrl` reste vide en attendant
+   l'hébergement HTTPS et la clé privée. Le transport déclare donc encore
+   `scheduleReady: false` : aucun programme de retours n'est envoyé en production.
 5. Valider consentement, désactivation, catégories, absence de doublons et absence
    d'envoi pour les autosauvegardes. Ne transmettre aucune sauvegarde complète.
 

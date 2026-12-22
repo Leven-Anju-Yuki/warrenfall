@@ -10,13 +10,16 @@
   const templates = new Map();
   const loading = new Map();
   const normalize = text => text.normalize('NFC').replace(/\s+/g, ' ').trim();
+  // Les deux apostrophes françaises désignent le même libellé. Cette clé
+  // n'est jamais réécrite dans un nom ou dans les données de sauvegarde.
+  const lookupKey = text => normalize(text).replace(/’/g,"'").toLocaleLowerCase('fr');
   const localeBase = new URL('../i18n/', document.currentScript?.src || new URL('./assets/js/game-languages.js', document.baseURI));
   async function loadLanguage(locale) {
     if (!Object.hasOwn(languages, locale)) throw new Error('Langue inconnue');
     if (locale === 'fr' || dictionaries.has(locale)) return;
     if (!loading.has(locale)) {
       loading.set(locale, (async () => {
-        const response = await fetch(new URL(locale + '.json?v=translations-180', localeBase));
+        const response = await fetch(new URL(locale + '.json?v=translations-234', localeBase));
         if (!response.ok) throw new Error('Langue indisponible');
         const data = await response.json();
         if (data.version !== 1 || data.language !== locale || !data.strings || typeof data.strings !== 'object' || Array.isArray(data.strings)) throw new Error('Catalogue de langue invalide');
@@ -31,7 +34,7 @@
           const pattern = chunks.map((chunk, index) => chunk + (index < parameters.length ? (/^(?:n|count|level|step|steps)$/.test(parameters[index]) ? '(\\d+)' : '(.+?)') : '')).join('');
           return { pattern: new RegExp('^' + pattern + '$', 'iu'), parameters, target };
         });
-        dictionaries.set(locale, new Map(Object.entries(data.strings)));
+        dictionaries.set(locale, new Map(Object.entries(data.strings).map(([source,target])=>[lookupKey(source),target])));
         templates.set(locale, patterns);
       })().finally(() => loading.delete(locale)));
     }
@@ -44,18 +47,18 @@
   try { const stored = localStorage.getItem(key); if (Object.hasOwn(languages, stored)) preferredLanguage = stored; } catch (_) {}
   const records = new WeakMap();
   const attributeRecords = new WeakMap();
-  const excluded = 'script,style,textarea,input,[contenteditable], [data-no-translate], [translate="no"],#languageControl,#brandTitle,.adoption-name,.rabbit-name,.bunny-name';
+  const excluded = 'script,style,textarea,input,[contenteditable], [data-no-translate], [translate="no"],#languageControl,#brandTitle,.adoption-name,.rabbit-name,.bunny-name,.active-rabbit-name,.salon-rabbit-friend>span,[data-rabbit-name]';
   function translate(text, locale = language, depth = 0) {
     if (locale === 'fr' || !Object.hasOwn(languages, locale)) return text;
     const dictionary = dictionaries.get(locale);
     if (!dictionary) return text;
     const trimmed = normalize(text);
-    const direct = dictionary.get(trimmed.toLocaleLowerCase('fr'));
-    if (direct) return text.replace(text.trim(), direct);
+    const direct = dictionary.get(lookupKey(trimmed));
+    if (direct) return text.replace(text.trim(), () => direct);
     // Les flèches et émojis restent en place autour du libellé traduit.
     const match = trimmed.match(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u);
-    const row = match && dictionary.get(match[2].toLocaleLowerCase('fr'));
-    if (row) return text.replace(text.trim(), match[1] + row + match[3]);
+    const row = match && dictionary.get(lookupKey(match[2]));
+    if (row) return text.replace(text.trim(), () => match[1] + row + match[3]);
     // Le décor (émoji, coche) reste autour du texte, les nombres restent exacts.
     const candidates = [{value:trimmed, prefix:'', suffix:''}];
     if (match) candidates.push(
@@ -68,7 +71,7 @@
         if (!found) continue;
         const rendered = entry.target.replace(/\{(\w+)\}/g, (_, parameter) => {
           const captured = found[entry.parameters.indexOf(parameter) + 1];
-          return parameter === 'item' && depth < 2 ? translate(captured, locale, depth + 1) : captured;
+          return ['item','event'].includes(parameter) && depth < 2 ? translate(captured, locale, depth + 1) : captured;
         });
         return text.replace(text.trim(), () => prefix + rendered + suffix);
       }

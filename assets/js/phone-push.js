@@ -4,7 +4,7 @@
    présenter un abonnement aux annonces comme un retour d'expédition programmé. */
 (() => {
   const SDK='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
-  let config,loading,sdk,operation=Promise.resolve();
+  let config,loading,sdk,operation=Promise.resolve(),schedule;
   const bounded=(promise,ms,message)=>new Promise((resolve,reject)=>{
     const timer=setTimeout(()=>reject(Error(message)),ms);
     Promise.resolve(promise).then(value=>{clearTimeout(timer);resolve(value);},error=>{clearTimeout(timer);reject(error);});
@@ -58,6 +58,7 @@
     });
   }
   function disable(){return serialize(async()=>{
+    await schedule?.disable();
     const instance=sdk||await bounded(loadSDK(),20000,'Désactivation non confirmée : réessaie avec Internet.');
     await bounded(instance.User.PushSubscription.optOut(),15000,'Désactivation non confirmée : réessaie avec Internet.');
     if(instance.User.PushSubscription.optedIn)throw Error('Désactivation non confirmée : réessaie avec Internet.');
@@ -73,8 +74,14 @@
       const base=new URL('./',document.baseURI),scope=new URL('push/onesignal/',base);
       if(value.serviceWorkerScope!==scope.pathname||value.serviceWorkerPath!==`${scope.pathname.slice(1)}OneSignalSDKWorker.js`)return;
       config=value;
-      window.LapinousNotifications.configureTransport({ready:true,scheduleReady:false,enable,disable,
-        replaceSchedule:async()=>{throw Error('Planification distante non connectée');}});
+      if(value.schedulerUrl&&window.WarrenfallNotificationSchedule)schedule=window.WarrenfallNotificationSchedule.create(value.schedulerUrl,async()=>{
+        const instance=sdk||await bounded(loadSDK(),20000,'Service de notifications indisponible.');
+        const sub=instance.User.PushSubscription;
+        if(!sub.id||!sub.token||!instance.User.onesignalId)throw Error('Abonnement de notifications non confirmé.');
+        return {subscriptionId:sub.id,userId:instance.User.onesignalId,pushToken:sub.token};
+      });
+      window.LapinousNotifications.configureTransport({ready:true,scheduleReady:!!schedule,enable,disable,
+        replaceSchedule:schedule?.replaceSchedule||async function(){throw Error('Planification distante non connectée');}});
       // Un abonnement existant se rétablit sans nouvelle demande de permission.
       if(window.LapinousNotifications.preferences().enabled&&Notification.permission==='granted')loadSDK().catch(()=>{});
     }catch{/* Le jeu reste utilisable si le service ou Internet est indisponible. */}
