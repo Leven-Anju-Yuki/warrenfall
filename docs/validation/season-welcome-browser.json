@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-22T14:50:27.314Z",
+  "mode": "real seasonal UI, simulated dates, isolated profiles, no player data",
+  "results": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "visibleDates": true,
+      "automaticWelcomeOnce": true,
+      "reopen": true,
+      "languageSwitch": true,
+      "inclusiveEnd": true,
+      "automaticExpiry": true,
+      "saveUnchanged": true
+    },
+    {
+      "viewport": {
+        "width": 915,
+        "height": 412
+      },
+      "visibleDates": true,
+      "automaticWelcomeOnce": true,
+      "reopen": true,
+      "languageSwitch": true,
+      "inclusiveEnd": true,
+      "automaticExpiry": true,
+      "saveUnchanged": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "visibleDates": true,
+      "automaticWelcomeOnce": true,
+      "reopen": true,
+      "languageSwitch": true,
+      "inclusiveEnd": true,
+      "automaticExpiry": true,
+      "saveUnchanged": true
+    }
+  ]
+}

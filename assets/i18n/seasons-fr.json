@@ -1,0 +1,19 @@
+{
+  "noel": "Noël",
+  "halloween": "Halloween",
+  "paques": "Pâques",
+  "nouvel_an_chinois": "Nouvel An chinois",
+  "welcomeNoel": "Noël s’installe au terrier !",
+  "welcome": "La fête s’invite au terrier !",
+  "descriptionNoel": "Les compagnons échangent leurs cadeaux et le terrier s’illumine. Retrouve les lapins de saison dans les œufs et les décorations dans la boutique de Noël.",
+  "description": "Profite de l’ambiance de la fête et découvre les lapins de cette période.",
+  "until": "Jusqu’au {date}",
+  "dates": "Du {start} au {end} inclus",
+  "remaining": "Encore {n} jours",
+  "lastDay": "Dernier jour !",
+  "close": "Fermer",
+  "continue": "Continuer à jouer",
+  "details": "Dates et durée de l’événement",
+  "beta": "Exception bêta : Noël 2026 reste actif jusqu’au 31 janvier 2027.",
+  "remainingOne": "Encore {n} jour"
+}

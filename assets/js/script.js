@@ -1035,12 +1035,8 @@ document.addEventListener("DOMContentLoaded", () => {
             if (withinDays(date, new Date(year, 9, 31), windows.halloween))
                 active.push("halloween");
 
-            // Noël : ancrée le 25 décembre, ± N jours — on teste l'année en cours ET la
-            // précédente pour couvrir début janvier (le 25 décembre d'avant reste "récent").
-            if (
-                withinDays(date, new Date(year, 11, 25), windows.noel) ||
-                withinDays(date, new Date(year - 1, 11, 25), windows.noel)
-            )
+            // Le calendrier partagé prolonge uniquement Noël 2026 pour la bêta.
+            if (window.WarrenfallSeasons.christmasActive(date, windows.noel))
                 active.push("noel");
 
             // Pâques : date mobile calculée chaque année, ± N jours (réglable)
@@ -1099,7 +1095,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const anchors={halloween:new Date(y,9,31),noel:new Date(y,11,25),paques:getEasterDate(y),nouvel_an_chinois:getChineseNewYearDate(y)};
                 for(const [event,anchor] of Object.entries(anchors)){
                     const width=Number(windows[event]);if(!anchor||!Number.isFinite(width)||width<0||width>366)continue;
-                    const startsAt=event==='nouvel_an_chinois'?new Date(y,anchor.getMonth(),anchor.getDate()-width).getTime():anchor.getTime()-width*86400000;
+                    const startsAt=event==='noel'?window.WarrenfallSeasons.christmasRange(y,width).start.getTime():event==='nouvel_an_chinois'?new Date(y,anchor.getMonth(),anchor.getDate()-width).getTime():anchor.getTime()-width*86400000;
                     periods.push({event,year:y,label:EVENT_LABELS[event],startsAt});
                 }
             }
@@ -4901,6 +4897,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+        window.WarrenfallSeasonEvents?.init({active:currentActiveEvents,windows:loadEventWindows,easter:getEasterDate,lunar:getChineseNewYearDate,testing:()=>adminTesting});
         let eventBannerTimer;
         const eventBannerSeen = new Set();
         try { for (const id of JSON.parse(sessionStorage.getItem('warrenfall_event_banner_seen_v1') || '[]')) eventBannerSeen.add(id); } catch {}
@@ -4922,7 +4919,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 lastSeasonSound = "";
                 return;
             }
-            const fresh = active.filter(event => !eventBannerSeen.has(`${new Date().getFullYear()}:${event}`));
+            const fresh = active.filter(event => !(event==='noel'&&window.WarrenfallSeasonEvents) && !eventBannerSeen.has(`${new Date().getFullYear()}:${event}`));
             if (!fresh.length) return;
             if (!body.classList.contains('game-running') || !document.getElementById('startupScreen')?.hidden || body.classList.contains('battle-scene') || document.querySelector('.modal.show,dialog[open]')) {
                 closeEventBanner();

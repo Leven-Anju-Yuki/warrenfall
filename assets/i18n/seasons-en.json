@@ -1,0 +1,19 @@
+{
+  "noel": "Christmas",
+  "halloween": "Halloween",
+  "paques": "Easter",
+  "nouvel_an_chinois": "Lunar New Year",
+  "welcomeNoel": "Christmas comes to the burrow!",
+  "welcome": "A celebration comes to the burrow!",
+  "descriptionNoel": "Companions exchange gifts as the burrow lights up. Find seasonal rabbits in eggs and decorations in the Christmas shop.",
+  "description": "Enjoy the festive atmosphere and discover this season’s rabbits.",
+  "until": "Until {date}",
+  "dates": "From {start} to {end}, inclusive",
+  "remaining": "{n} days left",
+  "lastDay": "Last day!",
+  "close": "Close",
+  "continue": "Keep playing",
+  "details": "Event dates and duration",
+  "beta": "Beta extension: Christmas 2026 stays active through 31 January 2027.",
+  "remainingOne": "{n} day left"
+}

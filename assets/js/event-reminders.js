@@ -8,7 +8,7 @@
       for(const [event,anchor] of Object.entries(anchors)) {
         const width=Number(windows[event]);
         if(!anchor||!Number.isFinite(width)||width<0||width>366)continue;
-        const start=new Date(anchor.getFullYear(),anchor.getMonth(),anchor.getDate()-Math.floor(width));
+        const start=event==='noel'&&window.WarrenfallSeasons?window.WarrenfallSeasons.christmasRange(year,width).start:new Date(anchor.getFullYear(),anchor.getMonth(),anchor.getDate()-Math.floor(width));
         const days=day(start)-day(now);
         if(days>=1&&days<=5)result.push({id:`${event}:${year}`,event,start,days});
       }

@@ -1,0 +1,19 @@
+{
+  "noel": "Weihnachten",
+  "halloween": "Halloween",
+  "paques": "Ostern",
+  "nouvel_an_chinois": "Mondneujahr",
+  "welcomeNoel": "Weihnachten zieht in den Bau ein!",
+  "welcome": "Ein Fest zieht in den Bau ein!",
+  "descriptionNoel": "Die Gefährten tauschen Geschenke aus und der Bau erstrahlt. Entdecke saisonale Kaninchen in den Eiern und Dekorationen im Weihnachtsladen.",
+  "description": "Genieße die festliche Stimmung und entdecke die Kaninchen dieser Saison.",
+  "until": "Bis {date}",
+  "dates": "Vom {start} bis einschließlich {end}",
+  "remaining": "Noch {n} Tage",
+  "lastDay": "Letzter Tag!",
+  "close": "Schließen",
+  "continue": "Weiterspielen",
+  "details": "Zeitraum und Dauer des Events",
+  "beta": "Beta-Verlängerung: Weihnachten 2026 bleibt bis einschließlich 31. Januar 2027 aktiv.",
+  "remainingOne": "Noch {n} Tag"
+}

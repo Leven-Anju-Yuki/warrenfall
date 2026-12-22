@@ -1,0 +1,20 @@
+.resource-wallet .season-event-button{pointer-events:auto;border:0;border-left:1px solid #d5bd98;background:none;color:#63513e;padding:3px 0 3px 8px;min-height:28px;max-width:180px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.resource-wallet .season-event-button[hidden]{display:none}
+.season-event-button:focus-visible,.season-welcome button:focus-visible{outline:3px solid #6b526a;outline-offset:3px}
+.season-welcome{width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid #c9ab7a;border-radius:22px;background:#fff8eb;color:#513e35;overflow:auto;box-shadow:0 20px 70px #21161266}
+.season-welcome::backdrop{background:#211b23a8;backdrop-filter:blur(4px)}
+.season-welcome-art{background:#523d2d;line-height:0}
+.season-welcome-art img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;max-height:42dvh}
+.season-welcome-content{position:relative;padding:22px 28px 24px}
+.season-welcome h2{font-family:var(--font-display,Georgia,serif);font-size:clamp(23px,3vw,34px);line-height:1.2;color:#65445f;margin:0 38px 12px 0}
+.season-welcome-description{line-height:1.55;margin:0 0 16px;font-size:15px}
+.season-welcome-close{position:absolute;right:14px;top:14px;width:40px;height:40px;border:1px solid #d4bd98;border-radius:50%;background:#fffaf0;color:#65445f;font-size:25px;cursor:pointer}
+.season-welcome-dates{display:grid;gap:10px;margin-bottom:16px}
+.season-welcome-dates section{border:1px solid #dfcfad;border-radius:13px;padding:12px 15px;background:#f6eedb}
+.season-welcome h3{margin:0 0 6px;font-size:17px;color:#496247}
+.season-welcome-dates p{margin:0 0 5px;font-size:14px;line-height:1.45}
+.season-welcome-dates strong{color:#496247;font-size:14px}
+.season-welcome-dates .season-beta-note{margin-top:7px;margin-bottom:0;font-size:12px;color:#786548}
+.season-welcome-continue{display:block;margin-left:auto;min-height:44px;padding:10px 22px;border:1px solid #64784c;border-radius:12px;background:#667d50;color:white;font:inherit;font-weight:600;cursor:pointer}
+@media(max-height:560px) and (min-width:650px){.season-welcome[open].has-season-art{display:grid;grid-template-columns:44% 56%;overflow:hidden}.season-welcome-art{display:flex;align-items:center;justify-content:center}.season-welcome-art img{max-height:none;aspect-ratio:auto;height:auto}.season-welcome-content{padding:18px 22px;max-height:calc(100dvh - 26px);overflow:auto}.season-welcome h2{font-size:24px}.season-welcome-description{font-size:13px;line-height:1.4;margin-bottom:10px}.season-welcome-dates{margin-bottom:10px}.season-welcome-dates section{padding:9px 12px}}
+@media(max-width:500px){.season-welcome-content{padding:18px}.season-welcome-art img{max-height:28dvh}.season-welcome-description{font-size:14px}.resource-wallet .season-event-button{font-size:10px;max-width:135px}.season-welcome-continue{width:100%}}

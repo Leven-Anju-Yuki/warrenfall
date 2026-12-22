@@ -1,0 +1,19 @@
+{
+  "noel": "Navidad",
+  "halloween": "Halloween",
+  "paques": "Pascua",
+  "nouvel_an_chinois": "Año Nuevo lunar",
+  "welcomeNoel": "¡La Navidad llega a la madriguera!",
+  "welcome": "¡La fiesta llega a la madriguera!",
+  "descriptionNoel": "Los compañeros intercambian regalos y la madriguera se ilumina. Encuentra conejos de temporada en los huevos y adornos en la tienda de Navidad.",
+  "description": "Disfruta del ambiente festivo y descubre los conejos de esta temporada.",
+  "until": "Hasta el {date}",
+  "dates": "Del {start} al {end}, ambos incluidos",
+  "remaining": "Quedan {n} días",
+  "lastDay": "¡Último día!",
+  "close": "Cerrar",
+  "continue": "Seguir jugando",
+  "details": "Fechas y duración del evento",
+  "beta": "Ampliación de la beta: la Navidad de 2026 sigue activa hasta el 31 de enero de 2027.",
+  "remainingOne": "Queda {n} día"
+}
