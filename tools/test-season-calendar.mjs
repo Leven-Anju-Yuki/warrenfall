@@ -14,5 +14,9 @@ vm.createContext(gameContext);vm.runInContext(functionText,gameContext);
 assert.ok(gameContext.currentActiveEvents(new Date(2027,0,20)).includes('noel'));
 assert.ok(!gameContext.currentActiveEvents(new Date(2027,1,1)).includes('noel'));
 assert.ok(gameContext.currentActiveEvents(new Date(2027,9,31)).includes('halloween'));
-const html=fs.readFileSync('index.html','utf8');assert.ok(html.indexOf('season-calendar.js')<html.indexOf('script.js?v=noel-welcome-237'));
+// Vérifier l'ordre de chargement indépendamment du numéro de cache du jeu.
+const html=fs.readFileSync('index.html','utf8');
+const mainScript=html.search(/src=["']\.\/assets\/js\/script\.js(?:\?[^"']*)?["']/);
+const calendarScript=html.indexOf('season-calendar.js');
+assert.ok(calendarScript>=0&&mainScript>calendarScript);
 console.log('Christmas 2026: beta extension through 31 January 2027 inclusive, automatic expiry, following seasons unchanged, no save access OK');

@@ -10,7 +10,7 @@ const fixture='<!doctype html><meta charset="utf-8"><meta name="viewport" conten
   await context.route(origin+'/**',async route=>{
    const url=new URL(route.request().url()),relative=url.pathname.slice(1);
    if(relative==='')return route.fulfill({contentType:'text/html',body:fixture});
-   const allowed=/^assets\/(?:js\/(?:season-calendar|season-events)\.js|css\/season-events\.css|i18n\/seasons-(?:fr|en|es|de|ja)\.json|img\/evenements\/(?:noel\/accueil-cadeaux-v3|(?:halloween|paques|nouvel-an-chinois)\/accueil)\.webp)$/;
+   const allowed=/^assets\/(?:js\/(?:season-calendar|season-events)\.js|css\/season-events\.css|i18n\/seasons-(?:fr|en|es|de|ja)\.json|img\/evenements\/(?:noel\/accueil-cadeaux-v4|(?:halloween|paques|nouvel-an-chinois)\/accueil-v2)\.webp)$/;
    if(!allowed.test(relative))return route.abort();
    await route.fulfill({path:path.resolve(relative)});
   });
@@ -41,9 +41,9 @@ const fixture='<!doctype html><meta charset="utf-8"><meta name="viewport" conten
   // Changer de fête dans la même page doit changer l'image, le titre et les dates.
   // Les ancres mobiles sont injectées : ce test vérifie l'interface, pas l'éphéméride.
   for(const [event,date,title,path]of [
-   ['halloween','2027-10-31T12:00:00Z','Halloween','halloween/accueil.webp'],
-   ['paques','2027-04-20T12:00:00Z','Easter','paques/accueil.webp'],
-   ['nouvel_an_chinois','2027-02-06T12:00:00Z','Lanterns','nouvel-an-chinois/accueil.webp']
+   ['halloween','2027-10-31T12:00:00Z','Halloween','halloween/accueil-v2.webp'],
+   ['paques','2027-04-20T12:00:00Z','Easter','paques/accueil-v2.webp'],
+   ['nouvel_an_chinois','2027-02-06T12:00:00Z','Lanterns','nouvel-an-chinois/accueil-v2.webp']
   ]){
    await page.evaluate(event=>{window.testSeason=event;},event);
    await page.clock.setSystemTime(new Date(date));await page.clock.fastForward(2100);

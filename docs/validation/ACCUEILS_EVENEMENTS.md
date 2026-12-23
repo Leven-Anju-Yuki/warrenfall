@@ -8,15 +8,21 @@ demande donc pas de régénérer une image.
 
 ## Apparence et chargement
 
-- Noël : ramifications dorées rétablies sur les oreilles d'Azazel ;
-  suppression de la forme d'oreille supplémentaire près de la joue d'Azur.
-- Halloween : lanternes et citrouille, ambiance douce.
-- Pâques : décoration d'œufs et printemps.
-- Nouvel An chinois : lanternes rouges et dorées, sans animal ni année imposée.
+- Noël : Azazel, Santa Rabbit, Mrs Claus et Elf Rabbit échangent leurs cadeaux.
+- Halloween : Azazel, Lord Noctis et Lady Etheria éclairent une citrouille.
+- Pâques : Azazel, Easter King, Tooth Fairy et Egg Guardian décorent des œufs.
+- Nouvel An chinois : Azazel, Jinfu, Denghua et Longyun installent une lanterne.
+
+Les compagnons saisonniers remplacent Azur et Myco. Leur apparence est guidée
+par les images des personnages réellement présents dans le jeu. Les trois ou
+quatre personnages gardent des silhouettes séparées et de l'espace autour d'eux.
+Le doré des oreilles d'Azazel est réduit à quelques lignes fines pour laisser
+le pelage visible. Les anciennes illustrations restent conservées.
 
 Les illustrations sont générées avec l'outil intégré image_gen puis exportées
-en WebP 1280 × 720. Les prompts sont conservés dans
-`season-illustration-prompts.json`. Les fichiers PNG d'origine sont conservés.
+en WebP 1280 × 720. Le fichier `season-cast-prompts.json` conserve les prompts
+et décrit les nouvelles compositions et leurs références.
+Les prompts précédents et les fichiers PNG d'origine sont conservés.
 
 Chaque accueil utilise les textes de la langue choisie (français, anglais,
 espagnol, allemand et japonais), les mêmes contrôles de fermeture et la même
