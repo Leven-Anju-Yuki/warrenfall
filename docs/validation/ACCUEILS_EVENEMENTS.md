@@ -9,19 +9,25 @@ demande donc pas de régénérer une image.
 ## Apparence et chargement
 
 - Noël : Azazel, Santa Rabbit, Mrs Claus et Elf Rabbit échangent leurs cadeaux.
-- Halloween : Azazel, Lord Noctis et Lady Etheria éclairent une citrouille.
-- Pâques : Azazel, Easter King, Tooth Fairy et Egg Guardian décorent des œufs.
+- Halloween : Azazel découpe une citrouille pendant que Lord Noctis et Lady
+  Etheria emballent les bonbons pour la fête.
+- Pâques : Azazel, Easter King et Tooth Fairy peignent les œufs avec leurs
+  pinceaux, aidés par Egg Guardian, dans un véritable atelier de peinture.
 - Nouvel An chinois : Azazel, Jinfu, Denghua et Longyun installent une lanterne.
 
 Les compagnons saisonniers remplacent Azur et Myco. Leur apparence est guidée
 par les images des personnages réellement présents dans le jeu. Les trois ou
 quatre personnages gardent des silhouettes séparées et de l'espace autour d'eux.
-Le doré des oreilles d'Azazel est réduit à quelques lignes fines pour laisser
-le pelage visible. Les anciennes illustrations restent conservées.
+Le doré d'Azazel conserve des ramifications organiques en forme d'arbre,
+avec de petites branches qui se divisent ; de simples traits ne conviennent pas.
+Seule leur densité à Noël est réduite pour laisser le pelage nettement visible.
+Les autres fêtes reprennent le motif ramifié qui avait été retenu auparavant.
+Les anciennes illustrations restent conservées.
 
 Les illustrations sont générées avec l'outil intégré image_gen puis exportées
-en WebP 1280 × 720. Le fichier `season-cast-prompts.json` conserve les prompts
-et décrit les nouvelles compositions et leurs références.
+en WebP 1280 × 720. Le fichier `season-activity-prompts.json` conserve les
+prompts de correction du motif et des activités. `season-cast-prompts.json`
+décrit le choix des compagnons et leurs références.
 Les prompts précédents et les fichiers PNG d'origine sont conservés.
 
 Chaque accueil utilise les textes de la langue choisie (français, anglais,

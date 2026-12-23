@@ -4,10 +4,10 @@
   const KEY='warrenfall_season_welcome_v1',icons={noel:'🎄',halloween:'🎃',paques:'🐣',nouvel_an_chinois:'🏮'};
   // Chaque fête possède son accueil ; aucune date ni récompense n'est copiée ici.
   const themes={
-    noel:{art:'noel/accueil-cadeaux-v4.webp',title:'welcomeNoel',description:'descriptionNoel'},
-    halloween:{art:'halloween/accueil-v2.webp',title:'welcomeHalloween',description:'descriptionHalloween'},
-    paques:{art:'paques/accueil-v2.webp',title:'welcomePaques',description:'descriptionPaques'},
-    nouvel_an_chinois:{art:'nouvel-an-chinois/accueil-v2.webp',title:'welcomeLunar',description:'descriptionLunar'}
+    noel:{art:'noel/accueil-cadeaux-v5.webp',title:'welcomeNoel',description:'descriptionNoel'},
+    halloween:{art:'halloween/accueil-v3.webp',title:'welcomeHalloween',description:'descriptionHalloween'},
+    paques:{art:'paques/accueil-v3.webp',title:'welcomePaques',description:'descriptionPaques'},
+    nouvel_an_chinois:{art:'nouvel-an-chinois/accueil-v3.webp',title:'welcomeLunar',description:'descriptionLunar'}
   };
   const dictionaries=new Map();let access,button,dialog,copy,locale='fr',sequence=0;
   const seen=new Set();
