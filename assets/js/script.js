@@ -3476,14 +3476,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 })
                 .join("");
             gameArea.innerHTML = `
-            <div class="action-row opponent-selection" style="flex-direction:column;align-items:center;">
-                <div class="agility-hint">Puissance de ton équipe (${teamKeys.length} lapin${teamKeys.length > 1 ? "s" : ""}) : <strong>${power}</strong> — choisis un adversaire 🥕</div>
-                <div class="boss-grid">${rows}</div>
-                <button class="ghost-btn" onclick="leaveAdventure()" style="margin-top:10px;">← Retour au jardin</button>
-            </div>`;
+            <section class="opponent-selection" aria-label="Choisir un adversaire">
+                <aside class="opponent-team-summary">
+                    <div class="agility-hint">Puissance de ton équipe (${teamKeys.length} lapin${teamKeys.length > 1 ? "s" : ""}) : <strong>${power}</strong> — choisis un adversaire 🥕</div>
+                    <div class="opponent-rabbit-spot"></div>
+                    <button class="ghost-btn" onclick="leaveAdventure()">← Retour au jardin</button>
+                </aside>
+                <div class="opponent-roster" tabindex="0" aria-label="Adversaires disponibles"><div class="boss-grid">${rows}</div></div>
+            </section>`;
             // Pose d'accueil immobile, distincte de l'animation du jardin.
             rabbitImage.src = './assets/img/Zone_jardin/entrainement.png';
-            gameArea.appendChild(rabbitImage);
+            gameArea.querySelector('.opponent-rabbit-spot').appendChild(rabbitImage);
         };
 
         window.leaveAdventure = function () {

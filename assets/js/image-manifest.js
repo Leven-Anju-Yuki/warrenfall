@@ -1,5 +1,6 @@
-/* Généré par tools/cloudinary-activate.mjs ; URLs publiques uniquement. */
+/* Généré automatiquement ; URLs publiques uniquement. */
 window.LapinousImageManifest = {
+  "assets/img/evenements/noel/accueil-cadeaux.webp": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1797969793/lapinous/evenements/noel/accueil-cadeaux__webp_c515dc3026a25309.webp",
   "assets/img/icons/error-403.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1796735575/lapinous/icons/error-403__png_282ea5b470530db8.png",
   "assets/img/icons/error-404.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1796735580/lapinous/icons/error-404__png_284e36434ec8ae33.png",
   "assets/img/icons/error-offline.png": "https://res.cloudinary.com/dgrszi9wf/image/upload/v1796735583/lapinous/icons/error-offline__png_1ead97a1e0415964.png",

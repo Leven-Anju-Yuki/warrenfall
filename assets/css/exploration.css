@@ -35,3 +35,35 @@ body.rabbit-exploring #rabbitImage,body.rabbit-exploring #salonActiveRabbitSpot{
 .exploration-feedback:empty{display:none}.exploration-dialog h3{font-size:18px;margin:16px 0 10px}
 @media(max-width:850px){.exploration-dialog[data-biome] .exploration-layout{grid-template-columns:1fr}.exploration-dialog[data-biome] .exploration-guide{position:relative;top:auto}.exploration-trail{height:210px}.exploration-walker{width:140px;height:190px;left:calc(50% - 70px)}}
 @media(orientation:landscape) and (max-height:500px){.exploration-dialog[data-biome] .exploration-layout{grid-template-columns:minmax(140px,.7fr) minmax(280px,1.3fr);gap:10px}.exploration-dialog[data-biome] .exploration-guide{position:sticky;top:6px}.exploration-trail{height:210px}.exploration-walker{width:120px;height:170px}.exploration-details{font-size:12px}.exploration-availability{font-size:12px;padding:9px}.exploration-dialog[data-biome] .exploration-layout>section{padding:12px}}
+
+/* Le guide garde sa place dans la fenêtre ; seuls les choix et voyages défilent.
+   Les horaires, les départs et les récompenses ne dépendent pas de cette disposition. */
+.exploration-dialog[open][data-biome]{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:10px;overflow:hidden;padding:16px;}
+.exploration-dialog[data-biome] header{min-width:0;padding:8px 12px;}
+.exploration-dialog[data-biome] .exploration-intro{margin:0;padding:8px 12px;font-size:13px;}
+.exploration-dialog[data-biome] .exploration-layout{min-height:0;min-width:0;overflow:hidden;align-items:stretch;grid-template-columns:minmax(160px,.8fr) minmax(0,1.2fr);grid-template-rows:minmax(0,1fr);gap:14px;}
+.exploration-dialog[data-biome] .exploration-guide{position:relative;top:auto;min-width:0;min-height:0;height:100%;overflow:hidden;}
+.exploration-dialog[data-biome] .exploration-layout>section{min-width:0;min-height:0;height:100%;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;padding:14px;overflow-wrap:anywhere;}
+.exploration-dialog[data-biome] .exploration-trail{height:100%;min-height:0;}
+.exploration-dialog[data-biome] .exploration-walker{width:min(70%,220px);height:calc(100% - 55px);max-height:320px;left:50%;translate:-50% 0;bottom:52px;}
+.exploration-dialog[data-biome] .exploration-guide-speech{bottom:2px;max-width:95%;font-size:12px;}
+.exploration-dialog[data-biome] .exploration-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.exploration-dialog[data-biome] .exploration-form label:last-child{grid-column:auto;}
+.exploration-dialog[data-biome] .exploration-details{margin:12px 0;}
+/* Le trajet s'adapte aussi à une colonne étroite, sans sortir le lapin du cadre. */
+.exploration-dialog[data-biome] .exploration-walker[data-pose=walk]{animation-name:exploration-in-view;}
+@keyframes exploration-in-view{from{left:6px;translate:0 0}to{left:calc(100% - 6px);translate:-100% 0}}
+@media(max-width:600px) and (min-height:501px){
+    .exploration-dialog[open][data-biome]{padding:10px;gap:7px;}
+    .exploration-dialog[data-biome] .exploration-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(115px,21dvh,175px) minmax(0,1fr);gap:8px;}
+    .exploration-dialog[data-biome] .exploration-walker{height:calc(100% - 36px);max-width:125px;bottom:34px;}
+    .exploration-dialog[data-biome] .exploration-guide-speech{font-size:11px;padding:5px 9px;}
+    .exploration-dialog[data-biome] .exploration-layout>section{padding:10px;}
+}
+@media(max-height:500px){
+    .exploration-dialog[open][data-biome]{inset:6px;width:calc(100vw - 12px);height:calc(100dvh - 12px);padding:8px;gap:6px;}
+    .exploration-dialog[data-biome] header,.exploration-dialog[data-biome] .exploration-intro{padding:5px 9px;}
+    .exploration-dialog[data-biome] .exploration-layout{grid-template-columns:minmax(125px,.65fr) minmax(0,1.35fr);gap:9px;}
+    .exploration-dialog[data-biome] .exploration-walker{height:calc(100% - 44px);max-width:145px;bottom:42px;}
+    .exploration-dialog[data-biome] .exploration-layout>section{padding:10px;}
+}
