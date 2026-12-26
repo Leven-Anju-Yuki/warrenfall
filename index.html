@@ -12,7 +12,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Warrenfall : Les Chroniques de Garenne</title>
         <link rel="stylesheet" href="./assets/css/game-languages.css?v=translations-180">
-        <script defer src="./assets/js/game-languages.js?v=icons-211-translations-180"></script>
+        <script defer src="./assets/js/game-languages.js?v=portable-save-243"></script>
 
         <!-- Polices & Styles -->
         <!-- Polices de repli locales : aucun chargement externe requis. -->
@@ -66,7 +66,7 @@
 <link rel="stylesheet" href="./assets/css/exploration.css?v=visible-guide-242">
 <link rel="stylesheet" href="./assets/css/shop-polish.css?v=icons-211-wallet-200">
 <link rel="stylesheet" href="./assets/css/startup.css?v=encyclopedia-preload-217">
-<link rel="stylesheet" href="./assets/css/game-guide.css?v=guide-111">
+<link rel="stylesheet" href="./assets/css/game-guide.css?v=portable-save-243">
 <link rel="stylesheet" href="./assets/css/error-pages.css?v=errors-119">
 <link rel="stylesheet" href="./assets/css/install-button.css?v=install-style-122">
 <link rel="stylesheet" href="./assets/css/player-controls.css?v=controls-121">
@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="./assets/css/salon-layout.css?v=salon-zones-182">
 <link rel="stylesheet" href="./assets/css/opponent-selection.css?v=responsive-roster-242">
 <link rel="stylesheet" href="./assets/css/carrot-packs.css?v=carrot-packs-221">
-<link rel="stylesheet" href="./assets/css/agility.css?v=agility-harvest-225">
+<link rel="stylesheet" href="./assets/css/agility.css?v=continuous-run-243">
 <link rel="stylesheet" href="./assets/css/room-comfort.css?v=center-care-229">
 <link rel="stylesheet" href="./assets/css/festive-shop.css?v=mobile-decor-safe-231">
     </head>
@@ -216,6 +216,13 @@
                     </div>
                     <div class="modal-body">
                         <div class="save-section-title">📦 Import / export</div>
+                        <aside class="save-travel-note">
+                            <strong>📨 Ton terrier t’accompagne partout</strong>
+                            <p>Dans les transports sur ton téléphone, puis chez toi sur ton ordinateur : envoie-toi le fichier de ta partie par mail et importe-le sur l’autre appareil.</p>
+                            <button id="shareSaveBtn" class="io-btn" type="button">📨 Partager / envoyer par mail</button>
+                            <p id="shareSaveStatus" role="status">Le menu de partage te laisse choisir ta messagerie. Sinon, exporte le fichier JSON et ajoute-le en pièce jointe à ton mail.</p>
+                            <small>Transfert manuel : importe la copie la plus récente, puis exporte à nouveau avant de changer d’appareil. Les parties ne se fusionnent pas et ne se synchronisent pas automatiquement.</small>
+                        </aside>
                         <div class="save-io-row save-io-main">
                             <button id="exportBtn" class="io-btn" type="button">
                                 ⬇️ Exporter la partie
@@ -234,8 +241,12 @@
                         <div class="legacy-save-ui" aria-hidden="true">
                             <input type="text" id="newSaveName" />
                             <button id="newSaveBtn" type="button"></button>
-                            <div id="saveSlots"></div>
                         </div>
+                        <details class="save-local-history">
+                            <summary>🐰 Sauvegardes du terrier et copies manuelles</summary>
+                            <p>Les trois derniers instantanés automatiques restent dans ce navigateur, avec leur date et leur heure. Charger une copie reprend la partie à cet instant. Tes copies manuelles sont conservées séparément.</p>
+                            <div id="saveSlots" class="save-slots"></div>
+                        </details>
 
                         <hr />
                         <h6>📁 Dossier de sauvegardes (Chrome / Edge uniquement)</h6>
@@ -404,6 +415,7 @@
 
         <script src="./assets/js/bootstrap.min.js"></script>
         <script src="./assets/js/save-files.js?v=save-integrity-189"></script>
+        <script src="./assets/js/save-sharing.js?v=portable-save-243"></script>
         <script src="./assets/js/local-files.js?v=terrier-saves-197"></script>
         <script src="./assets/js/event-reminders.js?v=events-115"></script>
         <script src="./assets/js/team-rules.js?v=salon-team-218"></script>
@@ -440,7 +452,7 @@
         <script defer src="./assets/js/phone-push.js?v=notification-service-235"></script>
         <script src="./assets/js/season-calendar.js?v=noel-beta-236"></script>
         <script src="./assets/js/season-events.js?v=season-activities-241"></script>
-        <script src="./assets/js/script.js?v=responsive-roster-242"></script>
+        <script src="./assets/js/script.js?v=continuous-run-save-sharing-243"></script>
         <script src="./assets/js/app-updates.js?v=local-updates-202"></script>
         <script src="./assets/js/installer.js?v=icons-211-replay-phone-188"></script>
         <script src="./assets/js/mobile-ui.js?v=egg-drawer-203"></script>
@@ -470,6 +482,6 @@
         <script src="./assets/js/legal.js?v=evolution-market-31"></script>
     <script src="./assets/js/image-interactions.js?v=favorites-stars-46"></script>
     <script src="./assets/js/connection-notice.js?v=icons-211-errors-119"></script>
-<script src="./assets/js/game-guide.js?v=terrier-saves-197"></script>
+<script src="./assets/js/game-guide.js?v=portable-save-243"></script>
 </body>
 </html>

@@ -1,5 +1,13 @@
 # 🐰 Warrenfall : Les Chroniques de Garenne
 
+## Agilité et sauvegarde à emporter — préparation locale
+
+Les paliers de 100 mètres ne coupent plus la course. Le bouton de saut reste à droite, sous la piste, et le double saut fonctionne à deux appuis. La [qualification du changement](docs/validation/AGILITE_PARTAGE_ET_PRIORITES.md) décrit les tests et les raccordements encore nécessaires.
+
+**Ton terrier t'accompagne partout :** dans la disquette, « Partager / envoyer par mail » prépare un fichier de ta partie. Choisis ta messagerie pour te l'envoyer, puis télécharge et importe la pièce jointe sur ton autre appareil. Tu peux ainsi continuer sur ordinateur après avoir joué sur téléphone dans les transports. Si le partage n'est pas disponible, exporte le JSON et joins-le toi-même au mail. Refaire un export avant chaque changement : il s'agit d'un transfert manuel, sans fusion ni synchronisation automatique. Les [explications des sauvegardes](docs/SAUVEGARDES_JOUEURS.md) détaillent aussi les trois copies automatiques et leur tiroir de restauration.
+
+La [préparation Google Play](docs/GOOGLE_PLAY_ACHATS.md) vérifie les reçus de test côté serveur, sans paiement réel ni ajout de carottes aux sauvegardes. Ces nouveaux changements sont locaux et ne constituent pas une publication en ligne.
+
 ## Vérification des priorités — 20 décembre 2026
 
 Le GIF de course est de nouveau publié pour l'agilité ; le jardin garde son PNG. La [recette détaillée](docs/validation/PRIORITES_2026-12-20.md) distingue les essais dans un navigateur tactile émulé, le vrai cache PWA hors connexion et les essais sur téléphone physique encore nécessaires. Les parties de recette sont fictives et séparées des sauvegardes existantes.

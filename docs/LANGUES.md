@@ -12,7 +12,7 @@ traductions : celles-ci sont dans `assets/i18n/en.json`, `es.json`, `de.json` et
 `ja.json`. Seule la langue choisie est téléchargée, puis réutilisée en mémoire.
 Le service worker permet de réutiliser hors connexion une langue déjà chargée.
 Une langue jamais chargée demande une connexion ; en cas d'échec, le choix
-précédent reste actif. Aucun service externe ne reçoit les textes du jeu.
+précédent reste actif. Pendant une partie, aucun service de traduction externe ne reçoit les textes du jeu.
 Le code ne modifie ni identifiants de contenu, ni valeurs des formulaires, ni
 fichiers de sauvegarde. Les noms personnalisés doivent être marqués
 `translate="no"` ou `data-no-translate` lorsqu'un nouveau composant est ajouté.
@@ -30,7 +30,10 @@ restent intacts, et les noms de produits intégrés aux dialogues sont traduits.
 Les segments séparés par « · » sont traduits individuellement. Les tests vérifient
 les vrais objectifs et produits du jeu dans les quatre langues. Les autres textes
 restent en français tant que leur traduction n'est pas ajoutée au catalogue.
-Aucune API Google n'est appelée.
+Aucune API Google n'est appelée par le jeu. Les nouveaux parcours de partage par mail,
+le tutoriel de transfert et les paliers d'agilité sont traduits dans les quatre langues.
+Un classeur privé de préparation a été créé pour compléter l'inventaire ; les formules
+Google Traduction n'ont pas été exécutées et attendent une autorisation explicite.
 
 ## Catalogue source et comptage
 
@@ -53,9 +56,9 @@ décision. Le texte n'est pas recopié dans ce fichier. Toute nouvelle chaîne
 ambiguë apparaît dans le rapport privé pour vérification, au lieu d'être
 silencieusement comptée comme du texte joueur.
 
-Au 30 octobre 2026 : **2 278 textes uniques, 87 878 caractères** ; **342
+Inventaire de la version 243 : **2 518 textes uniques, 140 624 caractères** ; **347
 occurrences répétées** sont évitées dans le catalogue. Pour quatre traductions,
-le volume identifié est de **351 512 caractères**. C'est un inventaire statique
+le volume identifié est de **562 496 caractères**. C'est un inventaire statique
 du périmètre chargé par le jeu, pas la preuve que toutes les branches possibles
 de chaque partie ont été parcourues. Les textes provenant d'une modification
 locale du Dashboard, les noms inventés par les joueurs et les futures créations

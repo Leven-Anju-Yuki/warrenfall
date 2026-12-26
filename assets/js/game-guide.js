@@ -129,11 +129,24 @@
     "where": "Disquette → Sauvegardes",
     "text": "La copie la plus sûre à conserver en dehors du navigateur est un fichier de ta partie. C’est particulièrement utile avant de changer de téléphone, de navigateur ou de nettoyer ses données.",
     "points": [
-      "Depuis la disquette, crée une sauvegarde nommée et utilise l’export ou le téléchargement JSON pour conserver un fichier daté. Garde-le dans un endroit que tu peux retrouver.",
+      "Depuis la disquette, utilise Exporter la partie pour conserver un fichier JSON daté. Garde-le dans un endroit que tu peux retrouver.",
       "Pour reprendre ce fichier, utilise Importer / Charger une sauvegarde. Sur un autre appareil, il faut d’abord y transférer ton fichier.",
       "Le dossier « Lapinous sauvegarde » n’est utilisé que si ton navigateur permet de le choisir et d’y écrire. Sur les téléphones sans cet accès, utilise le téléchargement et l’import de fichiers."
     ],
     "tip": "Effacer les données du site peut supprimer la reprise automatique et les Sauvegardes du terrier du navigateur. Une copie téléchargée à part évite de dépendre uniquement de ces enregistrements."
+  },
+  {
+    "section": "Ton terrier partout",
+    "title": "Du téléphone à l’ordinateur, ta partie voyage avec toi.",
+    "image": "assets/img/accompagnateurs/Randonneur/Lapin randonneur, carte et boussole-1.png",
+    "where": "Disquette → Partager / envoyer par mail",
+    "text": "Tu peux jouer dans les transports sur ton téléphone, puis continuer chez toi sur ton ordinateur. Envoie-toi le fichier de ta sauvegarde par mail : aucun compte de jeu n’est nécessaire pour ce transfert.",
+    "points": [
+      "Avant de changer d’appareil, ouvre la disquette et choisis Partager / envoyer par mail. Sélectionne ta messagerie dans le menu proposé et adresse le fichier à toi-même. Si ce partage n’est pas disponible, utilise Exporter la partie et joins le JSON à ton mail.",
+      "Sur l’autre appareil, ouvre ton mail, télécharge la pièce jointe, puis dans Warrenfall choisis Disquette → Importer une sauvegarde. Sélectionne le fichier le plus récent et vérifie ta progression.",
+      "Avant le trajet suivant, refais un export depuis l’appareil sur lequel tu viens de jouer. Garde la date et l’heure du fichier : une ancienne pièce jointe contient une ancienne progression, pas les actions réalisées ensuite."
+    ],
+    "tip": "Ce n’est pas une synchronisation automatique : évite de faire avancer deux copies en parallèle. Le jeu ne fusionne pas les parties et n’envoie aucun mail tout seul. Les autosauvegardes restent propres au navigateur de chaque appareil."
   },
   {
     "section": "À toi de jouer",

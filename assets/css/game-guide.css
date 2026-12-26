@@ -59,3 +59,11 @@ h1,h2,h3,.console-title,.modal-title,.shop-dialog h2{font-family:'Warrenfall Dis
 @media(prefers-reduced-motion:reduce){#myModal.warrenfall-guide.book-opening .modal-content::after{display:none}}
 
 .warrenfall-guide .guide-copy p,.warrenfall-guide .guide-copy li{color:#21150e;font-weight:500;text-shadow:0 1px 1px #fff9e8}.warrenfall-guide .guide-tip{color:#302014!important}.warrenfall-guide .guide-art>span,.warrenfall-guide .guide-progress{color:#392418;font-weight:600}
+#saveModal .save-travel-note{margin:0 0 16px;padding:15px 17px;border:1px solid #c6ae7f;border-radius:16px;background:linear-gradient(120deg,#f3ecd9,#e7eddc);color:#4d422e;line-height:1.5;}
+#saveModal .save-travel-note>strong{display:block;color:#546d3c;font-size:18px;margin-bottom:8px;}
+#saveModal .save-travel-note p{margin:7px 0;}
+#saveModal .save-travel-note small{display:block;margin-top:8px;}
+#saveModal .save-local-history{margin-top:16px;padding:12px;border:1px solid #c6ae7f;border-radius:12px;}
+#saveModal .save-local-history summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;font-weight:600;}
+#saveModal .save-local-history p{font-size:13px;line-height:1.5;margin:8px 0;}
+#shareSaveBtn{min-height:44px;background:#637d4d;color:#fffdf5;border:1px solid #4d653b;padding:10px 14px;border-radius:12px;}

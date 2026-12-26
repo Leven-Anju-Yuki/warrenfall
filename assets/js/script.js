@@ -762,7 +762,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const list = [...loadSavesList(),...readAutoNests()].sort((a, b) => b.savedAt - a.savedAt);
             container.innerHTML = "";
             if (list.length === 0) {
-                container.innerHTML = `<p class="upgrade-locked-note">Aucune sauvegarde pour l'instant — crée-en une ci-dessus.</p>`;
+                container.innerHTML = `<p class="upgrade-locked-note">Les copies automatiques apparaîtront ici pendant le jeu. Tu peux déjà exporter ta partie pour garder ton propre fichier.</p>`;
                 return;
             }
             list.forEach((entry, idx) => {
@@ -810,19 +810,33 @@ document.addEventListener("DOMContentLoaded", () => {
             nameInput.value = "";
         });
 
-        document.getElementById("exportBtn").addEventListener("click", async () => {
-            try {
+        async function portableSaveFile(){
             const data=JSON.parse(serializeGame()),filename=timestampedFilename(`lapinous-${(currentRabbitName() || "save").toLowerCase()}`);
             const text=window.LapinousSaveFiles?await window.LapinousSaveFiles.encode(data):JSON.stringify(data);
-            const blob = new Blob([text], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = filename;
-            a.click();
-            URL.revokeObjectURL(url);
+            return typeof File==='function'?new File([text],filename,{type:'application/json'}):Object.assign(new Blob([text],{type:'application/json'}),{name:filename});
+        }
+        function downloadPortableSave(file){
+            const url=URL.createObjectURL(file),link=document.createElement('a');
+            link.href=url;link.download=file.name;link.click();
+            // Laisser au navigateur le temps de démarrer la copie avant révocation.
+            setTimeout(()=>URL.revokeObjectURL(url),1000);
+        }
+        document.getElementById("exportBtn").addEventListener("click", async () => {
+            try {
+            downloadPortableSave(await portableSaveFile());
             showToast(window.LapinousSaveFiles?.available()?"Partie exportée avec contrôle d’intégrité ⬇️":"Export JSON de compatibilité ⬇️ — contrôle d’intégrité indisponible dans ce navigateur.", "success");
             }catch(error){showToast('Export non effectué : '+error.message,'warn');}
+        });
+        const shareSaveButton=document.getElementById('shareSaveBtn');
+        shareSaveButton?.addEventListener('click',async()=>{
+            if(shareSaveButton.disabled)return;shareSaveButton.disabled=true;
+            const status=document.getElementById('shareSaveStatus');
+            try{
+                const file=await portableSaveFile();
+                const result=await window.LapinousSaveSharing.share({file,download:downloadPortableSave});
+                if(status)status.textContent=result==='shared'?'Le fichier a été transmis au menu de partage. Choisis ton application de mail et vérifie l’envoi.':result==='cancelled'?'Partage annulé. Ta partie est conservée.':'Fichier téléchargé. Ouvre ta messagerie et joins ce fichier JSON à un mail adressé à toi-même.';
+            }catch(error){if(status)status.textContent='Partage non effectué : '+error.message;}
+            finally{shareSaveButton.disabled=false;}
         });
         document.getElementById("importInput").addEventListener("change", (e) => {
             const file = e.target.files[0];
@@ -3259,19 +3273,25 @@ document.addEventListener("DOMContentLoaded", () => {
                   <div class="agility-runner-rabbit" id="agilityRabbit"><img src="./assets/img/Zone_jardin/Lapin_blanc_course.gif" alt="Ton lapin court"></div>
                   <div class="agility-start-hint" id="agilityHint">${window.matchMedia?.('(pointer: coarse)').matches?'Touche deux fois pour un double saut':'Espace, ↑ ou clic · Deux appuis pour un double saut'}</div>
                   <div class="agility-jump-meter" id="agilityJumpMeter" aria-label="Deux sauts disponibles">🐾 🐾</div>
-                  <div class="agility-next-gate" id="agilityNextGate">🚪 Prochaine porte : 100 m</div>
+                  <div class="agility-next-gate" id="agilityNextGate">🏁 Prochain palier : 100 m</div>
+                  <div class="agility-milestone" id="agilityMilestone" role="status" aria-live="polite" hidden></div>
                 </div>
                 <div class="agility-runner-controls">
-                  <button class="action-btn" id="agilityJumpBtn" onclick="agilityJump()">⬆ Sauter · deuxième appui en l’air</button>
-                  <button class="ghost-btn" onclick="stopAgility(false)">🚪 Terminer et garder mes gains</button>
+                  <button class="ghost-btn agility-finish" onclick="stopAgility(false)">🚪 Terminer et garder mes gains</button>
+                  <button class="action-btn agility-jump" id="agilityJumpBtn" aria-label="Sauter. Deux appuis pour un double saut.">⬆ Sauter</button>
                 </div>
-                <small>Ramasse les carottes sur le sentier et en sautant. Une porte tous les 100 m pour rentrer ou continuer. Distance, récolte et record sont enregistrés à la fin, même après trois collisions.</small>
+                <small>Deux appuis pour un double saut. Les paliers de 100 m ne coupent pas la course. Termine quand tu veux pour enregistrer ta distance, ta récolte et ton record, même après trois collisions.</small>
               </div>`;
             const runner = document.getElementById("agilityRunner");
             runner.style.backgroundImage=`url("${window.LapinousImages?.url("assets/img/fond/jardin.png")||"./assets/img/fond/jardin.png"}")`;
             runner.onclick = (e) => {
                 if (!e.target.closest("button")) agilityJump();
             };
+            // Un seul saut à l'appui, sans attendre le relâchement sur téléphone.
+            // Le clic sans pointeur reste disponible au clavier et au lecteur d'écran.
+            const jumpButton=document.getElementById('agilityJumpBtn');
+            jumpButton.onpointerdown=e=>{if(e.button!==undefined&&e.button!==0)return;e.preventDefault();agilityJump();};
+            jumpButton.onclick=e=>{if(e.detail===0)agilityJump();};
             runner.focus();
             window.addEventListener("keydown", agilityKeyHandler);
             agilityRAF = requestAnimationFrame(agilityLoop);
@@ -3371,13 +3391,14 @@ document.addEventListener("DOMContentLoaded", () => {
             agilityRun.carrots=agilityRun.carrots.filter(carrot=>!carrot.collected&&carrot.x>=-8);
             const d = document.getElementById("agilityDistance");
             if (d) d.textContent = Math.floor(agilityRun.distance);
+            const milestone=document.getElementById('agilityMilestone');
+            if(milestone&&agilityRun.milestoneUntil&&now>=agilityRun.milestoneUntil)milestone.hidden=true;
             if(agilityRun.distance>=agilityRun.nextGate){
-                agilityRun.atGate=true;
-                const gate=document.createElement('section');gate.className='agility-exit';gate.id='agilityExit';
-                gate.setAttribute('role','dialog');gate.setAttribute('aria-modal','true');gate.setAttribute('aria-label','Porte de sortie du parcours');
-                gate.innerHTML=`<span aria-hidden="true">🚪</span><strong>La porte du terrier · ${Math.floor(agilityRun.distance)} m</strong><p>🥕 ${agilityRun.collected||0} carotte(s) ramassée(s). Rentre avec ta distance et tes récompenses, ou poursuis jusqu’à la prochaine porte.</p><div><button type="button" onclick="stopAgility(true,'gate')">Rentrer au terrier</button><button type="button" onclick="continueAgility()">Continuer le parcours</button></div>`;
-                document.getElementById('agilityRunner').append(gate);gate.querySelector('button').focus();
-                return; // Aucun temps, obstacle ou dégât pendant le choix.
+                // Repère visuel seulement : aucun arrêt, changement de vitesse ou de focus.
+                const reached=Math.floor(agilityRun.distance/100)*100;
+                agilityRun.nextGate=reached+100;
+                const next=document.getElementById('agilityNextGate');if(next)next.textContent='🏁 Prochain palier : '+agilityRun.nextGate+' m';
+                if(milestone){milestone.textContent='🏁 '+reached+' m ! Tu peux continuer ou terminer quand tu veux.';milestone.hidden=false;agilityRun.milestoneUntil=now+3500;}
             }
             agilityRAF = requestAnimationFrame(agilityLoop);
         }

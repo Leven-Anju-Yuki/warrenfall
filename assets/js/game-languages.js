@@ -19,7 +19,7 @@
     if (locale === 'fr' || dictionaries.has(locale)) return;
     if (!loading.has(locale)) {
       loading.set(locale, (async () => {
-        const response = await fetch(new URL(locale + '.json?v=translations-234', localeBase));
+        const response = await fetch(new URL(locale + '.json?v=translations-243', localeBase));
         if (!response.ok) throw new Error('Langue indisponible');
         const data = await response.json();
         if (data.version !== 1 || data.language !== locale || !data.strings || typeof data.strings !== 'object' || Array.isArray(data.strings)) throw new Error('Catalogue de langue invalide');

@@ -1,0 +1,15 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const window={};vm.runInNewContext(fs.readFileSync('assets/js/save-sharing.js','utf8'),{window});
+const share=window.LapinousSaveSharing.share;
+const original='{"carrots":500,"eggs":7,"legacy":{"unknown":true}}',file={name:'partie.json',text:original};
+let downloaded=0,sent=0;
+const download=value=>{assert.equal(value,file);downloaded++;};
+assert.equal(await share({file,download,transport:{}}),'downloaded');assert.equal(downloaded,1);
+assert.equal(await share({file,download,transport:{canShare:()=>true,share:async data=>{assert.equal(data.files[0],file);sent++;}}}),'shared');
+assert.equal(sent,1);assert.equal(downloaded,1);
+assert.equal(await share({file,download,transport:{canShare:()=>true,share:async()=>{throw Object.assign(Error(),{name:'AbortError'});}}}),'cancelled');
+assert.equal(downloaded,1,'Cancel must not trigger an unwanted download');
+assert.equal(await share({file,download,transport:{canShare:()=>true,share:async()=>{throw Object.assign(Error(),{name:'NotAllowedError'});}}}),'downloaded');
+assert.equal(await share({file,download,transport:{canShare:()=>{throw Error('Unsupported files');},share:async()=>{throw Error('Must not share');}}}),'downloaded');
+assert.equal(file.text,original);assert.equal(downloaded,3);
+console.log('Portable save sharing: same file, native chooser, cancellation, denied permission and unsupported browser fallback OK; no automatic mail or storage write');

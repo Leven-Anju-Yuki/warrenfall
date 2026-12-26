@@ -60,6 +60,11 @@ for(const locale of ['en','es','de','ja']) {
   assert.ok(reward.includes('137') && reward.includes('🥕') && reward.startsWith('🎁'));
   const status=i18n.translate('En cours · Palier 2/4',locale);
   assert.ok(!status.includes('Palier') && status.includes('2/4'));
+  for(const text of ['Partager / envoyer par mail','Ton terrier t’accompagne partout','Partage annulé. Ta partie est conservée.','Sauvegardes du terrier et copies manuelles']){
+    assert.notEqual(i18n.translate(text,locale),text,`${locale}: portable save text untranslated`);
+  }
+  const milestone=i18n.translate('🏁 Prochain palier : 200 m',locale);
+  assert.ok(milestone.includes('200')&&!milestone.includes('palier'),`${locale}: dynamic milestone untranslated`);
   assert.ok(i18n.translate('Bonjour, Azur $& !',locale).includes('Azur $&'));
   const data=JSON.parse(fs.readFileSync(`assets/i18n/${locale}.json`,'utf8'));
   for(const [source,target] of Object.entries(data.templates)) {
