@@ -1,12 +1,12 @@
 # 🐰 Warrenfall : Les Chroniques de Garenne
 
-## Agilité et sauvegarde à emporter — préparation locale
+## Agilité, sauvegarde à emporter et langues — version 244
 
 Les paliers de 100 mètres ne coupent plus la course. Le bouton de saut reste à droite, sous la piste, et le double saut fonctionne à deux appuis. La [qualification du changement](docs/validation/AGILITE_PARTAGE_ET_PRIORITES.md) décrit les tests et les raccordements encore nécessaires.
 
 **Ton terrier t'accompagne partout :** dans la disquette, « Partager / envoyer par mail » prépare un fichier de ta partie. Choisis ta messagerie pour te l'envoyer, puis télécharge et importe la pièce jointe sur ton autre appareil. Tu peux ainsi continuer sur ordinateur après avoir joué sur téléphone dans les transports. Si le partage n'est pas disponible, exporte le JSON et joins-le toi-même au mail. Refaire un export avant chaque changement : il s'agit d'un transfert manuel, sans fusion ni synchronisation automatique. Les [explications des sauvegardes](docs/SAUVEGARDES_JOUEURS.md) détaillent aussi les trois copies automatiques et leur tiroir de restauration.
 
-La [préparation Google Play](docs/GOOGLE_PLAY_ACHATS.md) vérifie les reçus de test côté serveur, sans paiement réel ni ajout de carottes aux sauvegardes. Ces nouveaux changements sont locaux et ne constituent pas une publication en ligne.
+Les quatre langues couvrent les 2 518 textes de l'inventaire statique. Les résultats sont dans les fichiers du jeu ; aucun classeur Google n'est conservé comme dépendance. La relecture des formulations et des branches indirectes reste utile pendant la bêta. La [préparation Google Play](docs/GOOGLE_PLAY_ACHATS.md) vérifie les reçus de test côté serveur, sans paiement réel ni ajout de carottes aux sauvegardes. Les notifications automatiques attendent encore le raccordement à un hébergement.
 
 ## Vérification des priorités — 20 décembre 2026
 

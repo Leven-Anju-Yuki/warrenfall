@@ -17,11 +17,10 @@ Le code ne modifie ni identifiants de contenu, ni valeurs des formulaires, ni
 fichiers de sauvegarde. Les noms personnalisés doivent être marqués
 `translate="no"` ou `data-no-translate` lorsqu'un nouveau composant est ajouté.
 
-Cette première version traduit les principaux libellés de navigation, actions,
-soins, coloriage, combat, exploration et une partie de l'accueil. **Ce n'est pas
-encore une traduction intégrale du jeu** : les longues fiches de personnages,
-les questions et explications du quiz, les recettes détaillées,
-les annonces de combat et plusieurs textes dynamiques restent en français.
+La version 244 couvre les textes de l'inventaire statique : navigation, actions,
+soins, coloriage, combats, exploration, accueil, longues fiches des personnages,
+questions du quiz, recettes et tutoriel. Cela ne prouve pas que toutes les
+constructions indirectes ou futures du jeu disposent d'une traduction.
 Les quatre catalogues couvrent aussi les succès quotidiens et permanents,
 la sélection des lapins, les dialogues des accompagnateurs et les noms et
 descriptions des 37 provisions et remèdes. Les phrases variables utilisent
@@ -32,8 +31,16 @@ les vrais objectifs et produits du jeu dans les quatre langues. Les autres texte
 restent en français tant que leur traduction n'est pas ajoutée au catalogue.
 Aucune API Google n'est appelée par le jeu. Les nouveaux parcours de partage par mail,
 le tutoriel de transfert et les paliers d'agilité sont traduits dans les quatre langues.
-Un classeur privé de préparation a été créé pour compléter l'inventaire ; les formules
-Google Traduction n'ont pas été exécutées et attendent une autorisation explicite.
+Le complément Google Traduction a été autorisé explicitement. Le tableau a servi
+d'outil temporaire ; les résultats sont conservés dans les JSON du projet et le
+tableau a été placé à la corbeille. Aucun classeur Google n'est nécessaire au jeu
+ni à son fonctionnement quotidien. Les résultats automatiques n'ont pas tous été
+relus par un traducteur : la bêta doit encore repérer les formulations maladroites.
+Trois traductions de fiches où des noms étaient perdus ou confondus ont été corrigées.
+Les modèles les plus précis passent avant les modèles génériques, même lorsqu'un
+émoji décore le libellé. Le contrôle de couverture est reproductible avec
+`node tools/audit-translation-coverage.mjs` ; son rapport est dans
+`docs/validation/translation-coverage.json`.
 
 ## Catalogue source et comptage
 

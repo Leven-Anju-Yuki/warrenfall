@@ -1,0 +1,34 @@
+{
+  "sourceTexts": 2518,
+  "scope": "Inventaire statique des textes joueurs ; les cas indirects encore à relire sont exclus.",
+  "languages": {
+    "en": {
+      "strings": 2394,
+      "templates": 267,
+      "bytes": 313516,
+      "missing": [],
+      "invalidResults": 0
+    },
+    "es": {
+      "strings": 2394,
+      "templates": 267,
+      "bytes": 328978,
+      "missing": [],
+      "invalidResults": 0
+    },
+    "de": {
+      "strings": 2394,
+      "templates": 267,
+      "bytes": 337852,
+      "missing": [],
+      "invalidResults": 0
+    },
+    "ja": {
+      "strings": 2394,
+      "templates": 267,
+      "bytes": 362993,
+      "missing": [],
+      "invalidResults": 0
+    }
+  }
+}

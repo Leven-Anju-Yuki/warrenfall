@@ -19,7 +19,7 @@
     if (locale === 'fr' || dictionaries.has(locale)) return;
     if (!loading.has(locale)) {
       loading.set(locale, (async () => {
-        const response = await fetch(new URL(locale + '.json?v=translations-243', localeBase));
+        const response = await fetch(new URL(locale + '.json?v=translations-244', localeBase));
         if (!response.ok) throw new Error('Langue indisponible');
         const data = await response.json();
         if (data.version !== 1 || data.language !== locale || !data.strings || typeof data.strings !== 'object' || Array.isArray(data.strings)) throw new Error('Catalogue de langue invalide');
@@ -32,8 +32,8 @@
           if ([...target.matchAll(/\{(\w+)\}/g)].some(match => !parameters.includes(match[1]))) throw new Error('Paramètre de traduction inconnu');
           const chunks = normalize(source).split(/\{\w+\}/g).map(chunk => chunk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
           const pattern = chunks.map((chunk, index) => chunk + (index < parameters.length ? (/^(?:n|count|level|step|steps)$/.test(parameters[index]) ? '(\\d+)' : '(.+?)') : '')).join('');
-          return { pattern: new RegExp('^' + pattern + '$', 'iu'), parameters, target };
-        });
+          return { pattern: new RegExp('^' + pattern + '$', 'iu'), parameters, target, specificity: normalize(source).replace(/\{\w+\}/g, '').length };
+        }).sort((a,b)=>b.specificity-a.specificity);
         dictionaries.set(locale, new Map(Object.entries(data.strings).map(([source,target])=>[lookupKey(source),target])));
         templates.set(locale, patterns);
       })().finally(() => loading.delete(locale)));
@@ -65,8 +65,10 @@
       {value:match[2] + match[3], prefix:match[1], suffix:''},
       {value:match[2], prefix:match[1], suffix:match[3]},
     );
-    for (const {value, prefix, suffix} of candidates) {
-      for (const entry of templates.get(locale) || []) {
+    // Essayer les phrases les plus précises, y compris sans leur émoji décoratif,
+    // avant un modèle générique comme « {distance} m ».
+    for (const entry of templates.get(locale) || []) {
+      for (const {value, prefix, suffix} of candidates) {
         const found = entry.pattern.exec(value);
         if (!found) continue;
         const rendered = entry.target.replace(/\{(\w+)\}/g, (_, parameter) => {

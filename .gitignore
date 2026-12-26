@@ -33,6 +33,7 @@ docs/validation/*
 !docs/validation/PRIORITES_2026-12-20.md
 !docs/validation/AGILITE_PARTAGE_ET_PRIORITES.md
 !docs/validation/agility-sharing-browser.json
+!docs/validation/translation-coverage.json
 
 # Etats privés hybrides et preuves de sauvegarde (jamais dans le dépôt du jeu)
 hybrid-export*.json

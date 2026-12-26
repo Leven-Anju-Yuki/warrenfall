@@ -1,0 +1,57 @@
+[
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "trackHeight": 426.65625,
+    "jumpWidth": 337.109375,
+    "jumpHeight": 60,
+    "nonBlockingMilestone": true,
+    "exportIntact": true
+  },
+  {
+    "viewport": {
+      "width": 915,
+      "height": 412
+    },
+    "trackHeight": 207.5,
+    "jumpWidth": 211.4375,
+    "jumpHeight": 44,
+    "nonBlockingMilestone": true,
+    "exportIntact": true
+  },
+  {
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "trackHeight": 185.5,
+    "jumpWidth": 194.390625,
+    "jumpHeight": 44,
+    "nonBlockingMilestone": true,
+    "exportIntact": true
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "trackHeight": 460.1875,
+    "jumpWidth": 150.5,
+    "jumpHeight": 60,
+    "nonBlockingMilestone": true,
+    "exportIntact": true
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 640
+    },
+    "trackHeight": 223.75,
+    "jumpWidth": 125,
+    "jumpHeight": 60,
+    "nonBlockingMilestone": true,
+    "exportIntact": true
+  }
+]
