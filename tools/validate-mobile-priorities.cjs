@@ -15,7 +15,12 @@ function saveReport(){fs.mkdirSync('docs/validation',{recursive:true});fs.writeF
 function passed(name,details={}){checks.push({name,passed:true,...details});saveReport();console.log('PASS',name);}
 async function prepare(page){
  await page.goto('https://leven-anju-yuki.github.io/warrenfall/',{waitUntil:'domcontentloaded',timeout:60000});
- await page.waitForFunction(()=>window.LapinousPrepareUpdate&&document.body.classList.contains('game-running'),{},{timeout:60000});
+ try{
+  await page.waitForFunction(()=>window.LapinousPrepareUpdate&&document.body.classList.contains('game-running'),{},{timeout:60000});
+ }catch(error){
+  report.startupFailure=await page.evaluate(()=>({ready:document.readyState,classes:document.body.className,screen:document.getElementById('startupScreen')?.innerText?.slice(0,600),apiReady:!!window.LapinousPrepareUpdate}));
+  console.error(JSON.stringify(report.startupFailure));throw error;
+ }
  // Les tests de parcours sont séparés du préchargement de tous les portraits.
  // Ce masque n'est jamais installé dans le jeu livré.
  await page.evaluate(()=>{document.querySelector('#startupScreen')?.setAttribute('hidden','');
@@ -23,6 +28,11 @@ async function prepare(page){
   dismiss();window.addEventListener('lapinous:startup-complete',()=>setTimeout(dismiss,250),{once:true});
  });
  await page.waitForTimeout(500);
+ // L'accueil de saison est une vraie fenêtre au premier lancement. Le fermer
+ // par son bouton, comme le joueur, avant de tester les interactions des pièces.
+ const seasonClose=page.locator('dialog.season-welcome[open] .season-welcome-close');
+ await seasonClose.waitFor({state:'visible',timeout:3500}).catch(()=>{});
+ if(await seasonClose.isVisible())await seasonClose.click();
 }
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true});
@@ -63,7 +73,10 @@ async function prepare(page){
    passed('ouverture '+method,{preview:state.text});
   }
   await page.evaluate(()=>{document.querySelector('.room-tab[data-zone="jardin"]').click();startAgility();});
-  assert.ok((await page.locator('#agilityRabbit img').getAttribute('src')).includes('Lapin_blanc_course.gif'));
+  const runnerSource=decodeURIComponent(await page.locator('#agilityRabbit img').getAttribute('src'));
+  // Cloudinary ajoute un identifiant à la fin du nom : vérifier le bon GIF
+  // sans imposer l'ancien chemin local, qui n'est pas une preuve d'animation.
+  assert.ok(runnerSource.includes('Lapin_blanc_course')&&/\.gif(?:\?|$)/i.test(runnerSource),runnerSource);
   await page.waitForTimeout(1400);await page.evaluate(()=>stopAgility(false));
   assert.ok(await page.locator('.agility-result').count());
   const afterRun=await readSave(page);assert.ok(afterRun.personalRecords||afterRun.records);
@@ -101,6 +114,17 @@ async function prepare(page){
   await page.locator('#importInput').setInputFiles({name:'ancienne-partie.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(imported))});
   await page.waitForTimeout(500);saved=await readSave(page);assert.equal(saved.carrots,12345);assert.deepEqual(saved.inventory,imported.inventory);assert.deepEqual(saved.futureData,seed.futureData);
   passed('import réel ancien format et reprise des objets inconnus');
+
+  const beforeLanguages=await readSave(page);
+  for(const locale of ['en','es','de','ja']){
+   assert.equal(await page.evaluate(locale=>window.WarrenfallI18n.setLanguage(locale),locale),true);
+   assert.equal(await page.locator('html').getAttribute('lang'),locale);
+   assert.notEqual(await page.evaluate(()=>window.WarrenfallI18n.translate('Partager / envoyer par mail')),'Partager / envoyer par mail');
+  }
+  await page.evaluate(()=>window.WarrenfallI18n.setLanguage('fr'));
+  const afterLanguages=await readSave(page);
+  for(const key of ['carrots','eggs','inventory','futureData'])assert.deepEqual(afterLanguages[key],beforeLanguages[key]);
+  passed('quatre langues publiques chargées et retour français, ressources et champs historiques conservés');
 
   const conserved=await readSave(page);page.once('dialog',dialog=>dialog.accept());
   await page.evaluate(()=>document.getElementById('logoutBtn').click());

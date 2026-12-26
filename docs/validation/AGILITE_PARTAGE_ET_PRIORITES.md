@@ -20,6 +20,14 @@ Les catalogues anglais, espagnol, allemand et japonais couvrent les 2 518 textes
 
 Les captures et mesures de la qualification navigateur sont générées dans `.cloudinary-local/agility-sharing-proof/`. Elles utilisent des données synthétiques, sans ouvrir de partie utilisateur ni envoyer de mail. L'émulation tactile sur ordinateur ne prouve pas une recette sur un téléphone physique ni la disponibilité de chaque application de messagerie.
 
+## Vérification de la publication
+
+Le commit `d78f6806e28d12f43f809fdb69f105649b5a921a` a été publié sur main. Le [déploiement GitHub Pages 51935758836](https://github.com/Leven-Anju-Yuki/warrenfall/actions/runs/51935758836) a réussi. Neuf fichiers servis, dont la page, le service worker, les scripts de langue/partage, le CSS d'agilité et les quatre catalogues, correspondent octet pour octet au commit publié (comparaison SHA-256).
+
+La recette publique `node tools/validate-mobile-priorities.cjs --public` a réussi ses **17 contrôles** le 26 décembre 2026. Le rapport `p1-browser.json` couvre l'ancienne partie fictive, les soins centrés, le frigo tactile sans débit de stock, les mini-jeux, le GIF d'agilité résolu par Cloudinary, la sortie et la reprise, le vrai export, l'import refusé sur quota, le conflit entre onglets, l'import historique, les quatre langues et le retour au français, puis la nouvelle adoption avec ancienne partie retrouvable. Aucune exception JavaScript pendant le parcours. L'accueil saisonnier est fermé par son vrai bouton dans le test. Aucune sauvegarde réelle n'est ouverte.
+
+Ces contrôles utilisent Chrome avec émulation tactile ; ils ne constituent pas une recette physique Android ou iPhone. Les données de test et les captures restent séparées des fichiers des joueurs.
+
 ## Points qui demandent encore un raccordement réel
 
 Le service de notifications local existe mais `schedulerUrl` est encore vide : aucun envoi automatique jeu fermé n'est attesté en production. Le choix et l'accès au compte d'hébergement restent nécessaires. La base locale permanente n'est ni déplacée ni réinitialisée par ces tests.

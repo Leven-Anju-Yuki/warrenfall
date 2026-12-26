@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22T08:38:02.585Z",
+  "date": "2026-12-26T12:24:30.868Z",
   "mode": "production",
   "engine": "Chrome, émulation tactile ; aucun téléphone physique",
   "checks": [
@@ -67,6 +67,10 @@
     },
     {
       "name": "import réel ancien format et reprise des objets inconnus",
+      "passed": true
+    },
+    {
+      "name": "quatre langues publiques chargées et retour français, ressources et champs historiques conservés",
       "passed": true
     },
     {
